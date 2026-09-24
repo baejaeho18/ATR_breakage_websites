@@ -1,0 +1,11 @@
+{
+  "name": "atr-rule-parser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic filter-rule classifier built on @ghostery/adblocker (no hand-written regex parsing of rule syntax).",
+  "bin": { "atr-parse-rules": "parse_rules.mjs" },
+  "dependencies": {
+    "@ghostery/adblocker": "2.18.2"
+  }
+}

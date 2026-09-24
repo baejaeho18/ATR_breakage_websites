@@ -1,0 +1,8 @@
+# Runtime dependencies (locked in requirements.lock via `make lock`)
+psycopg[binary]>=3.2
+requests>=2.32
+minio>=7.2
+PyYAML>=6.0
+tldextract>=5.3
+# test-only
+pytest>=8

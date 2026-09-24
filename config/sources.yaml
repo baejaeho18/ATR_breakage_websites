@@ -1,0 +1,32 @@
+# Filter-list sources, in priority order. Paths are relative to each clone.
+# `list_globs`   : files parsed for rules (third-party mirrors excluded on purpose)
+# `history_paths`: pathspecs searched by `git log -S` when looking for the first addition
+# `hash_ref_repo`: repo that a bare `#1234` in a commit message refers to
+# `resolve_commit_prs`: ask GitHub which PR a commit came from (costs 1 API call per commit)
+sources:
+  - list_source: uassets
+    repo_full_name: uBlockOrigin/uAssets
+    list_globs: ["filters/*.txt"]
+    history_paths: ["filters"]
+    hash_ref_repo: uBlockOrigin/uAssets
+    resolve_commit_prs: false
+  - list_source: adguardfilters
+    repo_full_name: AdguardTeam/AdguardFilters
+    list_globs: ["**/sections/**/*.txt"]
+    history_paths: ["."]
+    hash_ref_repo: AdguardTeam/AdguardFilters
+    resolve_commit_prs: false
+  - list_source: easylist
+    repo_full_name: easylist/easylist
+    list_globs: ["easylist/*.txt", "easyprivacy/*.txt"]
+    history_paths: ["easylist", "easyprivacy"]
+    hash_ref_repo: easylist/easylist
+    resolve_commit_prs: true
+
+# Priority score weights (sum to 1). Components are in [0, 1].
+priority_weights:
+  recency: 0.30        # age of the linking commit
+  repro: 0.25          # reproduction steps present (heading = deterministic, LLM span = hypothesis)
+  script_target: 0.30  # rule targets a script resource
+  closed: 0.15         # issue closed as completed
+recency_half_life_years: 3.0

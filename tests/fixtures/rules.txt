@@ -1,0 +1,23 @@
+! comment
+[Adblock Plus 2.0]
+@@||googletagmanager.com/gtm.js$script,domain=example.com|~foo.example.com
+@@||cdn.x.com^$domain=a.com
+@@||cdn.x.com^$image,domain=a.com
+@@||cdn.x.com^$badfilter
+@@||cdn.x.com^$script
+@@||a.com^$document,domain=b.com
+@@||a.com^$generichide,domain=b.com
+!#if env_mobile
+||googletagmanager.com/gtm.js$script,redirect=googletagmanager_gtm.js,domain=example.com
+!#endif
+||x.com/a.js$script,redirect-rule=noopjs,from=b.com
+||google-analytics.com/analytics.js$script,redirect=google-analytics_analytics.js
+example.com,~sub.example.com##+js(set-constant, foo, true)
+example.com#@#.ad
+example.com#@#+js(set-constant, foo, true)
+example.com#%#//scriptlet("set-constant", "foo", "true")
+example.com#@%#//scriptlet("set-constant", "foo", "true")
+||ads.com^
+@@||x.com^$1p,domain=a.com
+@@||x.com^$1p,domain=a.com
+@@||g.doubleclick.net/tag/js/gpt.js$script,redirect-rule,domain=pomponik.pl
