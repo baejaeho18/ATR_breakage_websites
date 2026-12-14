@@ -109,6 +109,29 @@
   - 17개 중 5개는 계측으로 찾은 원인 chain의 writer와 같은 호스트다. 정적 chain만으로는 원인을 다 못 짚는다. 확인이 필요하면 반복 방문으로 인과를 검증해야 한다(I9).
   - 나머지 37개는 단일 호스트로 회복되지 않았다. 여러 호스트가 함께 필요하거나(tag manager → 하위 tracker), 원인이 상위 5개 밖에 있다. 그래서 fix는 호스트 단위 allow가 아니라 **소비자가 기대하는 인터페이스 단위**(stub, P2)가 기본이어야 한다.
 
+### 1.6 전수 크롤 중간 결과 (4,426개 중 2,735개 방문, 정상 1,905개)
+
+전수 크롤이 아직 진행 중이라, 끝난 사이트만 따로 분석했다. 표본(400개)에서 얻은 결론은 그대로 유지된다.
+
+| 지표 | 표본 (281) | 전수 중간 (1,905) |
+|---|---|---|
+| 봇 차단(403/429) | ~18% | 17.7% |
+| tracking script 로드 중 FCP 전 | 18.6% | 18.9% |
+| DCL 이후 (DCL–load + load 이후) | 68.8% | 70.5% |
+| loader: 다른 tracker / tag manager | 24.3% / 21.7% | 27.5% / 22.1% |
+| loader: 페이지가 직접 참조 (static HTML + inline 1p) | 19.5% | 20.0% |
+| 보이는 영역을 소유하는 tracking script | 0.5% | 0.6% |
+| tracking script가 listener 추가 / 쿠키 설정 | 52% / 32% | 51.6% / 35.2% |
+| ATS가 아닌 코드가 ATS 전역을 쓰는 사이트 | 75% | 76.6% |
+| 전역 정의 전에 읽는 edge (queue/stub 패턴) | 15.4% | 15.2% |
+| slack 중앙값 (p25, p75) | −70ms (−1.27s, +0.50s) | −299ms (−2.09s, +0.51s) |
+| render-blocking 위치의 tracking script가 있는 사이트 | 66 | 447 (23%) |
+
+- 많이 쓰이는 tracker: `www.googletagmanager.com` 74%, `connect.facebook.net` 33%, `pagead2.googlesyndication.com` 27%, `securepubads.g.doubleclick.net` 27%.
+- 비ATS 소비자가 있는 전역: `dataLayer` 1,126개 사이트, `google_tag_data` 750, `google_tag_manager` 746, `googletag` 721, `__gpp` 610, `__tcfapi` 545, `OneTrust` 400. 앞쪽 몇 개 전역 stub만으로 대부분의 의존을 덮을 수 있다는 결론이 그대로다.
+- slack 중앙값이 더 음수로 갔다. stub이 document_start에 있어야 한다는 결론이 더 강해진다.
+- 전수 크롤은 `cdp` 모드만 돌린다. `ext`/`block` 비교와 leave-one-out은 표본 결과(§1.5, §2)를 쓴다.
+
 ---
 
 ## 2. 계측 방법: 확장으로 충분한가

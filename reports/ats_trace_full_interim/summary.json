@@ -1,0 +1,441 @@
+{
+ "title": "ATS attachment survey",
+ "status": {
+  "http_403_429": 484,
+  "ok": 1905,
+  "http_5xx": 136,
+  "nav_error": 137,
+  "unreachable": 29,
+  "crawler_error": 9,
+  "http_4xx": 35
+ },
+ "ats_volume": {
+  "ok_sites": 1905,
+  "sites_with_ats": 1812,
+  "sites_with_tracking_script": 1704,
+  "ats_requests_per_site": {
+   "p25": 11,
+   "p50": 35,
+   "p75": 66,
+   "p90": 268,
+   "n": 1905
+  },
+  "ats_scripts_per_site": {
+   "p25": 4,
+   "p50": 13,
+   "p75": 22,
+   "p90": 56,
+   "n": 1905
+  },
+  "ats_share_1p_hosted": 2.6
+ },
+ "top_hosts_by_sites": [
+  [
+   "www.googletagmanager.com",
+   1407
+  ],
+  [
+   "connect.facebook.net",
+   637
+  ],
+  [
+   "pagead2.googlesyndication.com",
+   517
+  ],
+  [
+   "securepubads.g.doubleclick.net",
+   510
+  ],
+  [
+   "cdn.id5-sync.com",
+   462
+  ],
+  [
+   "sb.scorecardresearch.com",
+   459
+  ],
+  [
+   "ep2.adtrafficquality.google",
+   444
+  ],
+  [
+   "static.chartbeat.com",
+   369
+  ],
+  [
+   "b-code.liadm.com",
+   314
+  ],
+  [
+   "monti-config.bqstreamer.com",
+   285
+  ],
+  [
+   "ups-library.bqstreamer.com",
+   285
+  ],
+  [
+   "static.cloudflareinsights.com",
+   284
+  ],
+  [
+   "ad491600-d805-4a2c-870f-efe057881bc2.edge.permutive.app",
+   279
+  ],
+  [
+   "mm.blueconic.net",
+   259
+  ],
+  [
+   "googleads.g.doubleclick.net",
+   241
+  ],
+  [
+   "static.criteo.net",
+   236
+  ],
+  [
+   "www.google-analytics.com",
+   236
+  ],
+  [
+   "config.aps.amazon-adsystem.com",
+   219
+  ],
+  [
+   "c.amazon-adsystem.com",
+   218
+  ],
+  [
+   "image6.pubmatic.com",
+   197
+  ],
+  [
+   "invstatic101.creativecdn.com",
+   196
+  ],
+  [
+   "tags.crwdcntrl.net",
+   195
+  ],
+  [
+   "simage4.pubmatic.com",
+   193
+  ],
+  [
+   "eus.rubiconproject.com",
+   192
+  ],
+  [
+   "www.clarity.ms",
+   170
+  ]
+ ],
+ "when": {
+  "tracking": {
+   "phase": {
+    "before_dcl": 2406,
+    "load_to_+3s": 2791,
+    "before_fcp": 4306,
+    "dcl_to_load": 9097,
+    "after_+3s": 4138
+   },
+   "t_request_ms": {
+    "p25": 2292.0,
+    "p50": 4385.0,
+    "p75": 7040.0,
+    "p90": 11075.0,
+    "n": 22738
+   }
+  },
+  "ads": {
+   "phase": {
+    "before_fcp": 1467,
+    "load_to_+3s": 2329,
+    "after_+3s": 4514,
+    "dcl_to_load": 7600,
+    "before_dcl": 911
+   },
+   "t_request_ms": {
+    "p25": 3813.0,
+    "p50": 7913.0,
+    "p75": 14124.0,
+    "p90": 21123.0,
+    "n": 16821
+   }
+  }
+ },
+ "parser_blocking_like": {
+  "loads": 828,
+  "sites": 546,
+  "tracking_sites": 447
+ },
+ "who": {
+  "tracking": {
+   "inline_1p": 2343,
+   "ats_tracking": 6254,
+   "static_html": 2208,
+   "external_3p_nonats": 2448,
+   "tag_manager": 5014,
+   "external_1p": 1892,
+   "ats_ads": 1822,
+   "static_html_iframe": 170,
+   "cmp": 543,
+   "unknown": 44
+  },
+  "ads": {
+   "static_html": 998,
+   "ats_ads": 9792,
+   "external_3p_nonats": 1133,
+   "ats_tracking": 1209,
+   "external_1p": 324,
+   "inline_1p": 453,
+   "static_html_iframe": 2255,
+   "unknown": 36,
+   "tag_manager": 275,
+   "cmp": 346
+  }
+ },
+ "chain_depth_top": {
+  "1": 6372,
+  "2": 10450,
+  "3": 7020,
+  "4": 3084,
+  "5": 1046,
+  "6": 291,
+  "7": 72,
+  "8": 35,
+  "9": 18,
+  "10": 5
+ },
+ "frame": {
+  "tracking|top": 21120,
+  "ads|top": 7273,
+  "ads|iframe": 9548,
+  "tracking|iframe": 1618
+ },
+ "attach": {
+  "tracking": {
+   "inserts_elements": 9.7,
+   "inserts_resources": 30.9,
+   "owns_visible_area": 0.6,
+   "owns_above_fold": 0.3,
+   "adds_listeners": 51.6,
+   "network_sinks": 29.6,
+   "sendBeacon": 6.0,
+   "sets_cookies": 35.2,
+   "uses_storage": 37.5,
+   "fingerprint_apis": 0.5,
+   "defines_watched_global": 38.3,
+   "has_non_ats_consumer": 25.7
+  },
+  "ads": {
+   "inserts_elements": 16.0,
+   "inserts_resources": 34.4,
+   "owns_visible_area": 1.9,
+   "owns_above_fold": 1.2,
+   "adds_listeners": 50.6,
+   "network_sinks": 34.2,
+   "sendBeacon": 1.2,
+   "sets_cookies": 7.5,
+   "uses_storage": 30.5,
+   "fingerprint_apis": 0.6,
+   "defines_watched_global": 18.8,
+   "has_non_ats_consumer": 8.3
+  }
+ },
+ "tracking_listener_kinds": [
+  [
+   "pagehide@window",
+   6606
+  ],
+  [
+   "visibilitychange@document",
+   4626
+  ],
+  [
+   "load@window",
+   4223
+  ],
+  [
+   "click@document",
+   2964
+  ],
+  [
+   "message@window",
+   2927
+  ],
+  [
+   "focus@window",
+   2679
+  ],
+  [
+   "blur@window",
+   2575
+  ],
+  [
+   "pageshow@window",
+   2564
+  ],
+  [
+   "popstate@window",
+   1849
+  ],
+  [
+   "hashchange@window",
+   1334
+  ],
+  [
+   "mousedown@document",
+   1248
+  ],
+  [
+   "auxclick@document",
+   1218
+  ],
+  [
+   "click@body",
+   1190
+  ],
+  [
+   "resize@window",
+   1181
+  ],
+  [
+   "load@el",
+   1175
+  ],
+  [
+   "submit@document",
+   1135
+  ],
+  [
+   "DOMContentLoaded@document",
+   1100
+  ],
+  [
+   "beforeunload@window",
+   1083
+  ],
+  [
+   "scroll@window",
+   1037
+  ],
+  [
+   "click@el",
+   972
+  ]
+ ],
+ "deps": {
+  "sites_with_non_ats_consumer": 1459,
+  "share": 76.6,
+  "globals_by_sites": [
+   [
+    "dataLayer",
+    1126
+   ],
+   [
+    "google_tag_data",
+    750
+   ],
+   [
+    "google_tag_manager",
+    746
+   ],
+   [
+    "googletag",
+    721
+   ],
+   [
+    "__gpp",
+    610
+   ],
+   [
+    "__tcfapi",
+    545
+   ],
+   [
+    "OneTrust",
+    400
+   ],
+   [
+    "__uspapi",
+    178
+   ],
+   [
+    "pbjs",
+    158
+   ],
+   [
+    "chartbeat",
+    151
+   ],
+   [
+    "gtag",
+    146
+   ],
+   [
+    "ga",
+    102
+   ],
+   [
+    "__cmp",
+    91
+   ],
+   [
+    "_satellite",
+    91
+   ],
+   [
+    "fbq",
+    76
+   ],
+   [
+    "Didomi",
+    67
+   ],
+   [
+    "apstag",
+    53
+   ],
+   [
+    "newrelic",
+    49
+   ],
+   [
+    "utag_data",
+    49
+   ],
+   [
+    "utag",
+    44
+   ]
+  ],
+  "consumer_kind": {
+   "external_1p": 3647,
+   "cmp": 2989,
+   "external_3p": 5937,
+   "anonymous_eval": 1932,
+   "inline_1p": 609
+  },
+  "edge_kind": {
+   "global_read": 13369,
+   "global_call": 1745
+  },
+  "read_before_defined_share": 15.2,
+  "phase": {
+   "dcl_to_load": 7225,
+   "load_to_+3s": 2693,
+   "after_+3s": 2327,
+   "before_dcl": 2118,
+   "before_fcp": 751
+  },
+  "slack_ms_first_consumer_minus_request": {
+   "p25": -2088.0,
+   "p50": -299.0,
+   "p75": 508.0,
+   "p90": 1714.0,
+   "n": 5841
+  }
+ }
+}
