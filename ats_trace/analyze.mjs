@@ -181,7 +181,7 @@ function analyzeCdp(v) {
     const w = writers.get(e.g);
     const writerUrl = w ? w.url : null;
     if (writerUrl && bare(writerUrl) === bare(e.who)) continue; // self use
-    const consumer = readerAts ? (/googletagmanager|gtm/.test(e.who) ? 'tag_manager' : 'ats') : bare(e.who) === bare(finalUrl) ? 'inline_1p' : etld1(e.who) === site1 ? 'external_1p' : 'external_3p';
+    const consumer = readerAts ? (/googletagmanager|gtm/.test(e.who) ? 'tag_manager' : 'ats') : bare(e.who) === bare(finalUrl) ? 'inline_1p' : CMP_RE.test(e.who) ? 'cmp' : e.who === '<anonymous>' ? 'anonymous_eval' : etld1(e.who) === site1 ? 'external_1p' : 'external_3p';
     const t = relWall(e.t);
     edges.push({
       site: v.site, global: e.g, kind: e.kind, consumer_kind: consumer, consumer: noQuery(e.who).slice(0, 200),

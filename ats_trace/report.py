@@ -157,7 +157,7 @@ def main():
     gk = collections.Counter((e["global"]) for e in {(e["site"], e["global"]): e for e in ne}.values())
     ck = collections.Counter(e["consumer_kind"] for e in ne)
     kinds = collections.Counter(e["kind"] for e in ne)
-    before = sum(1 for e in ne if e["before_defined"] == "True")
+    before = sum(1 for e in ne if e["before_defined"].lower() == "true")
     S["deps"].update({"globals_by_sites": gk.most_common(20), "consumer_kind": dict(ck), "edge_kind": dict(kinds), "read_before_defined_share": pct(before, len(ne))})
     md += [f"- sites where a non-ATS script reads/calls an ATS global: {len(sites_dep & okset)} ({S['deps']['share']}% of usable)",
            f"- consumer kind: {dict(ck)}",
