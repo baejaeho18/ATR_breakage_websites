@@ -8,6 +8,8 @@
   if (window.__atsStubs) return;
   const mode = window.__STUB_MODE__ || 'named';
   const installed = [];
+  // queues must stay real arrays (pages call forEach/unshift/length on them); only push runs callbacks
+  const runQ = (run) => { const q = []; Object.defineProperty(q, 'push', { configurable: true, writable: true, value(...a) { for (const x of a) if (typeof x === 'function') { if (run) { try { x(); } catch (e) { /* ignore */ } } else later(x); } return Array.prototype.push.apply(this, a); } }); return q; };
   const later = (fn, ...a) => { if (typeof fn === 'function') { try { setTimeout(() => { try { fn(...a); } catch (e) { /* ignore */ } }, 0); } catch (e) { /* ignore */ } } };
   const def = (name, value) => {
     if (name in window && window[name] !== undefined) return;
@@ -56,7 +58,7 @@
     Object.defineProperty(window, 'dataLayer', { configurable: true, get() { return dlVal; }, set(v) { dlVal = Array.isArray(v) ? patchDL(v) : v; } });
   } catch (e) { /* ignore */ }
 
-  def('google_tag_manager', new Proxy({}, { get(t, p) { if (p in t) return t[p]; if (typeof p !== 'string') return undefined; return { dataLayer: { get() {}, set() {}, reset() {}, subscribers: 1, name: 'dataLayer' }, onHtmlSuccess() {}, onHtmlFailure() {} }; } }));
+  def('google_tag_manager', {});
   def('google_tag_data', { ics: { entries: {}, addListener() {}, notifyListeners() {}, setDefault() {}, update() {}, wasSetLate() { return false; } }, tidr: {}, tcf: {} });
   def('gtag', function gtag() {
     try { (window.dataLayer = window.dataLayer || []).push(arguments); } catch (e) { /* ignore */ }
@@ -74,7 +76,7 @@
   };
   ga.create = () => tracker; ga.getByName = () => tracker; ga.getAll = () => []; ga.remove = () => {}; ga.loaded = true; ga.answer = 42; ga.q = [];
   def('ga', ga);
-  def('_gaq', { push(...a) { for (const x of a) if (typeof x === 'function') later(x); return 0; } });
+  def('_gaq', runQ(false));
   def('_gat', { _getTracker: () => chain(), _getTrackerByName: () => chain(), _createTracker: () => chain() });
   def('urchinTracker', function () {});
 
@@ -83,12 +85,12 @@
   const slot = chain();
   def('googletag', {
     apiReady: true, pubadsReady: true,
-    cmd: { push(...fns) { for (const f of fns) if (typeof f === 'function') { try { f(); } catch (e) { /* ignore */ } } return 0; } },
+    cmd: runQ(true),
     pubads: () => pubads, companionAds: () => chain(), content: () => chain(),
     defineSlot: () => slot, defineOutOfPageSlot: () => slot, destroySlots: () => true, display() {}, enableServices() {},
     sizeMapping: () => chain(), setConfig() {}, getVersion: () => '', openConsole() {}, disablePublisherConsole() {},
   });
-  def('adsbygoogle', { loaded: true, push() {} });
+  def('adsbygoogle', Object.assign(runQ(false), { loaded: true }));
 
   // CMP / consent APIs: report "loaded, not applicable" so consumers proceed.
   const tcData = { gdprApplies: false, cmpStatus: 'loaded', eventStatus: 'tcloaded', cmpLoaded: true, tcString: '', listenerId: 1, purpose: { consents: {}, legitimateInterests: {} }, vendor: { consents: {}, legitimateInterests: {} } };
@@ -101,8 +103,8 @@
   const fbq = function () { const p = arguments[arguments.length - 1]; if (p && typeof p.eventCallback === 'function') later(p.eventCallback); };
   fbq.callMethod = () => {}; fbq.queue = []; fbq.push = fbq; fbq.loaded = true; fbq.version = '2.0';
   def('fbq', fbq); def('_fbq', fbq);
-  for (const n of ['_paq', '_hsq', 'criteo_q', '_kmq', '_linkedin_data_partner_ids']) def(n, { push(...a) { for (const x of a) if (typeof x === 'function') later(x); return 0; } });
-  def('pbjs', { que: { push(...fns) { for (const f of fns) if (typeof f === 'function') { try { f(); } catch (e) { /* ignore */ } } } }, cmd: { push() {} }, requestBids(o) { if (o && typeof o.bidsBackHandler === 'function') later(o.bidsBackHandler, {}); }, setTargetingForGPTAsync() {}, addAdUnits() {}, onEvent() {}, getBidResponses: () => ({}), setConfig() {}, getConfig() {}, removeAdUnit() {}, adUnits: [] });
+  for (const n of ['_paq', '_hsq', 'criteo_q', '_kmq', '_linkedin_data_partner_ids']) def(n, runQ(false));
+  def('pbjs', { que: runQ(true), cmd: runQ(true), offEvent() {}, getAdserverTargeting: () => ({}), getHighestCpmBids: () => [], getAllWinningBids: () => [], requestBids(o) { if (o && typeof o.bidsBackHandler === 'function') later(o.bidsBackHandler, {}); }, setTargetingForGPTAsync() {}, addAdUnits() {}, onEvent() {}, getBidResponses: () => ({}), setConfig() {}, getConfig() {}, removeAdUnit() {}, adUnits: [] });
   def('apstag', { init() {}, fetchBids(o, cb) { later(cb, []); }, setDisplayBids() {}, targetingKeys: () => [] });
 
   if (mode === 'universal') for (const n of (window.__ATS_GLOBALS__ || [])) def(n, chain());
