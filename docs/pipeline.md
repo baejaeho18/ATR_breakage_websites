@@ -97,13 +97,17 @@
 
 ### 1.5 막으면 무엇이 깨지나 (`block` vs `cdp`, 홈페이지 기준)
 
-- 280개 사이트 중 ATS가 아닌 요소의 보이는 영역이 2% 이상 사라진 사이트는 53개(18.9%), 새 JS 오류가 생긴 사이트는 55개(19.6%)다.
+- 280개 사이트 중 ATS가 아닌 요소의 보이는 영역이 2% 이상 사라진 사이트는 53개(18.9%, 단 재방문에서 재현된 것은 아래 LOO 참고), 새 JS 오류가 생긴 사이트는 55개(19.6%)다.
 - 새 오류가 발생한 위치: 3p non-ATS script 229건, 1p 외부 58건, 1p inline 16건. 오류가 tracker 자신이 아니라 **소비자 쪽**에서 난다.
 - 오류 메시지에 나온 이름:
   - tracker가 정의했어야 할 이름: `FacebookSignal`, `urchinTracker`, `gdmGoogleTagManager`, `Visitor`(Adobe), `ns_`(comScore), `Tapad`, `bugsnag`, `smartech`
   - 부수적으로 사라진 공용 의존성: `jQuery`/`$`(ATS 호스트를 통해 함께 로드됨), `split` of undefined(cookie·storage 값이 없음)
 - 계측으로 찾은 원인 chain(사라진 요소의 소유 script → 소비한 ATS 전역 → 차단된 writer)이 있는 사이트는 30개다. 예: `plazavea.com.pe` 1p 번들 → `dataLayer`, `health.confused.com` 앱 번들 → `dataLayer`.
-- leave-one-out 결과: (진행 중, 완료 후 기입)
+- leave-one-out 결과 (영역 손실 ≥2% 또는 새 오류가 있던 95개 사이트; 차단 상태를 다시 방문한 뒤, 차단된 호스트 중 요청이 많은 상위 5개를 하나씩 허용):
+  - 다시 차단해도 2% 이상 손실이 재현된 사이트는 54개다. 나머지 41개는 광고 슬롯·회전 배너처럼 방문마다 달라지는 잡음이었을 가능성이 크다. **단일 방문 diff만으로 breakage를 판정하면 안 된다**는 뜻이다.
+  - 재현된 54개 중 **호스트 하나만 풀어 줘도 회복된 사이트는 17개(31%)**다. 원인 호스트: `www.googletagmanager.com` 7, `securepubads.g.doubleclick.net` 3, 그 외 `cdn.bc0a.com`(zoom.us, 22% 회복), `cdn.eu.amplitude.com`, `o708.ingest.sentry.io`, `activity-flow.vtex.com`, `cdn.attn.tv`, `pagead2.googlesyndication.com`, `kledgeb.github.io` 각 1.
+  - 17개 중 5개는 계측으로 찾은 원인 chain의 writer와 같은 호스트다. 정적 chain만으로는 원인을 다 못 짚는다. 확인이 필요하면 반복 방문으로 인과를 검증해야 한다(I9).
+  - 나머지 37개는 단일 호스트로 회복되지 않았다. 여러 호스트가 함께 필요하거나(tag manager → 하위 tracker), 원인이 상위 5개 밖에 있다. 그래서 fix는 호스트 단위 allow가 아니라 **소비자가 기대하는 인터페이스 단위**(stub, P2)가 기본이어야 한다.
 
 ---
 

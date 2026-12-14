@@ -26,16 +26,16 @@ Top ATS script hosts (sites loading them):
 | www.googletagmanager.com | 196 | 69.8% |
 | connect.facebook.net | 84 | 29.9% |
 | pagead2.googlesyndication.com | 73 | 26.0% |
-| ep2.adtrafficquality.google | 64 | 22.8% |
 | securepubads.g.doubleclick.net | 64 | 22.8% |
+| ep2.adtrafficquality.google | 64 | 22.8% |
 | cdn.id5-sync.com | 55 | 19.6% |
 | sb.scorecardresearch.com | 54 | 19.2% |
 | static.chartbeat.com | 45 | 16.0% |
 | static.cloudflareinsights.com | 41 | 14.6% |
 | b-code.liadm.com | 35 | 12.5% |
 | c.amazon-adsystem.com | 34 | 12.1% |
-| ups-library.bqstreamer.com | 33 | 11.7% |
 | monti-config.bqstreamer.com | 33 | 11.7% |
+| ups-library.bqstreamer.com | 33 | 11.7% |
 | ad491600-d805-4a2c-870f-efe057881bc2.edge.permutive.app | 32 | 11.4% |
 | mm.blueconic.net | 31 | 11.0% |
 
@@ -193,3 +193,20 @@ Slack = (first non-ATS use of a global the tracking script defines) − (trackin
 ## 9. Function-level coverage of ATS scripts (CDP precise coverage)
 
 fraction of an ATS script's functions that ran during the visit: {'p25': 0.4276729559748428, 'p50': 0.5642673521850899, 'p75': 0.7428571428571429, 'p90': 1.0, 'n': 4864}
+
+## 10. Leave-one-out causal test
+
+- sites tested: 95; one released host restores ≥2% area: 17 (17.9%)
+- culprit host is the writer in an instrumented cause chain: 5/17
+
+| culprit host | sites |
+|---|---|
+| www.googletagmanager.com | 7 |
+| securepubads.g.doubleclick.net | 3 |
+| activity-flow.vtex.com | 1 |
+| o708.ingest.sentry.io | 1 |
+| cdn.bc0a.com | 1 |
+| cdn.eu.amplitude.com | 1 |
+| kledgeb.github.io | 1 |
+| cdn.attn.tv | 1 |
+| pagead2.googlesyndication.com | 1 |

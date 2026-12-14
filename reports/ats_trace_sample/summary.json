@@ -43,11 +43,11 @@
    73
   ],
   [
-   "ep2.adtrafficquality.google",
+   "securepubads.g.doubleclick.net",
    64
   ],
   [
-   "securepubads.g.doubleclick.net",
+   "ep2.adtrafficquality.google",
    64
   ],
   [
@@ -75,11 +75,11 @@
    34
   ],
   [
-   "ups-library.bqstreamer.com",
+   "monti-config.bqstreamer.com",
    33
   ],
   [
-   "monti-config.bqstreamer.com",
+   "ups-library.bqstreamer.com",
    33
   ],
   [
@@ -95,11 +95,11 @@
    30
   ],
   [
-   "static.criteo.net",
+   "config.aps.amazon-adsystem.com",
    28
   ],
   [
-   "config.aps.amazon-adsystem.com",
+   "static.criteo.net",
    28
   ],
   [
@@ -123,11 +123,11 @@
    24
   ],
   [
-   "image6.pubmatic.com",
+   "simage4.pubmatic.com",
    23
   ],
   [
-   "simage4.pubmatic.com",
+   "image6.pubmatic.com",
    23
   ]
  ],
@@ -577,5 +577,49 @@
   "p75": 0.7428571428571429,
   "p90": 1.0,
   "n": 4864
+ },
+ "loo": {
+  "sites": 95,
+  "culprit_found": 17,
+  "single_host_restores": 17.9,
+  "culprit_matches_instrumented_chain": 5,
+  "culprits": [
+   [
+    "www.googletagmanager.com",
+    7
+   ],
+   [
+    "securepubads.g.doubleclick.net",
+    3
+   ],
+   [
+    "activity-flow.vtex.com",
+    1
+   ],
+   [
+    "o708.ingest.sentry.io",
+    1
+   ],
+   [
+    "cdn.bc0a.com",
+    1
+   ],
+   [
+    "cdn.eu.amplitude.com",
+    1
+   ],
+   [
+    "kledgeb.github.io",
+    1
+   ],
+   [
+    "cdn.attn.tv",
+    1
+   ],
+   [
+    "pagead2.googlesyndication.com",
+    1
+   ]
+  ]
  }
 }
