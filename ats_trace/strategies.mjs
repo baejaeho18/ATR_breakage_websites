@@ -6,6 +6,9 @@
 //   stub_named        : block + curated interface surrogates (extension/stubs.js, 'named')
 //   stub_universal    : block + named + callable no-op proxy for every watched ATS global
 //   stub_learned      : stub_universal + no-op proxy for globals named in block's new errors
+//   noop              : every ATS match answered with an empty 200 (script/css/html/'' , 1x1 gif) instead of a
+//                       network error, so load events fire onload rather than onerror (uBO "redirect=noop")
+//   noop_stub         : noop + stub_universal
 //   sink_guard        : ATS scripts/frames/styles allowed, ATS beacons/xhr/pixels/websockets aborted
 //   hold_1s, hold_3s  : nothing blocked, but ATS script requests held until nav+1s / nav+3s
 //                       (what the user sees while waiting for a patch that then allows them)
@@ -36,7 +39,16 @@ const engine = loadBlockingEngine(o.lists);
 const RTYPE = { document: 'sub_frame', stylesheet: 'stylesheet', image: 'image', media: 'media', font: 'font', script: 'script', xhr: 'xhr', fetch: 'xhr', ping: 'ping', websocket: 'websocket' };
 const SINK_TYPES = new Set(['xhr', 'fetch', 'ping', 'image', 'websocket', 'media', 'other', 'eventsource', 'beacon']);
 const elKey = (e) => `${e.tag}|${e.eid || ''}|${(e.cls || '').split(/\s+/)[0] || ''}|${e.text || ''}`;
-const STRATS = o.only || ['vanilla', 'vanilla2', 'block', 'stub_named', 'stub_universal', 'stub_learned', 'sink_guard', 'hold_1s', 'hold_3s'];
+const STRATS = o.only || ['vanilla', 'vanilla2', 'block', 'stub_named', 'stub_universal', 'stub_learned', 'noop', 'noop_stub', 'sink_guard', 'hold_1s', 'hold_3s'];
+const GIF = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
+function noopBody(type) {
+  if (type === 'script') return { status: 200, contentType: 'application/javascript', body: '' };
+  if (type === 'stylesheet') return { status: 200, contentType: 'text/css', body: '' };
+  if (type === 'image') return { status: 200, contentType: 'image/gif', body: GIF };
+  if (type === 'document') return { status: 200, contentType: 'text/html', body: '<!doctype html><html><body></body></html>' };
+  if (type === 'ping') return { status: 204, body: '' };
+  return { status: 200, contentType: 'text/plain', body: '' };
+}
 
 // ATS content itself (ads, recommendation widgets, CMP banners): its loss is intended, not collateral.
 const AD_RE = /(^|[\s_-])(ad|ads|adv|advert\w*|dfp|gpt|banner-ad|sponsor\w*)([\s_-]|$)|google_ads|adsbygoogle|taboola|trc_|outbrain|OUTBRAIN|ob-widget|teads|criteo|onetrust|ot-sdk|ot-|didomi|cookiebot|CybotCookiebot|qc-cmp|sp_message|attentive|klaviyo|privacy-center/i;
@@ -51,7 +63,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function visit(browser, site, strat, extra) {
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 900 }, serviceWorkers: 'block', ignoreHTTPSErrors: true });
   await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${HOOKS}`);
-  if (strat.startsWith('stub_')) {
+  if (strat.startsWith('stub_') || strat === 'noop_stub') {
     const mode = strat === 'stub_named' ? 'named' : 'universal';
     await ctx.addInitScript(`window.__STUB_MODE__ = ${JSON.stringify(mode)}; window.__STUB_EXTRA__ = ${JSON.stringify(strat === 'stub_learned' ? extra || [] : [])};\n${STUBS}`);
   }
@@ -63,6 +75,7 @@ async function visit(browser, site, strat, extra) {
     const type = r.resourceType();
     const c = classifyUrl(engine, r.url(), `https://${site}/`, RTYPE[type] || 'other');
     if (!c) return route.continue();
+    if (strat === 'noop' || strat === 'noop_stub') { stats.aborted += 1; return route.fulfill(noopBody(type)).catch(() => {}); }
     const isBlockStrat = strat === 'block' || strat.startsWith('stub_');
     if (isBlockStrat || (strat === 'sink_guard' && SINK_TYPES.has(type))) { stats.aborted += 1; return route.abort('blockedbyclient').catch(() => {}); }
     stats.ats_req += 1;
@@ -136,7 +149,7 @@ async function main() {
     let n = 0;
     while (queue.length) {
       const site = queue.shift();
-      const res = { site, runs: {} };
+      const res = { site, v: 2, runs: {} };
       const t0 = Date.now();
       try {
         for (const s of STRATS) {

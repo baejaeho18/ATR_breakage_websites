@@ -21,14 +21,14 @@ a = ap.parse_args()
 
 groups = json.load(open(a.groups))
 gof = {s: g for g, ss in groups.items() for s in ss}
-STRATS = ['vanilla2', 'block', 'stub_named', 'stub_universal', 'stub_learned', 'sink_guard', 'hold_1s', 'hold_3s']
+STRATS = ['vanilla2', 'block', 'stub_named', 'stub_universal', 'stub_learned', 'noop', 'noop_stub', 'sink_guard', 'hold_1s', 'hold_3s']
 
 rows = []
 for f in sorted(glob.glob(f'{a.runs}/*.json')):
     d = json.load(open(f))
     R = d.get('runs', {})
     v1, v2 = R.get('vanilla'), R.get('vanilla2')
-    if not v1 or not v2 or v1.get('timeout') or v2.get('timeout') or v1.get('status') != 200 or not v1.get('elements') or 'ats' not in str(v1['elements'][:2000]):
+    if not v1 or not v2 or v1.get('timeout') or v2.get('timeout') or v1.get('status') != 200 or not v1.get('elements') or d.get('v') != 2:
         continue
     if R.get('stub_learned', {}).get('same_as'):
         R['stub_learned'] = R['stub_universal']
@@ -93,12 +93,13 @@ B = [r for r in rows if 'block' in r and r['block']['lost'] >= a.thr]
 P(f'\n## Repair of sites broken under block in this run ({len(B)} sites)\n')
 P('| strategy | repaired (<2% lost) | still broken |')
 P('|---|---|---|')
-for s in ('stub_named', 'stub_universal', 'stub_learned', 'sink_guard', 'hold_1s', 'hold_3s'):
+for s in ('stub_named', 'stub_universal', 'stub_learned', 'noop', 'noop_stub', 'sink_guard', 'hold_1s', 'hold_3s'):
     H = [r for r in B if s in r]
     P(f"| {s} | {sum(r[s]['lost'] < a.thr for r in H)}/{len(H)} | {', '.join(r['site'] for r in H if r[s]['lost'] >= a.thr)[:300]} |")
 E = [r for r in rows if 'block' in r and r['block']['new_err'] > 0]
 P(f'\nSites with new JS errors under block: {len(E)}; errors gone with stub_named {sum(r["stub_named"]["new_err"] == 0 for r in E if "stub_named" in r)}, '
   f'stub_universal {sum(r["stub_universal"]["new_err"] == 0 for r in E if "stub_universal" in r)}, stub_learned {sum(r["stub_learned"]["new_err"] == 0 for r in E if "stub_learned" in r)}, '
+  f'noop {sum(r["noop"]["new_err"] == 0 for r in E if "noop" in r)}, noop_stub {sum(r["noop_stub"]["new_err"] == 0 for r in E if "noop_stub" in r)}, '
   f'sink_guard {sum(r["sink_guard"]["new_err"] == 0 for r in E if "sink_guard" in r)}')
 learned = [n for r in rows for n in r['learned']]
 P(f'\nNames learned from block errors: {len(learned)} on {sum(bool(r["learned"]) for r in rows)} sites: {", ".join(sorted(set(learned)))[:600]}\n')
