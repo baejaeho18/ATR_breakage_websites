@@ -28,12 +28,14 @@ for f in sorted(glob.glob(f'{a.runs}/*.json')):
     d = json.load(open(f))
     R = d.get('runs', {})
     v1, v2 = R.get('vanilla'), R.get('vanilla2')
-    if not v1 or not v2 or v1.get('timeout') or v2.get('timeout') or v1.get('status') != 200 or not v1.get('elements'):
+    if not v1 or not v2 or v1.get('timeout') or v2.get('timeout') or v1.get('status') != 200 or not v1.get('elements') or 'ats' not in str(v1['elements'][:2000]):
         continue
     if R.get('stub_learned', {}).get('same_as'):
         R['stub_learned'] = R['stub_universal']
     a1 = {}
     for e in v1['elements']:
+        if e.get('ats'):
+            continue
         a1[e['k']] = a1.get(e['k'], 0) + e['a']
     k2 = {e['k'] for e in v2['elements']}
     ref = {k: x for k, x in a1.items() if k in k2}

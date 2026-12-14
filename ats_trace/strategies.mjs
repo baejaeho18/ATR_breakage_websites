@@ -38,6 +38,14 @@ const SINK_TYPES = new Set(['xhr', 'fetch', 'ping', 'image', 'websocket', 'media
 const elKey = (e) => `${e.tag}|${e.eid || ''}|${(e.cls || '').split(/\s+/)[0] || ''}|${e.text || ''}`;
 const STRATS = o.only || ['vanilla', 'vanilla2', 'block', 'stub_named', 'stub_universal', 'stub_learned', 'sink_guard', 'hold_1s', 'hold_3s'];
 
+// ATS content itself (ads, recommendation widgets, CMP banners): its loss is intended, not collateral.
+const AD_RE = /(^|[\s_-])(ad|ads|adv|advert\w*|dfp|gpt|banner-ad|sponsor\w*)([\s_-]|$)|google_ads|adsbygoogle|taboola|trc_|outbrain|OUTBRAIN|ob-widget|teads|criteo|onetrust|ot-sdk|ot-|didomi|cookiebot|CybotCookiebot|qc-cmp|sp_message|attentive|klaviyo|privacy-center/i;
+function isAtsEl(e, site) {
+  const ref = `https://${site}/`;
+  if (e.owner && /^https?:/.test(e.owner) && classifyUrl(engine, e.owner, ref, 'script')) return true;
+  if (e.src && /^https?:/.test(e.src) && classifyUrl(engine, e.src, ref, e.tag === 'iframe' ? 'sub_frame' : 'image')) return true;
+  return AD_RE.test(`${e.eid || ''} ${e.cls || ''}`);
+}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function visit(browser, site, strat, extra) {
@@ -93,7 +101,7 @@ async function visit(browser, site, strat, extra) {
     const siteE = etld1(site);
     return {
       status: resp ? resp.status() : null, load_wall: loadAt, perf, errors: errs, stubs: stubsInstalled,
-      elements: snap ? snap.elements.map((e) => ({ k: elKey(e), a: e.box[2] * e.box[3], fold: e.box[1] < 900 })) : [],
+      elements: snap ? snap.elements.map((e) => ({ k: elKey(e), a: e.box[2] * e.box[3], fold: e.box[1] < 900, ats: isAtsEl(e, site) || undefined })) : [],
       cookies_1p: cookies.filter((c) => etld1(c.domain.replace(/^\./, '')) === siteE).length,
       cookies_3p: cookies.filter((c) => etld1(c.domain.replace(/^\./, '')) !== siteE).length,
       ...stats,
