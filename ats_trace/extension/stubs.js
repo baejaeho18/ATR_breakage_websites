@@ -94,10 +94,15 @@
 
   // CMP / consent APIs: report "loaded, not applicable" so consumers proceed.
   const tcData = { gdprApplies: false, cmpStatus: 'loaded', eventStatus: 'tcloaded', cmpLoaded: true, tcString: '', listenerId: 1, purpose: { consents: {}, legitimateInterests: {} }, vendor: { consents: {}, legitimateInterests: {} } };
-  def('__tcfapi', function (cmd, ver, cb) { if (typeof cb === 'function') later(cb, cmd === 'ping' ? { gdprApplies: false, cmpLoaded: true, cmpStatus: 'loaded', displayStatus: 'hidden' } : tcData, true); });
-  def('__cmp', function (cmd, ver, cb) { if (typeof cb === 'function') later(cb, { gdprApplies: false, consentData: '' }, true); });
-  def('__uspapi', function (cmd, ver, cb) { if (typeof cb === 'function') later(cb, { version: 1, uspString: '1---' }, true); });
-  def('__gpp', function (cmd, cb) { if (typeof cb === 'function') later(cb, { gppVersion: '1.1', cmpStatus: 'loaded', cmpDisplayStatus: 'hidden', signalStatus: 'ready', applicableSections: [-1], gppString: '' }, true); return { cmpStatus: 'loaded', signalStatus: 'ready' }; });
+  // CMPs are usually NOT blocked: a stub defined first would shadow the real CMP (its snippet
+  // checks `if (!window.__gpp)`). Install consent stubs only if no CMP defined them by load.
+  const cmpStubs = () => {
+    def('__tcfapi', function (cmd, ver, cb) { if (typeof cb === 'function') later(cb, cmd === 'ping' ? { gdprApplies: false, cmpLoaded: true, cmpStatus: 'loaded', displayStatus: 'hidden' } : tcData, true); });
+    def('__cmp', function (cmd, ver, cb) { if (typeof cb === 'function') later(cb, { gdprApplies: false, consentData: '' }, true); });
+    def('__uspapi', function (cmd, ver, cb) { if (typeof cb === 'function') later(cb, { version: 1, uspString: '1---' }, true); });
+    def('__gpp', function (cmd, cb) { if (typeof cb === 'function') later(cb, { gppVersion: '1.1', cmpStatus: 'loaded', cmpDisplayStatus: 'hidden', signalStatus: 'ready', applicableSections: [-1], gppString: '' }, true); return { cmpStatus: 'loaded', signalStatus: 'ready' }; });
+  };
+  addEventListener('load', () => setTimeout(cmpStubs, 0), { once: true });
 
   // Meta pixel and other queue-style trackers.
   const fbq = function () { const p = arguments[arguments.length - 1]; if (p && typeof p.eventCallback === 'function') later(p.eventCallback); };

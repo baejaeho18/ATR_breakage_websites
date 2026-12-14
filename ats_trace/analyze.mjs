@@ -28,7 +28,7 @@ function parseArgs(argv) {
 const opt = parseArgs(process.argv.slice(2));
 const engine = loadBlockingEngine(opt.lists);
 const read = (f) => JSON.parse(zlib.gunzipSync(fs.readFileSync(f)));
-const bare = (u) => (u || '').split('#')[0];
+const bare = (u) => (typeof u === 'string' ? u : '').split('#')[0];
 const noQuery = (u) => bare(u).split('?')[0];
 
 // ------------------------------------------------------------------ helpers
@@ -393,7 +393,8 @@ const factsOut = fs.createWriteStream(path.join(opt.out, 'site_facts.jsonl'));
 for (const f of files) {
   let v;
   try { v = read(path.join(cdpDir, f)); } catch (e) { continue; }
-  const res = analyzeCdp(v);
+  let res;
+  try { res = analyzeCdp(v); } catch (e) { console.error(`skip ${f}: ${e.message}`); continue; }
   allRows.push(...res.rows); allEdges.push(...res.edges);
   const facts = res.facts;
   for (const mode of ['ext', 'block']) {

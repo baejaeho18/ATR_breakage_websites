@@ -1,0 +1,191 @@
+{
+ "n_needs": 17333,
+ "n_sites": 2128,
+ "recurrence_exact": {
+  ">=2_sites": 0.371,
+  ">=5_sites": 0.293,
+  ">=10_sites": 0.246,
+  ">=50_sites": 0.163
+ },
+ "recurrence_loose": {
+  ">=2_sites": 0.405,
+  ">=5_sites": 0.33,
+  ">=10_sites": 0.29,
+  ">=50_sites": 0.206
+ },
+ "top_consumers": [
+  [
+   "geolocation.onetrust.com/dnsfeed",
+   315
+  ],
+  [
+   "cdn-ukwest.onetrust.com/otBannerSdk.js",
+   300
+  ],
+  [
+   "cdn.cookielaw.org/otBannerSdk.js",
+   285
+  ],
+  [
+   "cdn-ukwest.onetrust.com/otSDKStub.js",
+   151
+  ],
+  [
+   "assets.minutemediacdn.com/HomePagePhoenix.bundle.VTNHZRUB.js",
+   145
+  ],
+  [
+   "cdn.cookielaw.org/otSDKStub.js",
+   142
+  ],
+  [
+   "assets.minutemediacdn.com/q-CAU4wrL5.js",
+   138
+  ],
+  [
+   "cdn.delivrfy.cloud/esp.js",
+   137
+  ],
+  [
+   "launchpad.privacymanager.io/launchpad.bundle.js",
+   90
+  ],
+  [
+   "assets.minutemediacdn.com/q-BDcc-Z4B.js",
+   79
+  ],
+  [
+   "sdk.privacy-center.org/loader.js",
+   73
+  ],
+  [
+   "sdk.privacy-center.org/sdk*.js",
+   71
+  ],
+  [
+   "consent.cookiebot.com/uc.js",
+   66
+  ],
+  [
+   "s.pinimg.com/main*.js",
+   66
+  ],
+  [
+   "consent.cookiebot.com/cc.js",
+   58
+  ],
+  [
+   "assets.minutemediacdn.com/q-Cv1L8GZh.js",
+   56
+  ],
+  [
+   "cdn.tinypass.com/tinypass.min.js",
+   50
+  ],
+  [
+   "cdp.livedoor.com/client.js",
+   49
+  ],
+  [
+   "cmp.inmobi.com/cmp2.js",
+   46
+  ],
+  [
+   "cmp.inmobi.com/choice.js",
+   45
+  ]
+ ],
+ "needs_by_kind": {
+  "external_1p": 4539,
+  "cmp": 3067,
+  "external_3p": 6715,
+  "anonymous_eval": 2288,
+  "inline_1p": 724
+ },
+ "cache_curve_seed0": {
+  "100": {
+   "need_hit": 0.182,
+   "site_full_hit": 0.04
+  },
+  "250": {
+   "need_hit": 0.226,
+   "site_full_hit": 0.052
+  },
+  "500": {
+   "need_hit": 0.283,
+   "site_full_hit": 0.058
+  },
+  "1000": {
+   "need_hit": 0.306,
+   "site_full_hit": 0.064
+  },
+  "2128": {
+   "need_hit": 0.351,
+   "site_full_hit": 0.083
+  }
+ },
+ "cache_final_mean": {
+  "need_hit": 0.351,
+  "site_full_hit": 0.083
+ },
+ "steady_state_last20pct": {
+  "need_hit": 0.384,
+  "site_full_hit": 0.09
+ },
+ "need_first_use_after": {
+  "500ms": 1.0,
+  "1000ms": 0.99,
+  "2000ms": 0.845,
+  "3000ms": 0.657,
+  "5000ms": 0.359,
+  "10000ms": 0.082
+ },
+ "site_earliest_need_after": {
+  "500ms": 0.998,
+  "1000ms": 0.94,
+  "2000ms": 0.55,
+  "3000ms": 0.32,
+  "5000ms": 0.107
+ },
+ "interface_keyed": {
+  "top5": {
+   "need_cov": 0.654,
+   "site_full_cov": 0.218
+  },
+  "top10": {
+   "need_cov": 0.817,
+   "site_full_cov": 0.416
+  },
+  "top20": {
+   "need_cov": 0.924,
+   "site_full_cov": 0.688
+  },
+  "top40": {
+   "need_cov": 0.985,
+   "site_full_cov": 0.911
+  },
+  "n_globals": 69,
+  "top_globals": [
+   "dataLayer",
+   "google_tag_manager",
+   "google_tag_data",
+   "googletag",
+   "__tcfapi",
+   "__gpp",
+   "OneTrust",
+   "__uspapi",
+   "gtag",
+   "pbjs",
+   "chartbeat",
+   "ga",
+   "_satellite",
+   "__cmp",
+   "fbq",
+   "Didomi",
+   "apstag",
+   "utag_data",
+   "CookieConsent",
+   "utag"
+  ]
+ }
+}

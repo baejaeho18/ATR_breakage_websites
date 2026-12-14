@@ -34,6 +34,20 @@ node analyze.mjs --runs runs --out an && node loo.mjs --facts an/site_facts.json
 python3 report.py --an an --loo runs/loo
 ```
 
+Patch-strategy comparison and patch reuse:
+
+```
+# sites.txt: one site per line; groups.json: {"broken": [...], "control": [...]}
+node strategies.mjs --sites sites.txt --out runs/strategies --workers 2      # 11 visits per site
+python3 strat_report.py --runs runs/strategies --groups groups.json --out strategies.md
+python3 reuse.py --an an --out an/reuse.json                                   # cache keys, time budget
+```
+
+`strategies.mjs` visits each site under vanilla (twice), block (abort), block + interface stubs
+(`extension/stubs.js`), noop (empty 200 instead of abort), sink guard (scripts allowed, beacons
+blocked) and hold (ATS scripts delayed 1 s / 3 s). Content lost is measured against elements seen
+in both vanilla visits, excluding ATS-owned and ad/CMP containers.
+
 `$LISTS` holds `easylist_easylist.txt` and `easylist_easyprivacy.txt` (https://easylist.to).
 
 ## Limits
