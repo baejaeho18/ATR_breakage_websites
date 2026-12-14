@@ -1,0 +1,10 @@
+{
+  "name": "ats-trace",
+  "private": true,
+  "type": "module",
+  "description": "Stage 2 measurement: where and when ATS resources attach to breakage-dataset pages",
+  "dependencies": {
+    "@ghostery/adblocker": "2.18.2",
+    "tldts-experimental": "7.6.8"
+  }
+}

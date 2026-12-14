@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "ATS attachment tracer (research)",
+  "version": "0.1.0",
+  "description": "Observes where ATS resources attach to a page. Observation only: no request is blocked or modified.",
+  "permissions": ["webRequest", "webNavigation", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["globals.js", "hooks.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "world": "MAIN"
+    }
+  ]
+}
