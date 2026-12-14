@@ -181,16 +181,20 @@ def main():
         errs = [f for f in bl if f["block"]["n_new_errors"] > 0]
         fk = collections.Counter(e["file_kind"] for f in bl for e in f["block"]["new_errors"])
         named = collections.Counter(e["names_ats_global"] for f in bl for e in f["block"]["new_errors"] if e["names_ats_global"])
+        etype = collections.Counter(e.get("error_type") for f in bl for e in f["block"]["new_errors"])
+        undef = collections.Counter(e.get("undefined_name") for f in bl for e in f["block"]["new_errors"] if e.get("undefined_name"))
         chains = [c for f in bl for c in f["block"].get("cause_chains", [])]
         S["block"] = {"sites": len(bl), "collateral_ge_2pct": len(coll), "new_errors": len(errs),
                       "collateral_area_frac": q([f["block"]["collateral_area_frac"] for f in bl]),
-                      "error_file_kind": dict(fk), "errors_naming_ats_global": dict(named),
+                      "error_file_kind": dict(fk), "error_type": dict(etype), "undefined_names": undef.most_common(30), "errors_naming_ats_global": dict(named),
                       "sites_with_cause_chain": len({f["site"] for f in bl if f["block"].get("cause_chains")}),
                       "cause_chain_writer_blocked": sum(1 for c in chains if c["writer_blocked"])}
         md += ["## 7. What breaks when ATS is blocked (blocking lists without their exceptions)", "",
                f"- sites compared: {len(bl)}; non-ATS visible area lost ≥2%: {len(coll)} ({pct(len(coll), len(bl))}%); new JS errors: {len(errs)} ({pct(len(errs), len(bl))}%)",
                f"- where new errors are thrown: {dict(fk)}",
                f"- errors whose message names an ATS global: {dict(named)}",
+               f"- error types: {dict(etype)}",
+               f"- most common missing names (`X is not defined` / reading 'X' / X is not a function): {undef.most_common(15)}",
                f"- sites where a lost element's owner script consumed an ATS global (instrumented cause chain): {S['block']['sites_with_cause_chain']}", ""]
         ex = []
         for f in sorted(bl, key=lambda f: -f["block"]["collateral_area_frac"])[:12]:

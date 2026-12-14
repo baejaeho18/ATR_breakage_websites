@@ -106,4 +106,4 @@ async function main() {
   }
   await Promise.all(Array.from({ length: o.workers }, worker));
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+main().then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });

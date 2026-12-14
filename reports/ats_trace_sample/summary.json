@@ -1,0 +1,581 @@
+{
+ "title": "ATS attachment survey",
+ "status": {
+  "ok": 281,
+  "http_5xx": 21,
+  "http_403_429": 71,
+  "http_4xx": 4,
+  "nav_error": 15,
+  "unreachable": 7,
+  "crawler_error": 1
+ },
+ "ats_volume": {
+  "ok_sites": 281,
+  "sites_with_ats": 268,
+  "sites_with_tracking_script": 241,
+  "ats_requests_per_site": {
+   "p25": 9,
+   "p50": 29,
+   "p75": 58,
+   "p90": 175,
+   "n": 281
+  },
+  "ats_scripts_per_site": {
+   "p25": 2,
+   "p50": 9,
+   "p75": 20,
+   "p90": 44,
+   "n": 281
+  },
+  "ats_share_1p_hosted": 3.2
+ },
+ "top_hosts_by_sites": [
+  [
+   "www.googletagmanager.com",
+   196
+  ],
+  [
+   "connect.facebook.net",
+   84
+  ],
+  [
+   "pagead2.googlesyndication.com",
+   73
+  ],
+  [
+   "ep2.adtrafficquality.google",
+   64
+  ],
+  [
+   "securepubads.g.doubleclick.net",
+   64
+  ],
+  [
+   "cdn.id5-sync.com",
+   55
+  ],
+  [
+   "sb.scorecardresearch.com",
+   54
+  ],
+  [
+   "static.chartbeat.com",
+   45
+  ],
+  [
+   "static.cloudflareinsights.com",
+   41
+  ],
+  [
+   "b-code.liadm.com",
+   35
+  ],
+  [
+   "c.amazon-adsystem.com",
+   34
+  ],
+  [
+   "ups-library.bqstreamer.com",
+   33
+  ],
+  [
+   "monti-config.bqstreamer.com",
+   33
+  ],
+  [
+   "ad491600-d805-4a2c-870f-efe057881bc2.edge.permutive.app",
+   32
+  ],
+  [
+   "mm.blueconic.net",
+   31
+  ],
+  [
+   "googleads.g.doubleclick.net",
+   30
+  ],
+  [
+   "static.criteo.net",
+   28
+  ],
+  [
+   "config.aps.amazon-adsystem.com",
+   28
+  ],
+  [
+   "www.google-analytics.com",
+   27
+  ],
+  [
+   "bat.bing.com",
+   27
+  ],
+  [
+   "www.clarity.ms",
+   24
+  ],
+  [
+   "eus.rubiconproject.com",
+   24
+  ],
+  [
+   "scripts.clarity.ms",
+   24
+  ],
+  [
+   "image6.pubmatic.com",
+   23
+  ],
+  [
+   "simage4.pubmatic.com",
+   23
+  ]
+ ],
+ "when": {
+  "tracking": {
+   "phase": {
+    "after_+3s": 359,
+    "before_fcp": 536,
+    "before_dcl": 364,
+    "dcl_to_load": 1243,
+    "load_to_+3s": 376
+   },
+   "t_request_ms": {
+    "p25": 2047.0,
+    "p50": 3745.0,
+    "p75": 6628.0,
+    "p90": 10016.0,
+    "n": 2878
+   }
+  },
+  "ads": {
+   "phase": {
+    "after_+3s": 674,
+    "dcl_to_load": 1063,
+    "load_to_+3s": 307,
+    "before_fcp": 171,
+    "before_dcl": 120
+   },
+   "t_request_ms": {
+    "p25": 4091.0,
+    "p50": 8209.0,
+    "p75": 13872.0,
+    "p90": 20426.0,
+    "n": 2335
+   }
+  }
+ },
+ "parser_blocking_like": {
+  "loads": 120,
+  "sites": 83,
+  "tracking_sites": 66
+ },
+ "who": {
+  "tracking": {
+   "external_3p_nonats": 372,
+   "tag_manager": 625,
+   "ats_tracking": 700,
+   "external_1p": 327,
+   "inline_1p": 270,
+   "static_html": 291,
+   "static_html_iframe": 36,
+   "ats_ads": 142,
+   "cmp": 109,
+   "unknown": 6
+  },
+  "ads": {
+   "external_3p_nonats": 167,
+   "ats_tracking": 154,
+   "cmp": 56,
+   "ats_ads": 1342,
+   "static_html_iframe": 369,
+   "static_html": 126,
+   "tag_manager": 32,
+   "inline_1p": 48,
+   "external_1p": 34,
+   "unknown": 7
+  }
+ },
+ "chain_depth_top": {
+  "2": 1398,
+  "3": 886,
+  "4": 406,
+  "5": 101,
+  "6": 18,
+  "1": 795,
+  "7": 5,
+  "8": 2
+ },
+ "frame": {
+  "tracking|top": 2713,
+  "ads|top": 898,
+  "tracking|iframe": 165,
+  "ads|iframe": 1437
+ },
+ "attach": {
+  "tracking": {
+   "inserts_elements": 8.7,
+   "inserts_resources": 28.7,
+   "owns_visible_area": 0.5,
+   "owns_above_fold": 0.3,
+   "adds_listeners": 52.3,
+   "network_sinks": 28.1,
+   "sendBeacon": 5.6,
+   "sets_cookies": 32.3,
+   "uses_storage": 35.0,
+   "fingerprint_apis": 0.6,
+   "defines_watched_global": 38.0,
+   "has_non_ats_consumer": 25.4
+  },
+  "ads": {
+   "inserts_elements": 14.2,
+   "inserts_resources": 34.3,
+   "owns_visible_area": 1.8,
+   "owns_above_fold": 1.1,
+   "adds_listeners": 49.4,
+   "network_sinks": 35.5,
+   "sendBeacon": 2.0,
+   "sets_cookies": 7.7,
+   "uses_storage": 30.8,
+   "fingerprint_apis": 0.6,
+   "defines_watched_global": 16.5,
+   "has_non_ats_consumer": 7.2
+  }
+ },
+ "tracking_listener_kinds": [
+  [
+   "pagehide@window",
+   858
+  ],
+  [
+   "visibilitychange@document",
+   604
+  ],
+  [
+   "load@window",
+   558
+  ],
+  [
+   "click@document",
+   391
+  ],
+  [
+   "message@window",
+   373
+  ],
+  [
+   "pageshow@window",
+   359
+  ],
+  [
+   "focus@window",
+   346
+  ],
+  [
+   "blur@window",
+   337
+  ],
+  [
+   "popstate@window",
+   244
+  ],
+  [
+   "hashchange@window",
+   184
+  ],
+  [
+   "auxclick@document",
+   165
+  ],
+  [
+   "mousedown@document",
+   161
+  ],
+  [
+   "submit@document",
+   155
+  ],
+  [
+   "resize@window",
+   145
+  ],
+  [
+   "load@el",
+   142
+  ],
+  [
+   "click@el",
+   135
+  ],
+  [
+   "click@body",
+   134
+  ],
+  [
+   "DOMContentLoaded@document",
+   130
+  ],
+  [
+   "beforeunload@window",
+   129
+  ],
+  [
+   "scroll@window",
+   123
+  ]
+ ],
+ "deps": {
+  "sites_with_non_ats_consumer": 211,
+  "share": 75.1,
+  "globals_by_sites": [
+   [
+    "dataLayer",
+    160
+   ],
+   [
+    "google_tag_data",
+    100
+   ],
+   [
+    "googletag",
+    98
+   ],
+   [
+    "google_tag_manager",
+    95
+   ],
+   [
+    "__tcfapi",
+    88
+   ],
+   [
+    "__gpp",
+    77
+   ],
+   [
+    "OneTrust",
+    45
+   ],
+   [
+    "__uspapi",
+    29
+   ],
+   [
+    "pbjs",
+    27
+   ],
+   [
+    "gtag",
+    25
+   ],
+   [
+    "chartbeat",
+    20
+   ],
+   [
+    "__cmp",
+    16
+   ],
+   [
+    "_satellite",
+    15
+   ],
+   [
+    "Didomi",
+    13
+   ],
+   [
+    "newrelic",
+    11
+   ],
+   [
+    "fbq",
+    9
+   ],
+   [
+    "COMSCORE",
+    8
+   ],
+   [
+    "_hsq",
+    8
+   ],
+   [
+    "ga",
+    7
+   ],
+   [
+    "utag",
+    7
+   ]
+  ],
+  "consumer_kind": {
+   "cmp": 401,
+   "external_3p": 787,
+   "anonymous_eval": 220,
+   "inline_1p": 81,
+   "external_1p": 528
+  },
+  "edge_kind": {
+   "global_read": 1775,
+   "global_call": 242
+  },
+  "read_before_defined_share": 15.4,
+  "phase": {
+   "before_fcp": 106,
+   "dcl_to_load": 1046,
+   "after_+3s": 227,
+   "before_dcl": 265,
+   "load_to_+3s": 373
+  },
+  "slack_ms_first_consumer_minus_request": {
+   "p25": -1267.0,
+   "p50": -70.0,
+   "p75": 497.0,
+   "p90": 1713.0,
+   "n": 731
+  }
+ },
+ "block": {
+  "sites": 280,
+  "collateral_ge_2pct": 53,
+  "new_errors": 55,
+  "collateral_area_frac": {
+   "p25": 0,
+   "p50": 0.0003,
+   "p75": 0.0137,
+   "p90": 0.0364,
+   "n": 280
+  },
+  "error_file_kind": {
+   "external_3p": 229,
+   "inline_1p": 16,
+   "external_1p": 58
+  },
+  "error_type": {
+   "other": 212,
+   "ReferenceError": 19,
+   "TypeError": 41,
+   "Error": 25,
+   "NetworkError": 1,
+   "SyntaxError": 5
+  },
+  "undefined_names": [
+   [
+    "split",
+    15
+   ],
+   [
+    "jQuery",
+    4
+   ],
+   [
+    "$",
+    4
+   ],
+   [
+    "window.lazyload",
+    2
+   ],
+   [
+    "FacebookSignal",
+    1
+   ],
+   [
+    "pa",
+    1
+   ],
+   [
+    "Visitor",
+    1
+   ],
+   [
+    "track",
+    1
+   ],
+   [
+    "init",
+    1
+   ],
+   [
+    "smartech",
+    1
+   ],
+   [
+    "urchinTracker",
+    1
+   ],
+   [
+    "gdmGoogleTagManager",
+    1
+   ],
+   [
+    "ns_",
+    1
+   ],
+   [
+    "bugsnag",
+    1
+   ],
+   [
+    "Tapad",
+    1
+   ],
+   [
+    "MG2Loader",
+    1
+   ],
+   [
+    "setAttribute",
+    1
+   ],
+   [
+    "indexOf",
+    1
+   ],
+   [
+    "cmd",
+    1
+   ],
+   [
+    "each",
+    1
+   ],
+   [
+    "xe",
+    1
+   ]
+  ],
+  "errors_naming_ats_global": {
+   "gtag": 5,
+   "analytics": 1
+  },
+  "sites_with_cause_chain": 30,
+  "cause_chain_writer_blocked": 26
+ },
+ "ext_vs_cdp": {
+  "sites": 280,
+  "ats_scripts_cdp": 6224,
+  "ats_scripts_ext": 6980,
+  "ats_scripts_both": 5689,
+  "ext_loader_known_via_hooks": 66.0,
+  "cdp_loader_known_via_initiator": 99.9,
+  "cdp_run_hooks_insert_seen": 77.7,
+  "dep_edges": {
+   "ext": 12962,
+   "cdp": 12927,
+   "both": 12194
+  },
+  "hooks_before_first_script": {
+   "ext": 100.0,
+   "cdp": 99.6
+  }
+ },
+ "coverage_called_fraction": {
+  "p25": 0.4276729559748428,
+  "p50": 0.5642673521850899,
+  "p75": 0.7428571428571429,
+  "p90": 1.0,
+  "n": 4864
+ }
+}

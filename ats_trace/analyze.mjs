@@ -258,7 +258,7 @@ function analyzeCdp(v) {
     cdp_initiator_known: rows.filter((x) => x.loader).length,
     hooks_insert_seen: rows.filter((x) => hookSawInsert(events, x.url)).length,
   };
-  return { facts, rows, edges, ctx: { finalUrl, site1, atsOf, visible, events, rows } };
+  return { facts, rows, edges, vanillaExceptions: v.exceptions || [], ctx: { finalUrl, site1, atsOf, visible, events, rows } };
 }
 
 function hookSawInsert(events, url) {
@@ -304,25 +304,31 @@ const normMsg = (m) => String(m || '').replace(/https?:\/\/\S+/g, 'URL').replace
 const elKey = (e) => `${e.tag}|${e.eid || ''}|${(e.cls || '').split(/\s+/)[0] || ''}|${e.text || ''}`;
 
 function analyzeBlock(v, cdpRes) {
+  cdpRes.vanillaExceptions = cdpRes.vanillaExceptions || [];
   const status = pageStatus(v);
   const out = { status };
   if (status !== 'ok' || !cdpRes || !cdpRes.ctx) return out;
   const { atsOf, visible: vanillaEls, finalUrl, site1 } = cdpRes.ctx;
   out.blocked = (v.blocked || []).length;
   out.blocked_scripts = (v.blocked || []).filter((b) => b.type === 'script').length;
-  // exceptions that appear only when ATS is blocked
-  const vanillaMsgs = new Set(cdpRes.ctx.events.filter((e) => e.kind === 'js_error' || e.kind === 'js_rejection').map((e) => normMsg(e.msg)));
-  const blockEvents = allHookEvents(v);
-  const newErrs = blockEvents.filter((e) => (e.kind === 'js_error' || e.kind === 'js_rejection') && !vanillaMsgs.has(normMsg(e.msg)));
+  // exceptions that appear only when ATS is blocked (CDP Runtime.exceptionThrown:
+  // has the throwing script URL and a stack even for cross-origin scripts)
+  const vanillaMsgs = new Set((cdpRes.vanillaExceptions || []).map((e) => normMsg(e.text.split('\n')[0])));
+  const newErrs = (v.exceptions || []).filter((e) => !vanillaMsgs.has(normMsg(e.text.split('\n')[0])));
   const atsGlobalsRe = /\b(ga|gtag|_gaq|dataLayer|googletag|adsbygoogle|fbq|_paq|_hsq|mixpanel|amplitude|analytics|hj|_satellite|utag|s_gi|Sentry|NREUM|newrelic|__tcfapi|ym|twq|ttq|pintrk|criteo_q|apstag|pbjs|OneTrust|Optanon|Didomi|Cookiebot|clarity|optimizely|google_tag_manager|_linkedin|lintrk|snaptr|COMSCORE|Raven|FS|LogRocket)\b/;
   out.new_errors = newErrs.slice(0, 15).map((e) => {
-    const file = e.file || (e.estack && (e.estack.match(/(https?:\/\/[^\s)]+):\d+:\d+/) || [])[1]) || '';
+    const file = e.url || (e.stack && e.stack.find((f) => f.url) || {}).url || '';
+    const msg = e.text.split('\n')[0];
     return {
-      msg: e.msg.slice(0, 160), file: noQuery(file).slice(0, 160),
-      file_kind: !file ? 'unknown' : bare(file) === bare(finalUrl) ? 'inline_1p' : atsOf(file) ? 'ats' : etld1(file) === site1 ? 'external_1p' : 'external_3p',
-      names_ats_global: (e.msg.match(atsGlobalsRe) || [])[1] || null,
+      msg: msg.slice(0, 160), file: noQuery(file).slice(0, 160),
+      file_kind: !file ? 'unknown' : bare(file) === bare(finalUrl) ? 'inline_1p' : atsOf(file) ? 'ats' : CMP_RE.test(file) ? 'cmp' : etld1(file) === site1 ? 'external_1p' : 'external_3p',
+      error_type: (msg.match(/^(?:Uncaught )?(\w*Error)/) || [])[1] || 'other',
+      names_ats_global: (msg.match(atsGlobalsRe) || [])[1] || null,
+      undefined_name: (msg.match(/(\S+) is not defined|Cannot read properties of (?:undefined|null) \(reading '([^']+)'\)|(\S+) is not a function/) || []).slice(1).find(Boolean) || null,
     };
   });
+  // resource-load failures caught by the hooks' capture-phase error listener
+  out.resource_errors = allHookEvents(v).filter((e) => e.kind === 'js_error' && e.msg === 'undefined' && !e.file).length;
   out.n_new_errors = newErrs.length;
   // visible elements present without blocking but missing with blocking
   const blockTop = topHooks(v);
