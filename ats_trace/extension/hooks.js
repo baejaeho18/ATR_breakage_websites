@@ -260,18 +260,144 @@
   }
 
   // --- event listeners (where scripts hook into the page) ------------------------
+  // Interaction-type listeners are wrapped so we see whether they actually run and throw.
+  // Listeners on script/link/img/iframe for load/error record a load-outcome dependency.
   const ael = EventTarget.prototype.addEventListener;
+  const rel = EventTarget.prototype.removeEventListener;
+  const INTER = new Set(['click', 'submit', 'input', 'change', 'keydown', 'keyup', 'mousedown', 'mouseup', 'pointerdown', 'pointerup', 'touchstart', 'touchend', 'focus']);
+  const LOADTAGS = new Set(['SCRIPT', 'LINK', 'IMG', 'IFRAME']);
+  const wrapped = new WeakMap(); // fn -> wrapper
+  const interactives = []; // [WeakRef(el), counter]
+  const loadDeps = new Set();
+  function loadDep(el, type, how, st) {
+    const w = who(st);
+    const src = String(el.src || el.href || '').slice(0, 300);
+    const key = `${w}|${type}|${src}`;
+    if (loadDeps.has(key) || loadDeps.size > 400) return;
+    loadDeps.add(key);
+    emit('load_handler', { tag: el.tagName.toLowerCase(), type, how, src }, st);
+  }
   EventTarget.prototype.addEventListener = function atsAEL(type, fn, opts) {
+    let f = fn;
     try {
       const tgt = this === window ? 'window' : this === document ? 'document'
         : (this && this.nodeType === 1) ? (this.tagName.toLowerCase() + (this.id ? `#${this.id}` : '')) : (this && this.constructor && this.constructor.name);
       const st = stack(); const w = who(st);
       const key = `listen|${w}|${type}|${tgt}`;
-      if (!counters.has(key)) {
-        counters.set(key, { kind: 'listen', who: w, type: String(type), target: tgt, n: 1, first_t: now(), el: this && this.nodeType === 1 ? describe(this) : undefined, chain: [...new Set(st.map((f) => f.url))].slice(0, 8) });
-      } else counters.get(key).n += 1;
-    } catch (e) { /* ignore */ }
-    return ael.call(this, type, fn, opts);
+      let c = counters.get(key);
+      if (!c) {
+        c = { kind: 'listen', who: w, type: String(type), target: tgt, n: 1, first_t: now(), el: this && this.nodeType === 1 ? describe(this) : undefined, chain: [...new Set(st.map((x) => x.url))].slice(0, 8), runs: 0, throws: 0 };
+        counters.set(key, c);
+        if (this && this.nodeType === 1 && INTER.has(String(type)) && interactives.length < 600 && window.WeakRef) interactives.push([new WeakRef(this), c]);
+      } else c.n += 1;
+      if (this && this.nodeType === 1 && LOADTAGS.has(this.tagName) && (type === 'load' || type === 'error')) loadDep(this, type, 'listener', st);
+      if (typeof fn === 'function' && INTER.has(String(type))) {
+        f = wrapped.get(fn);
+        if (!f) {
+          f = function atsListener(...a) {
+            c.runs += 1; if (!c.last_run) c.first_run = now(); c.last_run = now();
+            try { return fn.apply(this, a); } catch (e) { c.throws += 1; c.err = String(e && e.message || e).slice(0, 160); throw e; }
+          };
+          wrapped.set(fn, f);
+        }
+      }
+    } catch (e) { f = fn; }
+    return ael.call(this, type, f, opts);
+  };
+  EventTarget.prototype.removeEventListener = function atsREL(type, fn, opts) {
+    return rel.call(this, type, (typeof fn === 'function' && wrapped.get(fn)) || fn, opts);
+  };
+  for (const C of [window.HTMLScriptElement, window.HTMLLinkElement, window.HTMLImageElement, window.HTMLIFrameElement]) {
+    if (!C) continue;
+    for (const prop of ['onload', 'onerror']) {
+      const d = Object.getOwnPropertyDescriptor(HTMLElement.prototype, prop) || Object.getOwnPropertyDescriptor(C.prototype, prop);
+      if (!d || !d.set) continue;
+      try {
+        Object.defineProperty(C.prototype, prop, {
+          configurable: true, enumerable: d.enumerable, get() { return d.get.call(this); },
+          set(v) { try { if (typeof v === 'function') loadDep(this, prop.slice(2), 'property', stack()); } catch (e) { /* ignore */ } return d.set.call(this, v); },
+        });
+      } catch (e) { /* ignore */ }
+    }
+  }
+
+  // Interaction probe, driven by the crawler: list elements with interaction handlers, then
+  // activate one and report whether its handlers ran, threw, or changed the DOM.
+  trace.interactives = function () {
+    const out = [];
+    for (let i = 0; i < interactives.length; i += 1) {
+      const el = interactives[i][0].deref(); const c = interactives[i][1];
+      if (!el || !el.isConnected) continue;
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      if (r.width < 4 || r.height < 4 || cs.visibility === 'hidden' || cs.display === 'none') continue;
+      out.push({ i, who: c.who, type: c.type, el: describe(el), text: (el.innerText || el.value || '').trim().slice(0, 40), href: el.getAttribute && el.getAttribute('href') });
+    }
+    return out;
+  };
+  const elKey = (el) => { const d = describe(el); const tx = [...el.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent.trim()).join(' ').slice(0, 60); return `${d.tag}|${d.eid || ''}|${(d.cls || '').split(/\s+/)[0] || ''}|${tx}`; };
+  trace.keyOf = (i) => { const el = interactives[i] && interactives[i][0].deref(); return el ? elKey(el) : null; };
+  // probe the element with this key (as found in another visit); it may have no handlers here
+  trace.probeKey = function (key) {
+    for (let i = 0; i < interactives.length; i += 1) { const el = interactives[i][0].deref(); if (el && el.isConnected && elKey(el) === key) return trace.probeEl(el, key); }
+    for (const el of document.querySelectorAll('*')) if (elKey(el) === key) return trace.probeEl(el, key);
+    return Promise.resolve({ key, found: false });
+  };
+  // navigation probe: one same-site link, preferably in the header/nav
+  trace.pickLink = function () {
+    const host = location.hostname.replace(/^www\./, '');
+    const cands = [...document.querySelectorAll('a[href]')].filter((a) => {
+      try {
+        const u = new URL(a.href, location.href);
+        if (!/^https?:$/.test(u.protocol) || !u.hostname.replace(/^www\./, '').endsWith(host) || u.pathname === location.pathname || a.target === '_blank') return false;
+        const r = a.getBoundingClientRect(); return r.width > 8 && r.height > 8 && getComputedStyle(a).visibility !== 'hidden';
+      } catch (e) { return false; }
+    });
+    const inNav = cands.filter((a) => a.closest('nav,header,[role=navigation]'));
+    const a = inNav[0] || cands[0];
+    return a ? { key: elKey(a), href: a.href } : null;
+  };
+  trace.clickLink = function (key, href) {
+    const all = [...document.querySelectorAll('a[href]')];
+    const a = all.find((x) => elKey(x) === key && x.href === href) || all.find((x) => x.href === href);
+    if (!a) return { found: false };
+    a.scrollIntoView({ block: 'center' });
+    setTimeout(() => { try { a.click(); } catch (e) { /* ignore */ } }, 0);
+    return { found: true };
+  };
+  trace.probe = function (i) { const el = interactives[i] && interactives[i][0].deref(); return el ? trace.probeEl(el, elKey(el)) : Promise.resolve({ i, found: false }); };
+  trace.probeEl = function (el, key) {
+    return new Promise((resolve) => {
+      if (!el || !el.isConnected) { resolve({ key, found: false }); return; }
+      const mine = interactives.filter((x) => x[0].deref() === el).map((x) => x[1]);
+      const before = mine.map((c) => [c.runs, c.throws]);
+      const errs0 = trace.events.filter((e) => e.kind === 'js_error').length;
+      let muts = 0;
+      const mo = new MutationObserver((l) => { muts += l.length; });
+      mo.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
+      const stop = (ev) => { ev.preventDefault(); };
+      ael.call(window, 'click', stop); ael.call(window, 'submit', stop);
+      const t = now();
+      try {
+        el.scrollIntoView({ block: 'center' });
+        const types = new Set(mine.map((c) => c.type));
+        if (types.has('focus')) el.focus();
+        if (types.has('input') || types.has('change') || types.has('keydown') || types.has('keyup')) {
+          if ('value' in el && !/checkbox|radio/.test(el.type || '')) { el.value = 'test'; }
+          for (const ty of ['keydown', 'input', 'keyup', 'change']) el.dispatchEvent(new Event(ty, { bubbles: true }));
+        }
+        for (const ty of ['pointerdown', 'mousedown', 'touchstart']) if (types.has(ty)) el.dispatchEvent(new Event(ty, { bubbles: true }));
+        el.click();
+      } catch (e) { /* ignore */ }
+      setTimeout(() => {
+        mo.disconnect(); rel.call(window, 'click', stop); rel.call(window, 'submit', stop);
+        resolve({
+          key, found: true, t, el: describe(el), who: mine[0] && mine[0].who, n_handlers: mine.length, types: [...new Set(mine.map((c) => c.type))],
+          ran: mine.some((c, k) => c.runs > before[k][0]), threw: mine.some((c, k) => c.throws > before[k][1]),
+          err: (mine.find((c) => c.err) || {}).err, muts, new_errors: trace.events.filter((e) => e.kind === 'js_error').length - errs0,
+        });
+      }, 500);
+    });
   };
 
   // --- ATS globals: who defines, who reads, who calls -----------------------------
@@ -320,6 +446,11 @@
   // --- errors -----------------------------------------------------------------------------
   ael.call(window, 'error', (ev) => {
     try {
+      const tg = ev.target;
+      if (tg && tg !== window && tg.nodeType === 1) {
+        emit('res_error', { tag: tg.tagName.toLowerCase(), src: String(tg.src || tg.href || '').slice(0, 300) }, []);
+        return;
+      }
       emit('js_error', {
         msg: String(ev.message).slice(0, 300), file: ev.filename, line: ev.lineno, col: ev.colno,
         estack: ev.error && ev.error.stack ? String(ev.error.stack).slice(0, 1500) : undefined,
@@ -329,7 +460,12 @@
   ael.call(window, 'unhandledrejection', (ev) => {
     try {
       const r = ev.reason;
-      emit('js_rejection', { msg: String(r && r.message ? r.message : r).slice(0, 300), estack: r && r.stack ? String(r.stack).slice(0, 1500) : undefined }, []);
+      const isEv = r && typeof Event !== 'undefined' && r instanceof Event;
+      const tg = isEv ? r.target : null;
+      emit('js_rejection', {
+        msg: String(r && r.message ? r.message : r).slice(0, 300), estack: r && r.stack ? String(r.stack).slice(0, 1500) : undefined,
+        reason_event: isEv ? r.type : undefined, reason_src: tg && tg.nodeType === 1 ? String(tg.src || tg.href || '').slice(0, 300) : undefined,
+      }, []);
     } catch (e) { /* ignore */ }
   });
 

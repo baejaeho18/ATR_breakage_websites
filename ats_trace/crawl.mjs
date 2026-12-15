@@ -21,7 +21,7 @@ import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { ATS_GLOBALS } from './lib/ats_globals.mjs';
-import { loadBlockingEngine, classifyUrl } from './lib/classify.mjs';
+import { loadBlockingEngine, classifyUrl, loadFixedEngine, fixedDecision, loadFixTargetEngine, fixTarget } from './lib/classify.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(require.resolve('playwright', { paths: [process.cwd(), '/opt/node-tools/node_modules'] }));
@@ -39,6 +39,9 @@ function parseArgs(argv) {
     else if (a === '--limit') o.limit = +argv[++i];
     else if (a === '--offset') o.offset = +argv[++i];
     else if (a === '--workers') o.workers = +argv[++i];
+    else if (a === '--modes') o.modes = argv[++i];
+    else if (a === '--probe') o.probe = +argv[++i];
+    else if (a === '--sites-rules') o.sitesRules = argv[++i];
     else if (a === '--coverage') o.coverage = true;
     else if (a === '--screenshot') o.screenshot = true;
     else if (a === '--only') o.only = new Set(argv[++i].split(','));
@@ -47,7 +50,10 @@ function parseArgs(argv) {
     else if (a === '--force') o.force = true;
     else throw new Error(`unknown arg ${a}`);
   }
-  if (!['cdp', 'ext', 'block'].includes(o.mode)) throw new Error('--mode cdp|ext|block');
+  o.probe = o.probe === undefined ? 8 : o.probe;
+  o.sitesRules = o.sitesRules || '/home/user/atr_data/sites.jsonl';
+  o.modes = (o.modes || o.mode || '').split(',').filter(Boolean);
+  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed'].includes(m))) throw new Error('--modes cdp,block,fixed,ext');
   return o;
 }
 
@@ -104,19 +110,36 @@ async function scrollAround(page) {
   } catch (e) { /* navigation or closed */ }
 }
 
-async function visitCdp(env, site, opt, engine) {
+const GIF = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
+function noopBody(type) {
+  if (type === 'script') return { status: 200, contentType: 'application/javascript', body: '' };
+  if (type === 'stylesheet') return { status: 200, contentType: 'text/css', body: '' };
+  if (type === 'image') return { status: 200, contentType: 'image/gif', body: GIF };
+  if (type === 'document') return { status: 200, contentType: 'text/html', body: '<!doctype html><html><body></body></html>' };
+  return { status: 200, contentType: 'text/plain', body: '' };
+}
+
+async function visitCdp(env, site, opt, engines, mode) {
   const ctx = await env.browser.newContext(UA_VIEWPORT);
   await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${HOOKS}`);
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
-  const rec = { net: [], scripts: [], exceptions: [], frames: [], lifecycle: [], blocked: [], console: [] };
+  const rec = { net: [], scripts: [], exceptions: [], frames: [], lifecycle: [], blocked: [], console: [], fix_targets: [], fixed_allowed: [] };
+  const ctxFrame = new Map();
+  cdp.on('Runtime.executionContextCreated', (e) => { const f = e.context.auxData && e.context.auxData.frameId; if (f) ctxFrame.set(e.context.id, f); });
   const T = (ts) => ts; // CDP monotonic seconds; converted using wallTime of first request below
+  cdp.on('Network.requestWillBeSent', (e) => {
+    try {
+      const ft = fixTarget(engines.target, e.request.url, e.documentURL || `https://${site}/`, RTYPE[String(e.type || '').toLowerCase()] || 'other');
+      if (ft && rec.fix_targets.length < 300) rec.fix_targets.push({ id: e.requestId, url: e.request.url.slice(0, 500), type: e.type, rule: ft.slice(0, 300) });
+    } catch (err) { /* ignore */ }
+  });
   cdp.on('Network.requestWillBeSent', (e) => rec.net.push({ ev: 'req', id: e.requestId, url: e.request.url.slice(0, 500), method: e.request.method, type: e.type, frame: e.frameId, loader: e.loaderId, ts: T(e.timestamp), wall: e.wallTime, initiator: trimInitiator(e.initiator), redirect_from: e.redirectResponse ? e.redirectResponse.url.slice(0, 300) : undefined, prio: e.request.initialPriority }));
   cdp.on('Network.responseReceived', (e) => rec.net.push({ ev: 'resp', id: e.requestId, ts: T(e.timestamp), status: e.response.status, mime: e.response.mimeType, cached: e.response.fromDiskCache || undefined }));
   cdp.on('Network.loadingFinished', (e) => rec.net.push({ ev: 'done', id: e.requestId, ts: T(e.timestamp), bytes: e.encodedDataLength }));
   cdp.on('Network.loadingFailed', (e) => rec.net.push({ ev: 'fail', id: e.requestId, ts: T(e.timestamp), error: e.errorText, blocked: e.blockedReason }));
   cdp.on('Debugger.scriptParsed', (e) => rec.scripts.push({ id: e.scriptId, url: e.url.slice(0, 500), hash: e.hash, len: e.length, ctx: e.executionContextId, module: e.isModule || undefined, src_url: e.hasSourceURL || undefined, lines: e.endLine, made_by: e.stackTrace ? stackUrls(e.stackTrace) : undefined, embedder: e.embedderName ? e.embedderName.slice(0, 300) : undefined, t: Date.now() }));
-  cdp.on('Runtime.exceptionThrown', (e) => rec.exceptions.push({ t: Date.now(), text: (e.exceptionDetails.exception && e.exceptionDetails.exception.description || e.exceptionDetails.text || '').slice(0, 400), url: e.exceptionDetails.url, line: e.exceptionDetails.lineNumber, stack: e.exceptionDetails.stackTrace ? stackUrls(e.exceptionDetails.stackTrace) : undefined }));
+  cdp.on('Runtime.exceptionThrown', (e) => rec.exceptions.push({ t: Date.now(), frame: ctxFrame.get(e.exceptionDetails.executionContextId), text: (e.exceptionDetails.exception && e.exceptionDetails.exception.description || e.exceptionDetails.text || '').slice(0, 400), url: e.exceptionDetails.url, line: e.exceptionDetails.lineNumber, stack: e.exceptionDetails.stackTrace ? stackUrls(e.exceptionDetails.stackTrace) : undefined }));
   cdp.on('Page.frameAttached', (e) => rec.frames.push({ frame: e.frameId, parent: e.parentFrameId, made_by: e.stack ? stackUrls(e.stack) : undefined, t: Date.now() }));
   cdp.on('Page.lifecycleEvent', (e) => { if (['DOMContentLoaded', 'load', 'firstContentfulPaint', 'firstMeaningfulPaint', 'networkIdle'].includes(e.name)) rec.lifecycle.push({ name: e.name, frame: e.frameId, ts: e.timestamp }); });
   cdp.on('Runtime.consoleAPICalled', (e) => { if (e.type === 'error' && rec.console.length < 200) rec.console.push({ t: Date.now(), text: e.args.map((a) => a.value ?? a.description ?? '').join(' ').slice(0, 300), stack: e.stackTrace ? stackUrls(e.stackTrace) : undefined }); });
@@ -130,19 +153,28 @@ async function visitCdp(env, site, opt, engine) {
     await cdp.send('Profiler.enable');
     await cdp.send('Profiler.startPreciseCoverage', { callCount: true, detailed: false, allowTriggeredUpdates: false });
   }
-  if (opt.mode === 'block') {
+  if (mode === 'block' || mode === 'fixed') {
     await ctx.route('**/*', (route) => {
       const r = route.request();
-      const c = classifyUrl(engine, r.url(), r.frame() ? safeFrameUrl(r.frame()) || `https://${site}/` : `https://${site}/`, RTYPE[r.resourceType()] || 'other');
-      if (c && r.resourceType() !== 'document') {
+      let fr = null; try { fr = r.frame(); } catch (e) { fr = null; }
+      if (r.isNavigationRequest() && (fr === page.mainFrame() || (!fr && r.resourceType() === 'document' && r.url() === page.url()))) return route.continue();
+      if (r.isNavigationRequest() && fr === null && !page.url().startsWith('http')) return route.continue();
+      const src = fr ? safeFrameUrl(fr) || `https://${site}/` : `https://${site}/`;
+      const ty = r.resourceType() === 'document' ? 'sub_frame' : (RTYPE[r.resourceType()] || 'other');
+      if (mode === 'block') {
+        const c = classifyUrl(engines.block, r.url(), src, ty);
+        if (!c) return route.continue();
         rec.blocked.push({ url: r.url().slice(0, 500), type: r.resourceType(), category: c.category, filter: c.filter });
         return route.abort('blockedbyclient');
       }
-      if (c && r.resourceType() === 'document' && r.frame() !== page.mainFrame()) {
-        rec.blocked.push({ url: r.url().slice(0, 500), type: 'subdocument', category: c.category, filter: c.filter });
-        return route.abort('blockedbyclient');
+      const d = fixedDecision(engines.fixed, r.url(), src, ty);
+      if (d.action === 'allow') {
+        if (d.exception && rec.fixed_allowed.length < 300) rec.fixed_allowed.push({ url: r.url().slice(0, 500), type: r.resourceType(), category: d.category, exception: d.exception.slice(0, 300) });
+        return route.continue();
       }
-      return route.continue();
+      rec.blocked.push({ url: r.url().slice(0, 500), type: r.resourceType(), category: d.category, filter: d.filter, action: d.action });
+      if (d.action === 'redirect') return route.fulfill(noopBody(r.resourceType()));
+      return route.abort('blockedbyclient');
     });
   }
   return { ctx, page, cdp, rec, close: () => ctx.close().catch(() => {}) };
@@ -172,11 +204,59 @@ async function visitExt(env) {
   return { page, rec: {}, close: () => page.close().catch(() => {}) };
 }
 
-async function runSite(env, s, opt, engine) {
+// Interaction probe: activate elements with interaction handlers. The first mode of a site
+// picks the elements; later modes probe the same element keys, so a lost handler shows up as
+// "found but nothing ran".
+async function probe(v, opt, keys, linkKey) {
+  const page = v.page;
+  const out = { picked: null, results: [], navigated: false };
+  const mainUrl = page.url();
+  let ks = keys;
+  if (!ks) {
+    const list = await page.evaluate(() => window.__atsTrace.interactives()).catch(() => []);
+    const seen = new Set(); const perWho = new Map(); ks = [];
+    for (const it of list) {
+      const href = it.href || '';
+      if (it.el.tag === 'a' && href && !/^(#|javascript:)/i.test(href)) continue; // would navigate
+      const k = await page.evaluate((i) => window.__atsTrace.keyOf(i), it.i).catch(() => null);
+      if (!k || seen.has(k)) continue;
+      const w = it.who || ''; if ((perWho.get(w) || 0) >= 3) continue;
+      seen.add(k); perWho.set(w, (perWho.get(w) || 0) + 1); ks.push(k);
+      if (ks.length >= opt.probe) break;
+    }
+    out.picked = ks;
+  }
+  for (const k of ks) {
+    const n0 = v.rec.net ? v.rec.net.length : 0;
+    const r = await Promise.race([page.evaluate((key) => window.__atsTrace.probeKey(key), k), new Promise((res) => setTimeout(() => res({ key: k, timeout: true }), 3000))]).catch((e) => ({ key: k, error: String(e.message).slice(0, 120) }));
+    if (v.rec.net) r.requests = v.rec.net.slice(n0).filter((x) => x.ev === 'req').length;
+    out.results.push(r);
+    if (page.url() !== mainUrl) { out.navigated = true; break; }
+  }
+  // navigation: click one same-site link (last, since it leaves the page)
+  if (!out.navigated) {
+    const link = linkKey || await page.evaluate(() => window.__atsTrace.pickLink()).catch(() => null);
+    out.link = { picked: linkKey ? undefined : link };
+    if (link) {
+      const n0 = v.rec.net ? v.rec.net.length : 0;
+      const t0 = Date.now();
+      const r = await page.evaluate(([k, h]) => window.__atsTrace.clickLink(k, h), [link.key, link.href]).catch((e) => ({ error: String(e.message).slice(0, 100) }));
+      out.link.found = r.found;
+      if (r.found) {
+        const navd = await page.waitForURL((u) => u.href !== mainUrl, { timeout: 5000 }).then(() => true).catch(() => false);
+        out.link.navigated = navd; out.link.nav_ms = navd ? Date.now() - t0 : null; out.link.to = page.url().slice(0, 300);
+        if (v.rec.net) out.link.requests = v.rec.net.slice(n0).filter((x) => x.ev === 'req').length;
+      }
+    }
+  }
+  return out;
+}
+
+async function runSite(env, s, opt, engines, mode, probeKeys) {
   const url = `https://${s.site}/`;
   const t0 = Date.now();
-  const v = opt.mode === 'ext' ? await visitExt(env) : await visitCdp(env, s.site, opt, engine);
-  const out = { site: s.site, url, mode: opt.mode, started: t0, nav: null, error: null };
+  const v = mode === 'ext' ? await visitExt(env) : await visitCdp(env, s.site, opt, engines, mode);
+  const out = { site: s.site, url, mode, v: 3, started: t0, nav: null, error: null };
   try {
     try {
       const resp = await v.page.goto(url, { waitUntil: 'load', timeout: 30000 });
@@ -187,7 +267,8 @@ async function runSite(env, s, opt, engine) {
     await v.page.waitForTimeout(opt.settle);
     await scrollAround(v.page);
     out.hooks = await collectHooks(v.page);
-    if (opt.mode === 'ext') {
+    if (opt.probe > 0 && out.nav && !out.nav.error) out.probe = await probe(v, opt, probeKeys && probeKeys.keys, probeKeys && probeKeys.link);
+    if (mode === 'ext') {
       out.webrequest = await env.sw.evaluate(() => self.__atsNet.splice(0));
     } else {
       if (opt.coverage) {
@@ -216,37 +297,53 @@ async function main() {
   const all = fs.readFileSync(opt.sites, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
   let sites = opt.only ? all.filter((s) => opt.only.has(s.site)) : all;
   sites = sites.slice(opt.offset, opt.offset + opt.limit);
-  const dir = path.join(opt.out, opt.mode);
-  fs.mkdirSync(dir, { recursive: true });
-  const todo = sites.filter((s) => opt.force || !fs.existsSync(path.join(dir, `${s.site}.json.gz`)));
-  const engine = opt.mode === 'block' ? loadBlockingEngine(opt.lists) : null;
-  console.error(`[${opt.mode}] ${todo.length}/${sites.length} sites to visit, ${opt.workers} workers`);
+  for (const m of opt.modes) fs.mkdirSync(path.join(opt.out, m), { recursive: true });
+  const outFile = (m, s) => path.join(opt.out, m, `${s.site}.json.gz`);
+  const todo = sites.filter((s) => opt.force || opt.modes.some((m) => !fs.existsSync(outFile(m, s))));
+  const engines = {
+    block: loadBlockingEngine(opt.lists),
+    fixed: opt.modes.includes('fixed') ? loadFixedEngine(opt.lists, opt.sitesRules) : null,
+    target: loadFixTargetEngine(opt.sitesRules),
+  };
+  console.error(`[${opt.modes.join(',')}] ${todo.length}/${sites.length} sites to visit, ${opt.workers} workers`);
   let done = 0;
   const started = Date.now();
   async function worker(wi) {
-    let env = await launch(opt.mode);
-    let n = 0;
+    const envs = {};
+    const need = (m) => (m === 'ext' ? 'ext' : 'plain');
+    const get = async (m) => { const k = need(m); if (!envs[k]) envs[k] = { env: await launch(k === 'ext' ? 'ext' : 'cdp'), n: 0 }; return envs[k]; };
+    const reset = async (m) => { const k = need(m); if (envs[k]) await envs[k].env.close(); envs[k] = null; };
     while (todo.length) {
       const s = todo.shift();
-      let res;
-      try {
-        res = await Promise.race([
-          runSite(env, s, opt, engine),
-          new Promise((_, rej) => setTimeout(() => rej(new Error('site timeout 90s')), 90000)),
-        ]);
-      } catch (e) {
-        res = { site: s.site, mode: opt.mode, error: String(e.message).slice(0, 300) };
-        await env.close(); env = await launch(opt.mode); n = 0;
+      let keys = null;
+      for (const m of opt.modes) {
+        if (!opt.force && fs.existsSync(outFile(m, s))) {
+          if (!keys) { try { const pr = JSON.parse(zlib.gunzipSync(fs.readFileSync(outFile(m, s)))).probe || {}; if (pr.picked) keys = { keys: pr.picked, link: pr.link && pr.link.picked }; } catch (e) { /* ignore */ } }
+          continue;
+        }
+        const e = await get(m);
+        let res;
+        try {
+          res = await Promise.race([
+            runSite(e.env, s, opt, engines, m, keys),
+            new Promise((_, rej) => setTimeout(() => rej(new Error('site timeout 90s')), 90000)),
+          ]);
+        } catch (err) {
+          res = { site: s.site, mode: m, v: 3, error: String(err.message).slice(0, 300) };
+          await reset(m);
+        }
+        if (!keys && res.probe && res.probe.picked) keys = { keys: res.probe.picked, link: res.probe.link && res.probe.link.picked };
+        fs.writeFileSync(outFile(m, s), zlib.gzipSync(JSON.stringify(res)));
+        const cur = envs[need(m)];
+        if (cur) { cur.n += 1; if (cur.n >= 40) await reset(m); }
       }
-      fs.writeFileSync(path.join(dir, `${s.site}.json.gz`), zlib.gzipSync(JSON.stringify(res)));
-      done += 1; n += 1;
-      if (done % 10 === 0 || done === sites.length) {
+      done += 1;
+      if (done % 10 === 0 || done === todo.length + done) {
         const rate = (Date.now() - started) / done / 1000;
-        console.error(`[${opt.mode}] w${wi} ${done} done, ${rate.toFixed(1)} s/site, eta ${Math.round(rate * todo.length / 60)} min`);
+        console.error(`[crawl] w${wi} ${done} sites done, ${rate.toFixed(1)} s/site, eta ${Math.round(rate * todo.length / 60)} min`);
       }
-      if (n >= 40) { await env.close(); env = await launch(opt.mode); n = 0; }
     }
-    await env.close();
+    for (const k of Object.keys(envs)) if (envs[k]) await envs[k].env.close();
   }
   await Promise.all(Array.from({ length: opt.workers }, (_, i) => worker(i)));
 }
