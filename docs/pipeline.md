@@ -7,6 +7,8 @@
 
 ---
 
+> **2026-12-15 갱신**: 측정 대상과 방식을 다시 정했다(9,366개 전부, fix rule 대상 표시, 기능적 breakage 계측). 기능적 breakage의 정의, 유형, 임시조치, LLM 입출력은 [`functional_breakage.md`](functional_breakage.md)를 본다. 아래 §1의 숫자는 이전 측정(tracking 관련 4,426개, 표본 400개)이며 v3 전수 크롤이 끝나면 다시 쓴다.
+
 ## 0. 측정 개요
 
 | 항목 | 값 |
