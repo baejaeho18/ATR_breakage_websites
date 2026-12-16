@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATS 차단 breakage 도해</title>
+<meta name="claude:search" content="웹페이지가 로드되는 과정, ATS(광고·추적) 차단이 무엇을 없애는지, 그로 인해 시각적·기능적·성능·내비게이션 breakage가 어떤 과정으로 드러나거나 잠복하는지를 그림으로 설명하는 페이지. 실시간 패치 파이프라인과 측정 파이프라인 도식, 유형별 발생 과정 카드와 시간축을 담고 있다. 연구 설명 자료, 다이어그램 모음.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e4eaeb);--mut:light-dark(#5b6168,#9aa6a8);--teal:light-dark(#0b5d63,#5bb8bf);--tealbg:light-dark(#e3f0f1,#12302f);--red:light-dark(#c8402f,#ff7f6b);--redbg:light-dark(#fbe9e6,#3a1c17);--rule:light-dark(#d9dcdf,#2a3638);--card:light-dark(#f6f7f8,#121c1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif KR",Georgia,serif;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:18px;margin:0 0 .3em}
+p{max-width:70ch;margin:.4em 0 1em}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--teal);color:#fff}
+.top p{color:#e8f3f4}
+.top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:center}
+@media(max-width:860px){.top .in{grid-template-columns:minmax(0,1fr)}}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;white-space:nowrap}
+nav a{color:var(--teal);text-decoration:none}nav a:hover{text-decoration:underline}
+figure{margin:18px 0 8px}figcaption{color:var(--mut);font-size:14px;margin-top:6px;max-width:80ch}
+.fig{overflow-x:auto}svg.d{width:100%;height:auto;display:block;min-width:620px}
+svg text{font-family:"Noto Sans KR",sans-serif}
+.alt{background:var(--card)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:14px 0}
+.st{flex:1 1 150px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:14px}
+.st b{display:block;font-size:15px}
+.arr{align-self:center;color:var(--mut)}
+.tl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:6px 14px;align-items:center;margin:14px 0}
+.track{position:relative;height:26px;border-bottom:1px solid var(--rule)}
+.track .hide{position:absolute;top:8px;height:10px;background:var(--tealbg);border:1px solid var(--teal);border-radius:5px}
+.dot{position:absolute;top:6px;width:14px;height:14px;border-radius:50%;margin-left:-7px}
+.dot.c{background:var(--red)}.dot.s{background:var(--ink)}
+.ticks{position:relative;height:22px;font-size:13px;color:var(--mut)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.key{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:16px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.pc{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.pc .g{font-size:13px;color:var(--mut)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.ch{font-size:13.5px;padding:5px 9px;border-radius:6px;border:1px solid var(--rule);background:var(--card)}
+.ch.ats{border-color:var(--teal)}
+.ch.x{border:1.5px dashed var(--red);color:var(--red);background:var(--redbg);text-decoration:line-through}
+.ch.f{border-color:var(--red);color:var(--red)}
+.ch.s{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
+.ch.ok{background:var(--tealbg);border-color:var(--teal)}
+.chain .a{color:var(--mut);font-size:13px}
+.pc dl{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:2px 10px;margin:8px 0 0;font-size:14px}
+.pc dt{color:var(--mut)}.pc dd{margin:0}
+.mini{position:relative;height:14px;margin:12px 0 2px;border-bottom:1px solid var(--rule)}
+.mini .hide{position:absolute;top:3px;height:8px;background:var(--tealbg);border:1px solid var(--teal);border-radius:4px}
+.mini .dot{top:0;width:11px;height:11px;margin-left:-5.5px}
+.mt{position:relative;height:18px;font-size:12.5px;color:var(--mut)}.mt span{position:absolute;transform:translateX(-50%);white-space:nowrap}.mt span:first-child{transform:none}.mt span:last-child{transform:translateX(-100%)}
+.bars{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:8px 12px;align-items:center;font-size:15px;margin:14px 0}
+.bar{height:16px;background:var(--rule);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.bar.r i{background:var(--red)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.gh{margin-top:28px}
+@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr)}.bars{grid-template-columns:minmax(0,1fr) auto}.bars .bar{grid-column:1/-1}}
+@media(prefers-reduced-motion:no-preference){.pc{transition:border-color .2s}.pc:hover{border-color:var(--teal)}}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="in">
+<div>
+<h1>차단은 요청 하나가 아니라, 페이지가 기다리던 약속을 끊는다</h1>
+<p>페이지 코드와 ATS 코드는 같은 window와 같은 DOM을 공유한다. 차단된 ATS가 주기로 했던 것을 누군가 쓰려는 순간 breakage가 드러난다. 그 순간이 언제냐에 따라 숨길 수 있는 시간과 patch 기한이 정해진다.</p>
+<p style="font-size:14px">v3 크롤 2,601개 사이트 중간 데이터 기준. 모든 종류(시각·기능·성능·내비게이션)를 재는 v4 크롤은 진행 중.</p>
+</div>
+<figure style="margin:0">
+<svg class="d" viewBox="0 0 640 300" role="img" aria-label="페이지 코드가 ATS 스크립트에서 받던 다섯 가지가 차단으로 끊기는 그림" style="min-width:0;color:#fff">
+ <defs><marker id="ah0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#fff"/></marker></defs>
+ <rect x="10" y="105" width="150" height="90" rx="10" fill="none" stroke="#ffb3a6" stroke-width="2" stroke-dasharray="6 4"/>
+ <text x="85" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">ATS 스크립트</text>
+ <text x="85" y="164" text-anchor="middle" font-size="13" fill="#ffb3a6">차단됨: 실행 안 됨</text>
+ <rect x="470" y="20" width="160" height="260" rx="10" fill="#ffffff22" stroke="#fff"/>
+ <text x="550" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">페이지 코드</text>
+ <text x="550" y="162" text-anchor="middle" font-size="13" fill="#d8ecee">(소비자)</text>
+ <g font-size="13" fill="#fff" stroke="#fff">
+  <polyline points="160,150 200,45 465,45" fill="none" marker-end="url(#ah0)" opacity=".85"/>
+  <polyline points="160,150 200,98 465,98" fill="none" marker-end="url(#ah0)" opacity=".85"/>
+  <polyline points="160,150 200,150 465,150" fill="none" marker-end="url(#ah0)" opacity=".85"/>
+  <polyline points="160,150 200,202 465,202" fill="none" marker-end="url(#ah0)" opacity=".85"/>
+  <polyline points="160,150 200,255 465,255" fill="none" marker-end="url(#ah0)" opacity=".85"/>
+ </g>
+ <g font-size="13" fill="#fff">
+  <text x="245" y="38">전역 API · ga, fbq, __tcfapi</text>
+  <text x="245" y="91">콜백·이벤트 · onload, hitCallback</text>
+  <text x="245" y="143">DOM · 위젯, 버튼, iframe</text>
+  <text x="245" y="195">데이터 · A/B 변형, 지역, 추천</text>
+  <text x="245" y="248">부수효과 · 숨김 해제, 크기 조정</text>
+ </g>
+ <g stroke="#ffb3a6" stroke-width="3">
+  <path d="M214,37l14,16M228,37l-14,16"/><path d="M214,90l14,16M228,90l-14,16"/><path d="M214,142l14,16M228,142l-14,16"/><path d="M214,194l14,16M228,194l-14,16"/><path d="M214,247l14,16M228,247l-14,16"/>
+ </g>
+</svg>
+</figure>
+</div></header>
+
+<nav class="scroll">
+<a href="#load">페이지 로딩과 차단</a><a href="#time">언제 드러나나</a><a href="#patterns">유형별 발생 과정</a><a href="#runtime">실시간 파이프라인</a><a href="#measure">측정 파이프라인</a><a href="#data">지금까지 수치</a>
+</nav>
+
+<section class="band" id="load"><div class="in">
+<h2>페이지는 사슬로 조립되고, 차단은 사슬의 한 마디를 자른다</h2>
+<p>문서가 스크립트를 부르고, 그 스크립트가 다시 다른 스크립트를 주입한다. 태그 매니저 하나를 자르면 그 아래 추적 태그뿐 아니라 채팅 위젯과 사이트 자체 기능 코드까지 함께 사라진다. 1st-party 번들은 살아 있지만, 그 안에서 부르는 <code>ga()</code>의 정의는 잘린 쪽에 있었다.</p>
+<div class="fig"><figure>
+<svg class="d" viewBox="0 0 960 340" role="img" aria-label="문서에서 시작하는 리소스 사슬. 태그 매니저와 광고 스크립트가 차단되면 그 하위 태그가 함께 사라지고, 1p 번들이 호출하던 전역의 정의도 사라진다">
+ <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker>
+ <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--red)"/></marker></defs>
+ <g font-size="13" fill="currentColor">
+ <!-- level 1 -->
+ <rect x="20" y="150" width="170" height="40" rx="7" fill="var(--card)" stroke="currentColor"/>
+ <text x="105" y="175" text-anchor="middle" font-weight="700">example.com/ 문서</text>
+ <!-- level 2 -->
+ <rect x="290" y="30" width="200" height="40" rx="7" fill="var(--card)" stroke="currentColor"/><text x="390" y="55" text-anchor="middle">app.js · 1p 번들 (메뉴, 검색)</text>
+ <rect x="290" y="130" width="200" height="40" rx="7" fill="var(--redbg)" stroke="var(--red)" stroke-width="2"/><text x="390" y="155" text-anchor="middle" fill="var(--red)" font-weight="700">gtm.js · 태그 매니저 ✕</text>
+ <rect x="290" y="210" width="200" height="40" rx="7" fill="var(--card)" stroke="currentColor"/><text x="390" y="235" text-anchor="middle">cmp.js · 동의 관리</text>
+ <rect x="290" y="280" width="200" height="40" rx="7" fill="var(--redbg)" stroke="var(--red)" stroke-width="2"/><text x="390" y="305" text-anchor="middle" fill="var(--red)" font-weight="700">context.js · 광고 ✕</text>
+ <!-- edges L1-L2 -->
+ <g fill="none" stroke="currentColor" opacity=".7">
+  <path d="M190,170 C240,170 240,50 286,50" marker-end="url(#ah)"/>
+  <path d="M190,170 C240,170 240,150 286,150" marker-end="url(#ah)"/>
+  <path d="M190,170 C240,170 240,230 286,230" marker-end="url(#ah)"/>
+  <path d="M190,170 C240,170 240,300 286,300" marker-end="url(#ah)"/>
+ </g>
+ <text x="210" y="132" fill="var(--mut)">&lt;script&gt;</text>
+ <!-- level 3 (lost) -->
+ <g opacity=".55">
+  <rect x="600" y="78" width="200" height="34" rx="7" fill="none" stroke="currentColor" stroke-dasharray="5 4"/><text x="700" y="100" text-anchor="middle">analytics.js (window.ga 정의)</text>
+  <rect x="600" y="120" width="200" height="34" rx="7" fill="none" stroke="currentColor" stroke-dasharray="5 4"/><text x="700" y="142" text-anchor="middle">fbevents.js (window.fbq)</text>
+  <rect x="600" y="162" width="200" height="34" rx="7" fill="none" stroke="currentColor" stroke-dasharray="5 4"/><text x="700" y="184" text-anchor="middle">채팅 위젯 (기능)</text>
+  <rect x="600" y="204" width="200" height="34" rx="7" fill="none" stroke="currentColor" stroke-dasharray="5 4"/><text x="700" y="226" text-anchor="middle">커스텀 HTML (1p 기능 코드)</text>
+  <g fill="none" stroke="currentColor"><path d="M490,150 C545,150 545,95 596,95" marker-end="url(#ah)"/><path d="M490,150 C545,150 545,137 596,137" marker-end="url(#ah)"/><path d="M490,150 C545,150 545,179 596,179" marker-end="url(#ah)"/><path d="M490,150 C545,150 545,221 596,221" marker-end="url(#ah)"/></g>
+ </g>
+ <text x="700" y="262" text-anchor="middle" fill="var(--red)">gtm.js와 함께 전부 소실 · 에러 없음</text>
+ <!-- ad lost layout -->
+ <rect x="600" y="282" width="200" height="34" rx="7" fill="none" stroke="currentColor" stroke-dasharray="5 4" opacity=".55"/><text x="700" y="304" text-anchor="middle" opacity=".7">광고 자리 크기 조정</text>
+ <path d="M490,300 L596,300" fill="none" stroke="currentColor" opacity=".55" marker-end="url(#ah)"/>
+ <!-- consumer link -->
+ <path d="M490,45 C560,45 640,40 690,76" fill="none" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ahr)"/>
+ <text x="610" y="30" fill="var(--red)">ga() 호출 → 정의 없음</text>
+ <text x="820" y="99" fill="var(--mut)">← 번들이 쓰던 것</text>
+ <text x="820" y="305" fill="var(--mut)">← 레이아웃이 기대던 것</text>
+ </g>
+</svg>
+<figcaption>빨간 ✕는 차단된 요청이고, 점선은 차단 때문에 아예 생기지 않은 하위 리소스다. 1p 번들(app.js)은 정상 로드되지만, 그 안에서 부르는 <code>ga()</code>는 사라진 analytics.js가 정의하던 전역이다.</figcaption>
+</figure></div>
+
+<h3 class="gh">차단 방식마다 페이지가 보는 것이 다르다</h3>
+<div class="steps">
+ <div class="st"><b>네트워크 차단 · script</b>코드가 한 줄도 실행되지 않음. <code>error</code> 이벤트만 발생</div>
+ <div class="st"><b>네트워크 차단 · fetch/XHR</b>Promise가 reject됨. 처리 안 하면 조용히 중단</div>
+ <div class="st"><b>요소 숨김(코스메틱)</b><code>display:none</code>. 셀렉터 오탐이면 기능 요소도 숨음</div>
+ <div class="st"><b>redirect(대체 리소스)</b>"로드 성공"이지만 API가 비어 있음</div>
+ <div class="st"><b>scriptlet</b>특정 속성에 접근하면 일부러 throw하거나 값을 바꿈</div>
+</div>
+</div></section>
+
+<section class="band alt" id="time"><div class="in">
+<h2>원인은 0.5초에 생기지만, 사용자는 쓰려는 순간에야 본다</h2>
+<p>빨간 점은 원인이 생기는 시점(차단, 에러), 검은 점은 사용자에게 증상이 보이는 시점이다. 그 사이의 청록 구간이 breakage를 숨기거나 고칠 수 있는 시간이다. A 그룹은 그 구간이 없어서 방문 전에 대비해야 한다.</p>
+<div class="key"><span><i style="background:var(--red)"></i>원인 발생</span><span><i style="background:var(--ink)"></i>증상 노출</span><span><i style="background:var(--tealbg);border:1px solid var(--teal);border-radius:3px"></i>숨길 수 있는 시간 = patch 기한</span></div>
+<div class="tl" id="tl"></div>
+<div class="tl"><div></div><div class="ticks" id="ticks"></div></div>
+<p style="font-size:14px;color:var(--mut)">가로축은 시간 순서만 나타내며 실제 비율이 아니다. 실제 사용자의 첫 클릭 시점은 크롤로 측정하지 못한다. 이전 분석에서 필요한 전역의 85%가 내비게이션 후 2초 이후에 처음 사용됐다.</p>
+</div></section>
+
+<section class="band" id="patterns"><div class="in">
+<h2>유형별 발생 과정 18가지</h2>
+<p>각 카드는 하나의 사슬이다. 청록 테두리는 ATS, <span style="color:var(--red)">빨간 취소선</span>은 차단된 것, 빨간 글자는 실패하는 단계, 검은 칸은 사용자가 보는 증상이다. 아래 막대는 원인과 증상의 시점을 보여준다. "변주"는 같은 패턴인데도 결과를 바꾸는 세부 차이다.</p>
+<div id="groups"></div>
+</div></section>
+
+<section class="band alt" id="runtime"><div class="in">
+<h2>실시간 파이프라인: 막고, 가리고, 그사이에 고친다</h2>
+<p>사용자 브라우저는 차단을 유지한다. 증상이 드러나기 전 구간에서 세 단계로 대응한다. 오프라인 크롤러는 사용자 브라우저가 볼 수 없는 "차단 안 된 원래 모습"을 참조 정보로 제공한다.</p>
+<div class="fig"><figure>
+<svg class="d" viewBox="0 0 980 420" role="img" aria-label="실시간 파이프라인: 차단된 페이지에서 사전 조치, 탐지, 은폐, LLM patch, 캐시를 거쳐 다음 방문의 사전 조치로 돌아가고, 오프라인 크롤러가 참조 정보를 공급한다">
+ <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+ <g font-size="13" fill="currentColor">
+  <rect x="20" y="40" width="180" height="76" rx="9" fill="var(--bg)" stroke="currentColor"/>
+  <text x="110" y="70" text-anchor="middle" font-weight="700">사용자 브라우저</text><text x="110" y="92" text-anchor="middle" fill="var(--mut)">페이지 로드 + ATS 차단</text>
+  <rect x="260" y="40" width="190" height="76" rx="9" fill="var(--tealbg)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="355" y="66" text-anchor="middle" font-weight="700">① 사전 조치 · 0 ms</text><text x="355" y="87" text-anchor="middle">가짜 응답, 인터페이스 stub</text><text x="355" y="105" text-anchor="middle">콜백 즉시 호출</text>
+  <rect x="510" y="40" width="190" height="76" rx="9" fill="var(--bg)" stroke="currentColor"/>
+  <text x="605" y="66" text-anchor="middle" font-weight="700">탐지 신호</text><text x="605" y="87" text-anchor="middle">에러, onerror, 공백·가림</text><text x="605" y="105" text-anchor="middle">클릭 후 무반응</text>
+  <rect x="760" y="40" width="200" height="76" rx="9" fill="var(--tealbg)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="860" y="66" text-anchor="middle" font-weight="700">② 은폐 · 수백 ms</text><text x="860" y="87" text-anchor="middle">코드는 실행, 전송만 차단</text><text x="860" y="105" text-anchor="middle">클릭·제출 가드</text>
+  <rect x="760" y="200" width="200" height="76" rx="9" fill="var(--tealbg)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="860" y="226" text-anchor="middle" font-weight="700">③ LLM patch · 수 초</text><text x="860" y="247" text-anchor="middle">혼합 코드, 응답 형태</text><text x="860" y="265" text-anchor="middle">위임 핸들러 등</text>
+  <rect x="510" y="200" width="190" height="76" rx="9" fill="var(--bg)" stroke="currentColor"/>
+  <text x="605" y="230" text-anchor="middle" font-weight="700">patch 캐시</text><text x="605" y="252" text-anchor="middle" fill="var(--mut)">사이트·인터페이스별</text>
+  <rect x="20" y="320" width="260" height="76" rx="9" fill="var(--bg)" stroke="currentColor" stroke-dasharray="6 4"/>
+  <text x="150" y="350" text-anchor="middle" font-weight="700">오프라인 크롤러</text><text x="150" y="372" text-anchor="middle" fill="var(--mut)">같은 사이트 vanilla vs block 방문</text>
+  <rect x="380" y="320" width="320" height="76" rx="9" fill="var(--bg)" stroke="currentColor" stroke-dasharray="6 4"/>
+  <text x="540" y="350" text-anchor="middle" font-weight="700">참조 정보</text><text x="540" y="372" text-anchor="middle" fill="var(--mut)">원래 전역 정의자, 응답 형태, 원래 DOM</text>
+  <g fill="none" stroke="currentColor"><path d="M200,78H255" marker-end="url(#ah2)"/><path d="M450,78H505" marker-end="url(#ah2)"/><path d="M700,78H755" marker-end="url(#ah2)"/><path d="M860,116V195" marker-end="url(#ah2)"/><path d="M760,238H705" marker-end="url(#ah2)"/><path d="M510,238 C400,238 355,200 355,121" marker-end="url(#ah2)"/><path d="M280,358H375" marker-end="url(#ah2)"/><path d="M700,358 C800,358 860,330 860,281" marker-end="url(#ah2)"/></g>
+  <text x="228" y="134" text-anchor="middle" fill="var(--mut)">차단 시점</text>
+  <text x="478" y="134" text-anchor="middle" fill="var(--mut)">남은 문제</text>
+  <text x="728" y="134" text-anchor="middle" fill="var(--mut)">증상 전</text>
+  <text x="872" y="160" fill="var(--mut)">해결 안 됨</text>
+  <text x="732" y="228" text-anchor="middle" fill="var(--mut)">검증 후</text>
+  <text x="400" y="190" fill="var(--teal)" font-weight="700">다음 방문부터 ①로 승격</text>
+  <text x="800" y="318" fill="var(--mut)">LLM 입력</text>
+ </g>
+</svg>
+<figcaption>청록 상자가 대응 단계다. ①은 원인 시점에, ②는 탐지와 증상 사이에, ③은 첫 사용 전이나 다음 방문에 맞춘다. 점선 상자는 서버에서 미리 준비하는 정보다.</figcaption>
+</figure></div>
+
+<h3 class="gh">LLM에 무엇을 주고 무엇을 받나</h3>
+<div class="steps">
+ <div class="st"><b>실시간 입력</b>차단된 요청과 걸린 규칙, 에러 스택(파일:줄:열), 실패한 onload 핸들러 소스, 무반응 요소와 리스너 소유 스크립트, 화면 공백·가림 신호</div>
+ <div class="arr">+</div>
+ <div class="st"><b>오프라인 입력</b>원래 그 전역을 정의한 스크립트, 원래 응답 형태, 원래 DOM과 동작하던 요소</div>
+ <div class="arr">→</div>
+ <div class="st"><b>출력</b>유형, 원인 지점, 임시조치(stub·가짜 응답·가드·부분 허용), 프라이버시 비용, 검증 방법</div>
+</div>
+<p style="font-size:14px;color:var(--mut)">초기화 에러 424건 중 272건(64.2%)은 다른 출처 스크립트에서 났다. 일반 extension에서는 이 에러가 "Script error."로 가려지므로, 에러 스택을 입력에 넣으려면 chrome.debugger(CDP)나 브라우저 수정이 필요하다.</p>
+</div></section>
+
+<section class="band" id="measure"><div class="in">
+<h2>측정 파이프라인: 같은 사이트를 네 번 방문해 차이를 잰다</h2>
+<div class="steps">
+ <div class="st"><b>9,366 사이트</b>breakage 데이터셋 전수</div><div class="arr">→</div>
+ <div class="st"><b>네 번 방문</b>vanilla 2회(노이즈 기준), block(예외 규칙 제거), fixed(예외·redirect 규칙 적용)</div><div class="arr">→</div>
+ <div class="st"><b>세 시점 캡처</b>load 직후, 4초 후, 스크롤 후: 화면 격자, 텍스트, 이미지, 임베드, 미디어, 폰트, 오버레이, 성능 + 스크린샷</div><div class="arr">→</div>
+ <div class="st"><b>상호작용 프로브</b>요소 8개 클릭·입력, 링크 1개 이동, CDP로 에러·요청 사슬 기록</div><div class="arr">→</div>
+ <div class="st"><b>14종 신호</b>vanilla끼리 같고 block만 다를 때만 집계. fixed 복구 여부, 처음 보인 시점 기록</div><div class="arr">→</div>
+ <div class="st"><b>사례별 임시조치 실험</b>stub, 가짜 응답, sink-guard, 클릭 가드 → 일반 조치와 LLM 몫 분리</div>
+</div>
+</div></section>
+
+<section class="band alt" id="data"><div class="in">
+<h2>기능 신호만 봐도 분석 가능 사이트의 약 10~17%가 깨진다</h2>
+<p>v3 중간값(2,601 사이트 중 분석 가능 1,702개)이다. 시각·성능·내비게이션을 포함한 v4 수치는 첫 v4 보고에서 이 자리에 추가된다.</p>
+<div class="bars" id="bars"></div>
+</div></section>
+
+<script>
+{
+const T=[['원인 0',0],['load ~1-2초',18],['settle ~5초',38],['첫 클릭 수 초~수십 초',66],['결제·로그인 수 분',92]];
+document.getElementById('ticks').innerHTML=T.map(([l,p])=>`<span style="left:${p}%">${l}</span>`).join('');
+const track=(c,s)=>(s!=null&&s>c?`<div class="hide" style="left:${c}%;width:${s-c}%"></div>`:'')+`<div class="dot c" style="left:${c}%"></div>`+(s!=null?`<div class="dot s" style="left:${s}%"></div>`:'');
+const TL=[['A · 로드 즉시 보임',3,8],['B · 초기화 중 깨지고 잠복',12,66],['C · 클릭 순간 깨짐',66,70],['C · 깊은 흐름(결제)',88,94],['D · 무해 (증상 없음)',5,null]];
+document.getElementById('tl').innerHTML=TL.map(([n,c,s])=>`<div>${n}</div><div class="track">${track(c,s)}</div>`).join('');
+
+const G=[
+['A · 로드 즉시 보인다 — 숨길 시간이 없으므로 방문 전에 대비해야 한다',[
+ {n:'P1 페이지 가림이 풀리지 않음',k:'시각',c:[['페이지: html 숨김 (opacity 0)',''],['A/B 실험 스크립트','x'],['숨김 해제 호출 없음','f'],['흰 화면','s']],v:'타임아웃 폴백(0.5~4초)이 있으면 지연으로 끝나고, 없으면 영구 흰 화면. 일부 영역만 가리기도 한다',m:'G_gate, V_blank',fix:'가림 클래스 제거, 해제 함수를 호출하는 surrogate',t:[2,8]},
+ {n:'P2 동의(CMP) 신호를 기다림',k:'시각·기능',c:[['페이지: __tcfapi 신호 대기',''],['CMP 스크립트','x'],['신호 없음','f'],['영상·댓글 자리 비어 있음, 스크롤 잠김','s']],v:'CMP 전체 차단이면 placeholder가 남는다. UI만 차단하면 1p 오버레이와 스크롤 잠금이 남는다. "동의 없음"으로 처리되면 기능이 꺼진다',m:'G_gate, M_embeds',fix:'로드 후 비어 있을 때만 consent stub 설치 (무조건 넣으면 13/64 사이트가 깨지고, 조건부면 0/64)',t:[3,10]},
+ {n:'P3 레이아웃이 무너짐',k:'시각',c:[['광고 스크립트가 자리 크기 조정','ats'],['광고 스크립트','x'],['래퍼가 화면 전체를 덮음','f'],['빈 화면, 페이지 높이 폭증','s']],v:'빈 광고 칸이 생기는 정도부터 콘텐츠 점프, 숨김 셀렉터 오탐으로 내비게이션이 사라지는 경우까지 있다. 예: rp5.kz는 높이 2,556→29,048px, CLS 0.035→0.985',m:'V_layout, V_blank, V_pixels, P_perf',fix:'크기 조정 surrogate, 오탐 셀렉터 예외',t:[3,8]},
+ {n:'P17 리소스가 빠짐: 이미지·폰트·임베드',k:'시각',c:[['lazy-load 라이브러리, 아이콘 폰트, 동영상 iframe',''],['추적 CDN에서 제공','x'],['이미지·글리프·플레이어 없음','f'],['깨진 이미지, □ 아이콘, 빈 플레이어','s']],v:'공용 CDN 호스트가 추적 목록에 올라 있을 때 자주 생긴다. 스크롤해야 로드되는 이미지는 스크롤 시점에 드러난다',m:'M_images, V_fonts, M_embeds, M_media',fix:'정적 자원 경로만 허용하는 예외',t:[3,22]},
+ {n:'P18 느려짐',k:'성능',c:[['동기 스크립트 또는 타임아웃 대기',''],['응답','x'],['파서·렌더가 타임아웃까지 대기','f'],['첫 화면 지연','s']],v:'차단하면 보통 빨라지지만, 폴백 타이머를 기다리는 구조면 오히려 늦어진다',m:'P_perf (FCP·LCP·CLS)',fix:'즉시 실패시키거나 빈 응답을 주는 redirect',t:[3,15]}
+]],
+['B · 초기화 중 깨지고 쓸 때까지 잠복 — 숨김·patch가 가능한 구간',[
+ {n:'P4 전역 미정의로 초기화 중단',k:'기능(잠재)',c:[['1p 번들 실행',''],['ga("create")',''],['analytics.js가 window.ga 정의','x'],['ReferenceError → 번들 나머지 중단','f'],['메뉴·검색 무반응','s']],v:'inline 블록이면 그 블록만, 번들 최상위면 앱 전체가 죽는다. throw 뒤에 아무것도 없으면 무해. typeof 검사, ?., try/catch, 큐 패턴(dataLayer.push)이면 무해',m:'E_error → F_func (no_handler, element_missing)',fix:'인터페이스 stub (메서드와 반환값 형태)',t:[12,66],d:'초기화 에러 424건 중 142건(33.5%)'},
+ {n:'P5 로드 콜백이 영영 안 옴',k:'기능',c:[['loadScript(src, init)',''],['src','x'],['onload 없음','f'],['init 미실행','f'],['위젯 미생성, 버튼 무반응','s']],v:'onerror에 폴백이 있으면 무해. Promise reject를 처리하지 않으면 조용히 중단된다. AMD/RequireJS는 의존성 하나 때문에 앱 전체가 멈춘다',m:'F_func, E_error',fix:'noop redirect로 "로드 성공"을 위장 (콜백 안에서 API를 쓰면 stub도 필요)',t:[12,66],d:'초기화 에러 중 56건(13.2%)'},
+ {n:'P6 태그 매니저 아래가 통째로 사라짐',k:'기능·시각',c:[['gtm.js','x'],['하위 태그 미주입','f'],['채팅·폼 검증·1p 코드 소실','f'],['기능이 원래 없는 것처럼 보임','s']],v:'GTM 전체 차단이냐 개별 태그 차단이냐로 갈린다. 서버사이드 GTM(1p 프록시)이면 규칙이 아예 안 걸린다. 에러가 없어서 vanilla와 비교해야만 보인다',m:'F_func (element_missing), C_content',fix:'기능 태그만 허용하는 규칙',t:[15,40]},
+ {n:'P7 추적과 기능이 한 스크립트에 섞임',k:'기능',c:[['위젯 = 기능 + 추적','ats'],['스크립트 또는 호스트','x'],['채팅·리뷰·로그인·Q&A 위젯 소실','s']],v:'호스트만 같으면 경로 예외로 해결된다. 같은 파일이면 실행은 허용하고 전송만 막아야 한다. iframe 위젯은 프레임 단위로 판단한다',m:'F_func (F6), M_embeds',fix:'sink-guard: 코드는 실행, 네트워크·쿠키 쓰기만 차단 — LLM이 가장 필요한 유형',t:[15,45],d:'기능 사례 418건 중 58건(13.9%)'},
+ {n:'P8 응답 데이터를 기다림',k:'기능·시각',c:[['UI가 fetch(실험·지오 API) 대기',''],['응답','x'],['reject 또는 필드 없음','f'],['스피너 영구, 빈 섹션','s']],v:'실패 처리가 있으면 기본값으로 표시. res.country 같은 필드를 전제하면 TypeError로 이어진다(P4 변형)',m:'L_placeholder, C_content',fix:'vanilla 응답 형태의 가짜 응답 (식별 정보 제외)',t:[14,40]},
+ {n:'P9 하이드레이션 실패',k:'기능',c:[['SSR HTML 표시',''],['await initAnalytics()',''],['analytics','x'],['hydrateRoot 미실행','f'],['보이는데 아무것도 안 눌림','s']],v:'error boundary가 있으면 한 섹션만 비고, 없으면 전체가 죽은 페이지가 된다. 시각 비교로는 0%로 보인다',m:'F_func (no_handler 다수)',fix:'stub 또는 청크 안의 호출 무력화',t:[12,66]}
+]],
+['C · 클릭 순간 깨진다 — 클릭을 잡아 보류하는 동안만 숨길 수 있다',[
+ {n:'P10 링크가 추적 콜백을 기다림',k:'기능·내비',c:[['클릭',''],['preventDefault',''],['ga send · hitCallback=이동',''],['hitCallback','x'],['링크 먹통','s']],v:'preventDefault가 throw 뒤에 있으면 기본 이동이 일어나 무해. 폴백 타이머가 있으면 1초 지연. 추적 리다이렉트 링크(click.tracker…)는 문서 요청 자체가 차단된다',m:'F_func (link), N_nav',fix:'클릭 가드: N ms 안에 이동이 없으면 href로 직접 이동',t:[66,70],d:'링크 실패 67/1,702 사이트(3.9%), fixed 복구 28/67(41.8%)'},
+ {n:'P11 폼 제출이 전환 추적에 걸림',k:'기능',c:[['제출',''],['dataLayer eventCallback → submit',''],['eventCallback','x'],['제출 안 됨','s']],v:'P10과 같은 변주(콜백 대기, throw 위치, 타임아웃)',m:'F_func (handler_no_effect)',fix:'제출 가드: 네이티브 form.submit()',t:[66,70]},
+ {n:'P12 핸들러 중간에서 throw',k:'기능',c:[['클릭',''],['track() 미정의','x'],['openMenu() 미실행','f'],['버튼 무반응','s']],v:'open(); track(); 순서면 무해. 위임 핸들러(body 하나가 모든 클릭 처리)면 사이트 전체 클릭에 영향',m:'F_func (handler_no_effect 21/351, 6.0%)',fix:'stub, 또는 호출 지점 try 감싸기',t:[66,69]},
+ {n:'P13 상호작용 때 지연 로딩',k:'기능·미디어',c:[['재생 클릭',''],['광고 SDK(IMA) 로드 대기',''],['광고 SDK','x'],['재생 안 됨','s']],v:'광고 타임아웃 후 재생되면 지연으로 끝난다. 채팅 열기, 무한 스크롤도 같은 구조',m:'M_media, F_func (부분 포착)',fix:'SDK surrogate (광고 없음 응답)',t:[66,72]},
+ {n:'P14 결제·로그인 같은 깊은 흐름',k:'기능',c:[['결제 제출',''],['사기 탐지 지문 요구',''],['지문 스크립트','x'],['결제 거절','s']],v:'소셜 로그인 SDK, 디바이스 지문(ThreatMetrix 류). 실패 비용이 가장 크다',m:'측정 안 됨 (로그인·결제를 실행하지 않음)',fix:'사이트별 예외 — 별도 표본 실험 필요',t:[88,94]}
+]],
+['D · 차단해도 무해 — 대부분의 차단은 여기에 속한다',[
+ {n:'P15 전송만 하는 비콘·픽셀',k:'없음',c:[['픽셀·sendBeacon','ats'],['요청','x'],['아무도 응답을 쓰지 않음','ok'],['영향 없음','ok']],v:'분석 가능 사이트의 82.9%(1,411/1,702)는 기능 breakage가 없다',m:'—',fix:'차단 유지',t:[5,null]},
+ {n:'P16 콘솔 에러만 남음',k:'잠재',c:[['광고 갱신 루프','ats'],['광고 스크립트','x'],['30초마다 에러','f'],['사용자 영향 없음','ok']],v:'에러가 있는 사이트(282)와 기능이 깨진 사이트(291)는 같은 집합이 아니다. 에러만으로는 breakage 증거가 되지 못한다',m:'E_error',fix:'없음 (노이즈로 분류)',t:[10,null]}
+]]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=p=>`<article class="pc"><div class="g">${esc(p.k)}</div><h3>${esc(p.n)}</h3>
+<div class="chain">${p.c.map(([t,k])=>`<span class="ch ${k}">${esc(t)}</span>`).join('<span class="a">→</span>')}</div>
+<div class="mini">${track(p.t[0],p.t[1])}</div><div class="mt"><span style="left:0">0</span><span style="left:18%">load</span><span style="left:66%">클릭</span><span style="left:100%">수 분</span></div>
+<dl><dt>변주</dt><dd>${esc(p.v)}</dd><dt>v4 신호</dt><dd>${esc(p.m)}</dd><dt>임시조치</dt><dd>${esc(p.fix)}</dd>${p.d?`<dt>수치</dt><dd>${esc(p.d)}</dd>`:''}</dl></article>`;
+document.getElementById('groups').innerHTML=G.map(([h,ps])=>`<h3 class="gh">${esc(h)}</h3><div class="grid">${ps.map(card).join('')}</div>`).join('');
+
+const B=[['기능 breakage (요소 또는 링크)',291,1702,''],['일반 키 제외 보수적 추정',169,1702,''],['요소가 동작하지 않음',235,1702,''],['링크 이동 실패',67,1702,''],['새 비-ATS JS 에러',282,1702,'r'],['기능 breakage 중 fixed로 복구',71,291,'']];
+document.getElementById('bars').innerHTML=B.map(([l,n,d,c])=>`<div>${l}</div><div class="bar ${c}"><i style="width:${(100*n/d).toFixed(1)}%"></i></div><div class="num">${n.toLocaleString()} / ${d.toLocaleString()} (${(100*n/d).toFixed(1)}%)</div>`).join('');
+}
+</script>
+</body>
+</html>
