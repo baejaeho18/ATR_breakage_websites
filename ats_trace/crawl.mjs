@@ -11,6 +11,18 @@
 //   block : cdp + every request matched by EasyList/EasyPrivacy blocking rules
 //           is aborted, with the lists' exceptions removed (the condition the
 //           breakage-fix rules were written for).
+//   shadow: the same ATS requests are not aborted: code (script, stylesheet, frame document) is
+//           fetched without Referer/Cookie and runs; everything else they send (xhr, fetch,
+//           beacon, pixel, media, websocket) is answered locally with an empty response and
+//           never leaves the browser. Shadow execution: what the page would do with ATS code
+//           present, without the tracking egress.
+//   stub  : no ATS request leaves the browser: code requests get an empty 200 (onload fires),
+//           data requests an empty response, and lib/stubs.js (generic API stubs, CMP answers,
+//           anti-flicker release) is installed at document_start. The current-visit stopgap
+//           that needs no LLM.
+//   late  : in-place recovery inside the same visit: behaves as block until 1 s after the load
+//           event (when a real-time detector would have fired), then switches to shadow rules
+//           and re-inserts the main-frame scripts it blocked, in order, without reloading.
 //
 // Usage:
 //   node crawl.mjs --mode cdp --sites sites.jsonl --out runs/ [--limit N] [--offset N]
@@ -29,6 +41,7 @@ const { chromium } = require(require.resolve('playwright', { paths: [process.cwd
 const VER = 4;
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const HOOKS = fs.readFileSync(path.join(HERE, 'extension/hooks.js'), 'utf8');
+const STUBS = fs.readFileSync(path.join(HERE, 'lib/stubs.js'), 'utf8');
 const EXT_DIR = path.join(HERE, 'extension');
 
 function parseArgs(argv) {
@@ -56,7 +69,7 @@ function parseArgs(argv) {
   o.probe = o.probe === undefined ? 8 : o.probe;
   o.sitesRules = o.sitesRules || '/home/user/atr_data/sites.jsonl';
   o.modes = (o.modes || o.mode || '').split(',').filter(Boolean);
-  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed'].includes(m))) throw new Error('--modes cdp,block,fixed,ext');
+  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late');
   return o;
 }
 
@@ -122,9 +135,16 @@ function noopBody(type) {
   return { status: 200, contentType: 'text/plain', body: '' };
 }
 
+// shadow/stub answer for an ATS request that must not leave the browser
+function fakeBody(type) {
+  if (type === 'xhr' || type === 'fetch') return { status: 200, contentType: 'application/json', body: '{}' };
+  if (type === 'ping' || type === 'beacon') return { status: 204, body: '' };
+  return noopBody(type);
+}
+
 async function visitCdp(env, site, opt, engines, mode) {
   const ctx = await env.browser.newContext(UA_VIEWPORT);
-  await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${HOOKS}`);
+  await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${mode === 'stub' ? STUBS : ''}\n${HOOKS}`);
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
   const rec = { net: [], scripts: [], exceptions: [], frames: [], lifecycle: [], blocked: [], console: [], fix_targets: [], fixed_allowed: [] };
@@ -156,7 +176,8 @@ async function visitCdp(env, site, opt, engines, mode) {
     await cdp.send('Profiler.enable');
     await cdp.send('Profiler.startPreciseCoverage', { callCount: true, detailed: false, allowTriggeredUpdates: false });
   }
-  if (mode === 'block' || mode === 'fixed') {
+  const late = { on: false, scripts: [] };
+  if (mode === 'block' || mode === 'fixed' || mode === 'shadow' || mode === 'stub' || mode === 'late') {
     await ctx.route('**/*', (route) => {
       const r = route.request();
       let fr = null; try { fr = r.frame(); } catch (e) { fr = null; }
@@ -164,11 +185,32 @@ async function visitCdp(env, site, opt, engines, mode) {
       if (r.isNavigationRequest() && fr === null && !page.url().startsWith('http')) return route.continue();
       const src = fr ? safeFrameUrl(fr) || `https://${site}/` : `https://${site}/`;
       const ty = r.resourceType() === 'document' ? 'sub_frame' : (RTYPE[r.resourceType()] || 'other');
+      if (mode === 'late' && !late.on) {
+        const c = classifyUrl(engines.block, r.url(), src, ty);
+        if (!c) return route.continue();
+        rec.blocked.push({ url: r.url().slice(0, 500), type: r.resourceType(), category: c.category, filter: c.filter, action: 'abort_before' });
+        if (r.resourceType() === 'script' && fr === page.mainFrame() && late.scripts.length < 60 && !late.scripts.includes(r.url())) late.scripts.push(r.url());
+        return route.abort('blockedbyclient');
+      }
       if (mode === 'block') {
         const c = classifyUrl(engines.block, r.url(), src, ty);
         if (!c) return route.continue();
         rec.blocked.push({ url: r.url().slice(0, 500), type: r.resourceType(), category: c.category, filter: c.filter });
         return route.abort('blockedbyclient');
+      }
+      if (mode === 'shadow' || mode === 'stub' || mode === 'late') {
+        const c = classifyUrl(engines.block, r.url(), src, ty);
+        if (!c) return route.continue();
+        const rt = r.resourceType();
+        const code = rt === 'script' || rt === 'stylesheet' || rt === 'document';
+        const act = (mode === 'shadow' || mode === 'late') && code ? 'run' : 'fake';
+        if (rec.blocked.length < 1500) rec.blocked.push({ url: r.url().slice(0, 500), type: rt, category: c.category, filter: c.filter, action: act });
+        if (rt === 'websocket') return route.abort('blockedbyclient');
+        if (act === 'run') {
+          const h = { ...r.headers() }; delete h.referer; delete h.cookie;
+          return route.continue({ headers: h });
+        }
+        return route.fulfill(fakeBody(rt));
       }
       const d = fixedDecision(engines.fixed, r.url(), src, ty);
       if (d.action === 'allow') {
@@ -180,7 +222,7 @@ async function visitCdp(env, site, opt, engines, mode) {
       return route.abort('blockedbyclient');
     });
   }
-  return { ctx, page, cdp, rec, close: () => ctx.close().catch(() => {}) };
+  return { ctx, page, cdp, rec, late, close: () => ctx.close().catch(() => {}) };
 }
 
 function safeFrameUrl(f) { try { return f.url(); } catch (e) { return null; } }
@@ -270,7 +312,15 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
     out.state = {};
     const snap = async (tag) => { out.state[tag] = await Promise.race([v.page.evaluate(PAGE_STATE, {}), new Promise((r) => setTimeout(() => r({ timeout: true }), 6000))]).catch((e) => ({ err: String(e.message).slice(0, 150) })); out.state[tag].at_ms = Date.now() - t0; };
     if (out.nav && !out.nav.error) await snap('load');
-    await v.page.waitForTimeout(opt.settle);
+    if (mode === 'late') {
+      // what a real-time detector would trigger ~1 s after load: re-run the blocked scripts in place
+      await v.page.waitForTimeout(1000);
+      v.late.on = true;
+      const urls = v.late.scripts.slice();
+      out.late = { injected: urls.length, at_ms: Date.now() - t0 };
+      if (urls.length) await v.page.evaluate((us) => { for (const u of us) { const e = document.createElement('script'); e.src = u; e.async = false; (document.head || document.documentElement).appendChild(e); } }, urls).catch((e) => { out.late.err = String(e.message).slice(0, 120); });
+      await v.page.waitForTimeout(Math.max(0, opt.settle - 1000));
+    } else await v.page.waitForTimeout(opt.settle);
     await snap('settle');
     if (opt.shots) {
       try { const d = path.join(opt.shots, mode); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, `${s.site}.jpg`), await v.page.screenshot({ type: 'jpeg', quality: 40, timeout: 8000 })); out.shot = true; } catch (e) { out.shot = false; }
