@@ -20,11 +20,13 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { PAGE_STATE } from './lib/pagestate.mjs';
 import { ATS_GLOBALS } from './lib/ats_globals.mjs';
 import { loadBlockingEngine, classifyUrl, loadFixedEngine, fixedDecision, loadFixTargetEngine, fixTarget } from './lib/classify.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(require.resolve('playwright', { paths: [process.cwd(), '/opt/node-tools/node_modules'] }));
+const VER = 4;
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const HOOKS = fs.readFileSync(path.join(HERE, 'extension/hooks.js'), 'utf8');
 const EXT_DIR = path.join(HERE, 'extension');
@@ -44,6 +46,7 @@ function parseArgs(argv) {
     else if (a === '--sites-rules') o.sitesRules = argv[++i];
     else if (a === '--coverage') o.coverage = true;
     else if (a === '--screenshot') o.screenshot = true;
+    else if (a === '--shots') o.shots = argv[++i];
     else if (a === '--only') o.only = new Set(argv[++i].split(','));
     else if (a === '--lists') o.lists = argv[++i];
     else if (a === '--settle') o.settle = +argv[++i];
@@ -256,7 +259,7 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
   const url = `https://${s.site}/`;
   const t0 = Date.now();
   const v = mode === 'ext' ? await visitExt(env) : await visitCdp(env, s.site, opt, engines, mode);
-  const out = { site: s.site, url, mode, v: 3, started: t0, nav: null, error: null };
+  const out = { site: s.site, url, mode, v: VER, started: t0, nav: null, error: null };
   try {
     try {
       const resp = await v.page.goto(url, { waitUntil: 'load', timeout: 30000 });
@@ -264,8 +267,16 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
     } catch (e) {
       out.nav = { error: String(e.message).split('\n')[0].slice(0, 200), final_url: safeUrl(v.page), load_ms: Date.now() - t0 };
     }
+    out.state = {};
+    const snap = async (tag) => { out.state[tag] = await Promise.race([v.page.evaluate(PAGE_STATE, {}), new Promise((r) => setTimeout(() => r({ timeout: true }), 6000))]).catch((e) => ({ err: String(e.message).slice(0, 150) })); out.state[tag].at_ms = Date.now() - t0; };
+    if (out.nav && !out.nav.error) await snap('load');
     await v.page.waitForTimeout(opt.settle);
+    await snap('settle');
+    if (opt.shots) {
+      try { const d = path.join(opt.shots, mode); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, `${s.site}.jpg`), await v.page.screenshot({ type: 'jpeg', quality: 40, timeout: 8000 })); out.shot = true; } catch (e) { out.shot = false; }
+    }
     await scrollAround(v.page);
+    await snap('scrolled');
     out.hooks = await collectHooks(v.page);
     if (opt.probe > 0 && out.nav && !out.nav.error) out.probe = await probe(v, opt, probeKeys && probeKeys.keys, probeKeys && probeKeys.link);
     if (mode === 'ext') {
@@ -329,7 +340,7 @@ async function main() {
             new Promise((_, rej) => setTimeout(() => rej(new Error('site timeout 90s')), 90000)),
           ]);
         } catch (err) {
-          res = { site: s.site, mode: m, v: 3, error: String(err.message).slice(0, 300) };
+          res = { site: s.site, mode: m, v: VER, error: String(err.message).slice(0, 300) };
           await reset(m);
         }
         if (!keys && res.probe && res.probe.picked) keys = { keys: res.probe.picked, link: res.probe.link && res.probe.link.picked };
