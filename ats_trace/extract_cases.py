@@ -28,7 +28,7 @@ ap.add_argument('--summary')
 a = ap.parse_args()
 
 MODES = ['cdp', 'block', 'fixed', 'ext']
-ATS_UI = re.compile(r'(^|[\s#|._-])(ad|ads|adv|advert\w*|adhesion|dfp|gpt|banner|sponsor\w*)([\s|._-]|$)|google_ads|adsbygoogle|adfox|taboola|trc_|outbrain|teads|criteo|onetrust|ot-|optanon|didomi|cookiebot|axeptio|qc-cmp|sp_message|cmp|consent|cookie|gdpr|privacy|attentive|klaviyo|/plugin/plugin/|/plugin/library/|primis|ex\.co/|tldw|permutive|geniee|pbs|axept\.io|yastatic\.net/partner-code', re.I)
+ATS_UI = re.compile(r'(^|[\s#|._-])(ad|ads|adv|advert\w*|adhesion|dfp|gpt|banner|sponsor\w*)([\s|._-]|$)|google_ads|adsbygoogle|adfox|taboola|trc_|outbrain|teads|criteo|onetrust|ot-|optanon|didomi|cookiebot|axeptio|qc-cmp|sp_message|cmp|consent|cookie|gdpr|privacy|attentive|klaviyo|/plugin/plugin/|sbn-branding|grippy|exp-ui__sticky|playBtn|video-label|^ins\||/plugin/library/|primis|ex\.co/|tldw|permutive|geniee|pbs|axept\.io|yastatic\.net/partner-code', re.I)
 bare = lambda u: (u or '').split('#')[0].split('?')[0]
 norm = lambda m: re.sub(r'\d+', 'N', re.sub(r'https?://\S+', 'URL', str(m or '')))[:160]
 
