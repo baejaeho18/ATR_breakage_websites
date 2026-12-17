@@ -259,13 +259,16 @@ for f in sorted(os.listdir(os.path.join(a.runs, 'shadow'))):
     im = {m: shot(m, site) for m in ('cdp', 'ext', 'block', 'shadow', 'stub', 'fixed', 'late')}
     A = shadow_detect(V['shadow'], V['block'], bh, im['shadow'], im['block'], blocked) if ok(V['shadow']) else {}
     Bd = block_detect(V['block'], blocked)
+    # first-visit operating mode: the user sees the neutralized (shadow) page; only in-page monitors run on it
+    sh_fake = {bare(x['url']) for x in V['shadow'].get('blocked') or [] if x.get('action') == 'fake'}
+    Ms = block_detect(V['shadow'], sh_fake)
     res = {}
     for X in FIX:
         if V.get(X) is not None:
             res[X] = {k: restored(k, v, V, X, site, cases[site], bh, im) for k, v in lab.items()}
     sb = V['shadow'].get('blocked') or []
     egress = {'run': sum(1 for x in sb if x.get('action') == 'run'), 'fake': sum(1 for x in sb if x.get('action') == 'fake')}
-    rows.append({'site': site, 'label': lab, 'shadow_det': A, 'block_det': Bd, 'restored': res, 'shadow_ok': ok(V['shadow']), 'stub_ok': ok(V['stub']), 'late_ok': ok(V['late']) if V.get('late') else None,
+    rows.append({'site': site, 'label': lab, 'shadow_det': A, 'block_det': Bd, 'shadow_monitor': Ms, 'restored': res, 'shadow_ok': ok(V['shadow']), 'stub_ok': ok(V['stub']), 'late_ok': ok(V['late']) if V.get('late') else None,
                  'shadow_requests': egress, 'gap_s': round(((V['shadow'].get('started') or 0) - (V['block'].get('started') or 0)) / 1000)})
 
 with open(a.out, 'w') as fo:
@@ -338,6 +341,17 @@ nb = [r for r in rows if not r['label']]
 for X in ('stub', 'late', 'shadow'):
     xs = [r for r in nb if r.get(X + '_ok') is not None]
     L.append(f"| {X} fails to load on a site that is fine under block (new breakage) | {pc(sum(1 for r in xs if r[X + '_ok'] is False), len(xs))} |")
+
+# ---- first-visit operating mode: neutralize by default, then only in-page monitors (no second page, no vanilla)
+nr = [r for r in rows if r['shadow_ok'] and (not r['label'] or 'shadow' in r['restored'])]
+resid = lambda r: bool(r['label']) and not site_rest(r, 'shadow')
+L += ['', '## First-visit mode: user sees the neutralized page; in-page monitors look for what is still broken', '',
+      f"- sites: {len(nr)}; still broken on the neutralized page (any labelled kind not restored by shadow): {pc(sum(1 for r in nr if resid(r)), len(nr))}", '',
+      '| monitor on the neutralized page | sites flagged | precision | recall |', '|---|---|---|---|',
+      line('any monitor', lambda r: bool(r.get('shadow_monitor')), resid, nr)]
+for k in sorted({k for r in nr for k in r.get('shadow_monitor') or {}}):
+    L.append(line(k, lambda r, k=k: k in (r.get('shadow_monitor') or {}), resid, nr))
+L.append(line('any monitor except errors / onload', lambda r: bool({k for k in r.get('shadow_monitor') or {} if k not in ('B_err_type', 'B_onload_blocked')}), resid, nr))
 eg = [r['shadow_requests'] for r in rows if r['shadow_ok']]
 tot_run, tot_fake = sum(e['run'] for e in eg), sum(e['fake'] for e in eg)
 L += ['', f'- shadow: ATS requests fetched (code: script/stylesheet/frame, sent without Referer/Cookie): {pc(tot_run, tot_run + tot_fake)}; answered locally (never sent): {pc(tot_fake, tot_run + tot_fake)}']
