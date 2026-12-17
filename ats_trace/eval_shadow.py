@@ -108,7 +108,7 @@ def final_host(v):
 
 
 # ---------------- detector A: shadow diff (single reference) ----------------
-def shadow_detect(Sh, B, blocked_hosts, im_s, im_b):
+def shadow_detect(Sh, B, blocked_hosts, im_s, im_b, blocked=frozenset()):
     out = {}
     if ok(Sh) and not ok(B):
         out['N_nav'] = 'load'
@@ -134,7 +134,10 @@ def shadow_detect(Sh, B, blocked_hosts, im_s, im_b):
             out['V_pixels'] = 'settle'
     ps = {r['key']: r for r in ((Sh.get('probe') or {}).get('results') or []) if r.get('key')}
     pb = {r['key']: r for r in ((B.get('probe') or {}).get('results') or []) if r.get('key')}
-    if any(works(r) and not works(pb.get(k)) and not ATS_UI.search(k) for k, r in ps.items()):
+    # skip handlers owned by ATS code (the tracker's own click listener runs only in shadow);
+    # the label applies the same exclusion (extract_cases.is_ats_who)
+    own = lambda r: not (bare(r.get('who')) in blocked or ATS_UI.search(r.get('who') or ''))
+    if any(works(r) and not works(pb.get(k)) and not ATS_UI.search(k) and own(r) for k, r in ps.items()):
         out['F_func'] = 'interaction'
     ls, lb = (Sh.get('probe') or {}).get('link'), (B.get('probe') or {}).get('link')
     if link_ok(ls) and link_ok(lb, ls) is False:
@@ -254,7 +257,7 @@ for f in sorted(os.listdir(os.path.join(a.runs, 'shadow'))):
     blocked = {bare(b['url']) for b in V['block'].get('blocked', [])}
     bh = {urlsplit(u).hostname or '' for u in blocked}
     im = {m: shot(m, site) for m in ('cdp', 'ext', 'block', 'shadow', 'stub', 'fixed', 'late')}
-    A = shadow_detect(V['shadow'], V['block'], bh, im['shadow'], im['block']) if ok(V['shadow']) else {}
+    A = shadow_detect(V['shadow'], V['block'], bh, im['shadow'], im['block'], blocked) if ok(V['shadow']) else {}
     Bd = block_detect(V['block'], blocked)
     res = {}
     for X in FIX:
