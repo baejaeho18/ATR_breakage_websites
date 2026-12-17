@@ -107,8 +107,100 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{ove
 </div></header>
 
 <nav class="scroll">
-<a href="#model">공유 세계</a><a href="#load">페이지 로딩과 차단</a><a href="#defs">패턴 정의</a><a href="#time">언제 드러나나</a><a href="#patterns">유형별 발생 과정</a><a href="#runtime">실시간 파이프라인</a><a href="#ux">지연 동안의 대응</a><a href="#realtime">vanilla 없이</a><a href="#rteval">탐지·현재 방문 복구 측정</a><a href="#measure">측정 파이프라인</a><a href="#data">지금까지 수치</a>
+<a href="#runtime">실시간 파이프라인</a><a href="#model">공유 세계</a><a href="#load">페이지 로딩과 차단</a><a href="#defs">패턴 정의</a><a href="#time">언제 드러나나</a><a href="#patterns">유형별 발생 과정</a><a href="#ux">지연 동안의 대응</a><a href="#realtime">vanilla 없이</a><a href="#rteval">탐지·현재 방문 복구 측정</a><a href="#measure">측정 파이프라인</a><a href="#data">지금까지 수치</a>
 </nav>
+
+<section class="band alt" id="runtime"><div class="in">
+<h2>실시간 파이프라인: 처음 방문한 사이트에서도 요청마다 0 ms에 결정한다</h2>
+<p>사용자 브라우저에는 차단 없는 방문(vanilla)이 없다. 차단 없이 한 번 더 열면 그것이 곧 추적이기 때문이다. 그래서 첫 방문의 결정은 사이트별 지식 없이 내린다. 쓰는 정보는 <b>요청의 종류와 필터 목록</b>뿐이고, 둘 다 요청 순간에 브라우저가 이미 안다. 전송은 보내지 않되 에러 대신 정상 모양의 빈 응답을 준다. 코드는 쿠키 없이 받아 실행한다. 사이트별 지식은 ⑤에서 쌓이고 다음 방문부터 쓰인다.</p>
+<div class="fig"><figure>
+<svg class="d" viewBox="0 0 1000 560" role="img" aria-label="실시간 파이프라인. ① 방문 전 준비, ② 요청 시점 결정(문서는 통과, 전송은 빈 응답, 코드는 사이트 규칙·템플릿·무력화 로드 순), ③ 로드 중 감시, ④ 이번 방문 대처, ⑤ 방문 후 LLM, 검증된 patch는 사이트 규칙으로 돌아간다">
+ <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+ <g font-size="13" fill="currentColor">
+  <rect x="20" y="14" width="960" height="62" rx="9" fill="var(--bg)" stroke="currentColor" stroke-dasharray="6 4"/>
+  <text x="36" y="38" font-weight="700">① 방문 전 준비 (오프라인, 사이트와 무관)</text>
+  <text x="36" y="60" fill="var(--mut)">필터 목록(무엇이 ATS인가) · 벤더 템플릿(gtag, GPT, adsbygoogle, IMA, __tcfapi, anti-flicker …) · 응답 형태 사전(빈 VAST, {} …) · 사이트 규칙 캐시(⑤에서 쌓임)</text>
+  <text x="140" y="108" font-weight="700" fill="var(--teal)">② 요청 시점 결정 · 0 ms · 요청마다</text>
+  <rect x="20" y="124" width="200" height="60" rx="9" fill="var(--bg)" stroke="currentColor"/>
+  <text x="120" y="150" text-anchor="middle" font-weight="700">요청</text><text x="120" y="170" text-anchor="middle" fill="var(--mut)">URL · 종류 · 필터 일치</text>
+  <rect x="260" y="124" width="190" height="60" rx="9" fill="var(--bg)" stroke="currentColor"/>
+  <text x="355" y="150" text-anchor="middle" font-weight="700">최상위 문서·이동?</text><text x="355" y="170" text-anchor="middle" fill="var(--mut)">또는 필터에 안 걸림?</text>
+  <rect x="260" y="216" width="190" height="44" rx="9" fill="var(--bg)" stroke="currentColor"/>
+  <text x="355" y="243" text-anchor="middle">그대로 둔다 (P20 방지)</text>
+  <rect x="490" y="124" width="120" height="60" rx="9" fill="var(--bg)" stroke="currentColor"/>
+  <text x="550" y="150" text-anchor="middle" font-weight="700">ATS 요청</text><text x="550" y="170" text-anchor="middle" fill="var(--mut)">종류는?</text>
+  <rect x="650" y="112" width="330" height="64" rx="9" fill="var(--tealbg)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="664" y="136" font-weight="700">전송 (beacon · xhr · fetch · img · ping)</text>
+  <text x="664" y="158">보내지 않고 정상 모양의 빈 응답</text>
+  <text x="966" y="158" text-anchor="end" fill="var(--mut)">ATS 요청의 62.2%</text>
+  <rect x="650" y="192" width="330" height="150" rx="9" fill="var(--tealbg)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="664" y="216" font-weight="700">코드 (script · frame · css): 위에서부터</text>
+  <text x="966" y="216" text-anchor="end" fill="var(--mut)">37.8%</text>
+  <text x="664" y="244">1. 사이트 규칙이 있으면 → 그 규칙</text>
+  <text x="664" y="268">2. 검증된 벤더 템플릿 → stub (네트워크 0)</text>
+  <text x="664" y="292">3. 그 외 → 무력화 로드</text>
+  <text x="682" y="314" fill="var(--mut)">쿠키·Referer 없이 코드만 받아 실행,</text>
+  <text x="682" y="333" fill="var(--mut)">그 코드가 보내는 것은 모두 빈 응답</text>
+  <rect x="20" y="284" width="590" height="58" rx="9" fill="var(--bg)" stroke="var(--teal)"/>
+  <text x="36" y="308" font-weight="700">효과 (1,685개 사이트): 깨진 사이트 599 (35.5%) → 229 (13.6%)</text>
+  <text x="36" y="330" fill="var(--mut)">새 로드 실패 0 / 1,086 · 비교: 필터 예외 규칙만 31.9%, 템플릿만 30.4% 복구</text>
+  <rect x="20" y="404" width="300" height="120" rx="9" fill="var(--redbg)" stroke="var(--red)" stroke-width="2"/>
+  <text x="36" y="428" font-weight="700">③ 로드 중 감시 (같은 페이지, 정답 없음)</text>
+  <text x="36" y="452">비-ATS 코드 에러, 가짜 응답 onload 대기,</text>
+  <text x="36" y="472">가림·벽, 남은 스피너, 죽은 클릭·링크</text>
+  <text x="36" y="498" fill="var(--red)" font-weight="700">정밀도 15.2% · 재현율 81.2%</text>
+  <text x="36" y="516" fill="var(--red)">가장 약한 칸: ATS와 엮인 신호만 세야 한다</text>
+  <rect x="350" y="404" width="300" height="120" rx="9" fill="var(--bg)" stroke="currentColor"/>
+  <text x="366" y="428" font-weight="700">④ 이번 방문 안에서 대처</text>
+  <text x="366" y="452">T2 즉시: 가림 해제, 벽 제거, 클릭·제출 가드</text>
+  <text x="366" y="474">T4 허용 묻기: 진짜 데이터가 필요한 기능</text>
+  <text x="366" y="496">T5 알림(사이트당 1회): 나머지 → ⑤</text>
+  <rect x="680" y="404" width="300" height="120" rx="9" fill="var(--tealbg)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="696" y="428" font-weight="700">⑤ 방문 후 LLM (서버, 비동기)</text>
+  <text x="696" y="452">사례 기록 → patch 명세 → 숨은 무력화</text>
+  <text x="696" y="472">페이지에서 expect 검증 → 사이트 규칙</text>
+  <text x="696" y="498" fill="var(--mut)">입력 생성: 모든 ATS 사례 1,924건</text>
+  <g fill="none" stroke="currentColor">
+   <path d="M120,76V119" marker-end="url(#ah3)"/>
+   <path d="M220,154H255" marker-end="url(#ah3)"/>
+   <path d="M355,184V211" marker-end="url(#ah3)"/>
+   <path d="M450,154H485" marker-end="url(#ah3)"/>
+   <path d="M610,144H645" marker-end="url(#ah3)"/>
+   <path d="M610,170C630,170 630,230 645,230" marker-end="url(#ah3)"/>
+   <path d="M170,342V399" marker-end="url(#ah3)"/>
+   <path d="M320,464H345" marker-end="url(#ah3)"/>
+   <path d="M650,464H675" marker-end="url(#ah3)"/>
+   <path d="M940,404V347" marker-end="url(#ah3)" stroke="var(--teal)" stroke-width="2"/>
+  </g>
+  <text x="372" y="204" fill="var(--mut)">예</text><text x="456" y="140" fill="var(--mut)">아니오</text>
+  <text x="180" y="376" fill="var(--mut)">페이지가 뜬 뒤</text>
+  <text x="932" y="384" text-anchor="end" fill="var(--teal)" font-weight="700">검증 통과 → 다음 방문 0 ms</text>
+ </g>
+</svg>
+<figcaption>청록 상자는 사용자에게 보이지 않게 끝나는 처리, 빨간 상자는 아직 약한 단계다. 수치는 v4 중간 데이터(12/17)의 실시간 평가 1,685개 사이트에서 나왔다. 측정에서는 vanilla를 정답으로만 쓴다. 도구는 vanilla를 쓰지 않는다.</figcaption>
+</figure></div>
+
+<h3 class="gh">무력화된 페이지에서 감시 신호는 얼마나 맞나 (남은 breakage 229개 사이트 기준)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>감시 신호</th><th>표시된 사이트</th><th>정밀도</th><th>재현율</th></tr></thead><tbody>
+<tr><td>아무 신호</td><td>1,222 / 1,680 (72.7%)</td><td>186 / 1,222 (15.2%)</td><td>186 / 229 (81.2%)</td></tr>
+<tr><td>비-ATS 코드 TypeError</td><td>605 / 1,680 (36.0%)</td><td>109 / 605 (18.0%)</td><td>109 / 229 (47.6%)</td></tr>
+<tr><td>에러가 ATS 전역 이름을 포함</td><td>27 / 1,680 (1.6%)</td><td>12 / 27 (44.4%)</td><td>12 / 229 (5.2%)</td></tr>
+<tr><td>가짜 응답 자원의 onload 대기</td><td>188 / 1,680 (11.2%)</td><td>48 / 188 (25.5%)</td><td>48 / 229 (21.0%)</td></tr>
+<tr><td>가림·스크롤 잠김·큰 오버레이</td><td>342 / 1,680 (20.4%)</td><td>57 / 342 (16.7%)</td><td>57 / 229 (24.9%)</td></tr>
+<tr><td>죽은 링크</td><td>386 / 1,680 (23.0%)</td><td>80 / 386 (20.7%)</td><td>80 / 229 (34.9%)</td></tr>
+</tbody></table></div>
+<p>감시 신호는 대부분 vanilla에서도 뜬다. 원래 동작하지 않는 요소, 사이트 자체 에러, 쿠키 배너 같은 것들이다. 그래서 신호만 보고 경고하면 사이트의 72.7%에서 경고가 뜬다. 다음 단계는 두 가지다. 무력화한 ATS와 엮인 신호만 센다. 그리고 경고는 사이트당 1회로 줄이고, 나머지는 조용히 ⑤로 보낸다.</p>
+
+<h3 class="gh">LLM에 무엇을 주고 무엇을 받나 (모든 ATS 사례 1,924건에 대해 생성)</h3>
+<div class="steps">
+ <div class="st"><b>입력 (방문 중 아는 것만)</b>무력화한 코드 요청과 걸린 규칙 (97.4%), 그 코드를 넣은 사슬 (97.4%), 그 ATS를 기다리거나 읽거나 throw한 페이지 코드 (87.2%)와 원문 ±400자 (52.9%; 크롤이 원문을 저장하지 않아 다시 받음), 감시 신호와 시점, 이번 방문에서 해 본 방법의 결과</div>
+ <div class="arr">→</div>
+ <div class="st"><b>출력</b>action(무력화·stub·가짜 load·빈 모듈·DOM 수정·클릭 가드·허용 묻기), 대상 URL 패턴, 300줄 이하 코드(네트워크 호출 금지), expect(검증 조건), privacy(데이터 전송 여부)</div>
+ <div class="arr">→</div>
+ <div class="st"><b>검증과 저장</b>숨은 무력화 페이지에서 expect가 맞으면 사이트 규칙으로 저장하고, 다음 방문부터 ②의 1번 규칙으로 0 ms에 쓴다</div>
+</div>
+</div></section>
+
 
 <section class="band" id="model"><div class="in">
 <h2>한 탭 안의 모든 스크립트는 같은 책상을 쓴다</h2>
@@ -224,53 +316,6 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{ove
 <h2>유형별 발생 과정 18가지</h2>
 <p>각 카드는 하나의 사슬이다. 청록 테두리는 ATS, <span style="color:var(--red)">빨간 취소선</span>은 차단된 것, 빨간 글자는 실패하는 단계, 검은 칸은 사용자가 보는 증상이다. 아래 막대는 원인과 증상의 시점을 보여준다. "변주"는 같은 패턴인데도 결과를 바꾸는 세부 차이다.</p>
 <div id="groups"></div>
-</div></section>
-
-<section class="band alt" id="runtime"><div class="in">
-<h2>실시간 파이프라인: 막고, 가리고, 그사이에 고친다</h2>
-<p>사용자 브라우저는 차단을 유지한다. 증상이 드러나기 전 구간에서 세 단계로 대응한다. 실제 사용 환경에는 같은 사이트의 vanilla 방문이 없다. 그래서 "원래 모습"은 두 가지로 대신한다. 하나는 사이트와 무관하게 미리 만든 ATS 스크립트별 프로필이고, 다른 하나는 그 자리에서 ATS 코드를 전송만 막고 실행해 보는 섀도 실행이다.</p>
-<div class="fig"><figure>
-<svg class="d" viewBox="0 0 980 420" role="img" aria-label="실시간 파이프라인: 차단된 페이지에서 사전 조치, 탐지, 은폐, LLM patch, 캐시를 거쳐 다음 방문의 사전 조치로 돌아가고, 오프라인 크롤러가 참조 정보를 공급한다">
- <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
- <g font-size="13" fill="currentColor">
-  <rect x="20" y="40" width="180" height="76" rx="9" fill="var(--bg)" stroke="currentColor"/>
-  <text x="110" y="70" text-anchor="middle" font-weight="700">사용자 브라우저</text><text x="110" y="92" text-anchor="middle" fill="var(--mut)">페이지 로드 + ATS 차단</text>
-  <rect x="260" y="40" width="190" height="76" rx="9" fill="var(--tealbg)" stroke="var(--teal)" stroke-width="2"/>
-  <text x="355" y="66" text-anchor="middle" font-weight="700">① 사전 조치 · 0 ms</text><text x="355" y="87" text-anchor="middle">가짜 응답, 인터페이스 stub</text><text x="355" y="105" text-anchor="middle">콜백 즉시 호출</text>
-  <rect x="510" y="40" width="190" height="76" rx="9" fill="var(--bg)" stroke="currentColor"/>
-  <text x="605" y="66" text-anchor="middle" font-weight="700">탐지 신호</text><text x="605" y="87" text-anchor="middle">에러, onerror, 공백·가림</text><text x="605" y="105" text-anchor="middle">클릭 후 무반응</text>
-  <rect x="760" y="40" width="200" height="76" rx="9" fill="var(--tealbg)" stroke="var(--teal)" stroke-width="2"/>
-  <text x="860" y="66" text-anchor="middle" font-weight="700">② 은폐 · 수백 ms</text><text x="860" y="87" text-anchor="middle">코드는 실행, 전송만 차단</text><text x="860" y="105" text-anchor="middle">클릭·제출 가드</text>
-  <rect x="760" y="200" width="200" height="76" rx="9" fill="var(--tealbg)" stroke="var(--teal)" stroke-width="2"/>
-  <text x="860" y="226" text-anchor="middle" font-weight="700">③ LLM patch · 수 초</text><text x="860" y="247" text-anchor="middle">혼합 코드, 응답 형태</text><text x="860" y="265" text-anchor="middle">위임 핸들러 등</text>
-  <rect x="510" y="200" width="190" height="76" rx="9" fill="var(--bg)" stroke="currentColor"/>
-  <text x="605" y="230" text-anchor="middle" font-weight="700">patch 캐시</text><text x="605" y="252" text-anchor="middle" fill="var(--mut)">사이트·인터페이스별</text>
-  <rect x="20" y="320" width="260" height="76" rx="9" fill="var(--bg)" stroke="currentColor" stroke-dasharray="6 4"/>
-  <text x="150" y="350" text-anchor="middle" font-weight="700">ATS 스크립트 프로필</text><text x="150" y="372" text-anchor="middle" fill="var(--mut)">사이트 무관 · 사전 구축</text>
-  <rect x="380" y="320" width="320" height="76" rx="9" fill="var(--bg)" stroke="currentColor" stroke-dasharray="6 4"/>
-  <text x="540" y="350" text-anchor="middle" font-weight="700">섀도 실행 (전송 차단)</text><text x="540" y="372" text-anchor="middle" fill="var(--mut)">이 페이지에서 "원래 모습"을 그 자리에서 추정</text>
-  <g fill="none" stroke="currentColor"><path d="M200,78H255" marker-end="url(#ah2)"/><path d="M450,78H505" marker-end="url(#ah2)"/><path d="M700,78H755" marker-end="url(#ah2)"/><path d="M860,116V195" marker-end="url(#ah2)"/><path d="M760,238H705" marker-end="url(#ah2)"/><path d="M510,238 C400,238 355,200 355,121" marker-end="url(#ah2)"/><path d="M280,358H375" marker-end="url(#ah2)"/><path d="M700,358 C800,358 860,330 860,281" marker-end="url(#ah2)"/></g>
-  <text x="228" y="134" text-anchor="middle" fill="var(--mut)">차단 시점</text>
-  <text x="478" y="134" text-anchor="middle" fill="var(--mut)">남은 문제</text>
-  <text x="728" y="134" text-anchor="middle" fill="var(--mut)">증상 전</text>
-  <text x="872" y="160" fill="var(--mut)">해결 안 됨</text>
-  <text x="732" y="228" text-anchor="middle" fill="var(--mut)">검증 후</text>
-  <text x="400" y="190" fill="var(--teal)" font-weight="700">다음 방문부터 ①로 승격</text>
-  <text x="800" y="318" fill="var(--mut)">LLM 입력</text>
- </g>
-</svg>
-<figcaption>청록 상자가 대응 단계다. ①은 원인 시점에, ②는 탐지와 증상 사이에, ③은 첫 사용 전이나 다음 방문에 맞춘다. 점선 상자는 vanilla 비교를 대신하는 참조 정보다.</figcaption>
-</figure></div>
-
-<h3 class="gh">LLM에 무엇을 주고 무엇을 받나</h3>
-<div class="steps">
- <div class="st"><b>실시간 입력</b>차단된 요청과 걸린 규칙, 에러 스택(파일:줄:열), 실패한 onload 핸들러 소스, 무반응 요소와 리스너 소유 스크립트, 화면 공백·가림 신호</div>
- <div class="arr">+</div>
- <div class="st"><b>사전 지식 입력</b>ATS 스크립트별 프로필: 정의하는 전역과 메서드 형태, 부르는 콜백, 만드는 DOM, 응답 형태 (사이트 무관)</div>
- <div class="arr">→</div>
- <div class="st"><b>출력</b>유형, 원인 지점, 임시조치(stub·가짜 응답·가드·부분 허용), 프라이버시 비용, 검증 방법</div>
-</div>
-<p style="font-size:14px;color:var(--mut)">초기화 에러 424건 중 272건(64.2%)은 다른 출처 스크립트에서 났다. 일반 extension에서는 이 에러가 "Script error."로 가려지므로, 에러 스택을 입력에 넣으려면 chrome.debugger(CDP)나 브라우저 수정이 필요하다.</p>
 </div></section>
 
 <section class="band" id="ux"><div class="in">
