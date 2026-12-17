@@ -81,16 +81,22 @@ const COMMON_ARGS = [
 ];
 const UA_VIEWPORT = { viewport: { width: 1366, height: 900 }, locale: 'en-US', serviceWorkers: 'block', ignoreHTTPSErrors: true };
 
+const PROF_ROOT = '/tmp/claude-0/s/981676060249/scratchpad';
+// profiles left behind by a killed crawl (container restart, ENOSPC): one crawl runs at a time
+for (const d of (fs.existsSync(PROF_ROOT) ? fs.readdirSync(PROF_ROOT) : [])) if (d.startsWith('extprof-')) fs.rmSync(`${PROF_ROOT}/${d}`, { recursive: true, force: true });
+
 async function launch(mode) {
   if (mode === 'ext') {
-    const userDir = fs.mkdtempSync('/tmp/claude-0/s/981676060249/scratchpad/extprof-');
+    const userDir = fs.mkdtempSync(`${PROF_ROOT}/extprof-`);
     const ctx = await chromium.launchPersistentContext(userDir, {
       headless: true, channel: 'chromium', ...UA_VIEWPORT,
       args: [...COMMON_ARGS, `--disable-extensions-except=${EXT_DIR}`, `--load-extension=${EXT_DIR}`],
     });
     let sw = ctx.serviceWorkers()[0];
     if (!sw) sw = await ctx.waitForEvent('serviceworker', { timeout: 15000 });
-    return { ctx, sw, persistent: true, close: () => ctx.close().catch(() => {}), userDir };
+    // delete the profile on close: it grows to ~0.5 GB and is never reused (filled the disk once)
+    const close = async () => { await ctx.close().catch(() => {}); try { fs.rmSync(userDir, { recursive: true, force: true }); } catch (e) { /* ignore */ } };
+    return { ctx, sw, persistent: true, close, userDir };
   }
   const browser = await chromium.launch({ headless: true, args: COMMON_ARGS });
   return { browser, close: () => browser.close().catch(() => {}) };
