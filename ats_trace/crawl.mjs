@@ -136,7 +136,11 @@ function noopBody(type) {
 }
 
 // shadow/stub answer for an ATS request that must not leave the browser
-function fakeBody(type) {
+// Ad-video requests get an empty VAST document ("no ad"), so players continue to the content
+// instead of waiting for an ad response that never parses.
+const VAST_URL = /vast|vmap|gampad\/ads|pubads\.g\.doubleclick|\/ads\?|imasdk|adserver/i;
+function fakeBody(type, url = '') {
+  if ((type === 'xhr' || type === 'fetch' || type === 'other') && VAST_URL.test(url)) return { status: 200, contentType: 'text/xml', body: '<?xml version="1.0" encoding="UTF-8"?><VAST version="3.0"></VAST>' };
   if (type === 'xhr' || type === 'fetch') return { status: 200, contentType: 'application/json', body: '{}' };
   if (type === 'ping' || type === 'beacon') return { status: 204, body: '' };
   return noopBody(type);
@@ -144,7 +148,7 @@ function fakeBody(type) {
 
 async function visitCdp(env, site, opt, engines, mode) {
   const ctx = await env.browser.newContext(UA_VIEWPORT);
-  await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${mode === 'stub' ? STUBS : ''}\n${HOOKS}`);
+  await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${process.env.STUB_NAMES ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify(process.env.STUB_NAMES.split(',')) + ';' : ''}${mode === 'stub' && !process.env.NO_STUBS ? STUBS : ''}\n${HOOKS}`);
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
   const rec = { net: [], scripts: [], exceptions: [], frames: [], lifecycle: [], blocked: [], console: [], fix_targets: [], fixed_allowed: [] };
@@ -210,7 +214,7 @@ async function visitCdp(env, site, opt, engines, mode) {
           const h = { ...r.headers() }; delete h.referer; delete h.cookie;
           return route.continue({ headers: h });
         }
-        return route.fulfill(fakeBody(rt));
+        return route.fulfill(fakeBody(rt, r.url()));
       }
       const d = fixedDecision(engines.fixed, r.url(), src, ty);
       if (d.action === 'allow') {

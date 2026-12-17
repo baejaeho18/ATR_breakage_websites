@@ -58,7 +58,7 @@ def shot(m, site):
         return None
 
 
-from signals import TESTS, LABEL, t_embeds, ad_mask, pixel_diff  # noqa: E402
+from signals import TESTS, LABEL, t_embeds, ad_mask, ad_share, pixel_diff  # noqa: E402
 
 
 func = collections.defaultdict(list)
@@ -119,8 +119,11 @@ for f in files:
         # screenshot pixels with noise baseline
         im = {m: shot(m, site) for m in MODES}
         if all(im[m] is not None for m in ('cdp', 'ext', 'block')):
-            cells = ad_mask(st['cdp']['settle'].get('grid'), st['ext']['settle'].get('grid'))  # ads / consent UI excluded
-            noise = pixel_diff(im['cdp'], im['ext'], cells)
+            gg = (st['cdp']['settle'].get('grid'), st['ext']['settle'].get('grid'))
+            cells = ad_mask(*gg)  # ads / consent UI excluded
+            # when ads take >= 10% of the unblocked viewport, removing them shifts everything: not comparable
+            noise = pixel_diff(im['cdp'], im['ext'], cells) if ad_share(*gg) < 0.1 else None
+            S['shots_ad_shift'] += noise is None
             diff = None if noise is None else min(pixel_diff(im['cdp'], im['block'], cells), pixel_diff(im['ext'], im['block'], cells))
             S['with_shots'] += 1
             if diff is not None and diff >= max(12.0, 2.5 * noise):
@@ -150,7 +153,7 @@ pc = lambda n, d: f'{n} / {d} ({100 * n / d:.1f}%)' if d else f'{n} / 0'
 d = S['vanilla_ok']
 L = ['# All-kind breakage signals (v4, interim)', '',
      f"- sites crawled in all 4 modes: {S['crawled']}; both unblocked visits loaded: {pc(d, S['crawled'])}",
-     f"- with page-state captures in all modes: {pc(S['with_state'], d)}; with screenshots: {pc(S['with_shots'], d)}",
+     f"- with page-state captures in all modes: {pc(S['with_state'], d)}; with screenshots: {pc(S['with_shots'], d)} (pixel test skipped where ads fill >= 10% of the unblocked viewport: {S['shots_ad_shift']})",
      f"- **any breakage (excluding error-only)**: {pc(S['any'], d)}; with a visible (non-interaction, non-timing) symptom: {pc(S['visible_any'], d)}", '',
      '| signal | meaning | sites | restored by `fixed` | first seen at load / settle / scrolled / interaction |', '|---|---|---|---|---|']
 for k in ['N_nav', 'V_blank', 'G_gate', 'V_layout', 'V_pixels', 'C_content', 'M_images', 'M_embeds', 'M_media', 'V_fonts', 'L_placeholder', 'P_perf', 'F_func', 'E_error']:

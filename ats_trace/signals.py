@@ -41,17 +41,37 @@ def t_blank(u1, u2, b):
     return fires, {'blank': br(b), 'blank_u': max(br(u1), br(u2)), 'dominant': round(dom, 2)}
 
 
+def ad_share(*grids):
+    g = [x for x in grids if x]
+    return 1 - len(ad_mask(*g)) / len(g[0]) if g else 0.0
+
+
 def t_layout(u1, u2, b):
-    cells = ad_mask(u1.get('grid'), u2.get('grid'))
-    s_uu, s_ub1, s_ub2 = grid_sim(u1.get('grid'), u2.get('grid'), cells), grid_sim(u1.get('grid'), b.get('grid'), cells), grid_sim(u2.get('grid'), b.get('grid'), cells)
-    if None in (s_uu, s_ub1, s_ub2):
+    g1, g2, gb = u1.get('grid'), u2.get('grid'), b.get('grid')
+    if not (g1 and g2 and gb):
         return False, None
     h = [(s.get('doc') or {}).get('scroll_h') or 0 for s in (u1, u2, b)]
     hu = max(h[0], h[1]) or 1
     hchg = abs(h[2] - (h[0] + h[1]) / 2) / hu
+    share = ad_share(g1, g2)
+    if share >= 0.1:
+        # big ads in the unblocked viewport push everything else; positions cannot be compared,
+        # so check whether the non-ad elements the unblocked visits show are still visible at all
+        # (containment, not Jaccard: content moving up reveals extra elements, which is fine)
+        na = lambda g: {k for k in g if k and not AD_CELL.search(k)}
+        cont = lambda x, y: len(x & y) / len(x) if x else 1.0
+        s_uu, s_ub = min(cont(na(g1), na(g2)), cont(na(g2), na(g1))), max(cont(na(g1), na(gb)), cont(na(g2), na(gb)))
+        how = 'set'
+    else:
+        cells = ad_mask(g1, g2)
+        s_uu, s_ub1, s_ub2 = grid_sim(g1, g2, cells), grid_sim(g1, gb, cells), grid_sim(g2, gb, cells)
+        if None in (s_uu, s_ub1, s_ub2):
+            return False, None
+        s_ub, how = max(s_ub1, s_ub2), 'grid'
     # unblocked visits agree on layout but block does not; or page height changes a lot
-    fires = (s_uu >= 0.7 and max(s_ub1, s_ub2) <= s_uu - 0.3) or (abs(h[0] - h[1]) / hu < 0.1 and hchg >= 0.5)
-    return fires, {'grid_uu': round(s_uu, 2), 'grid_ub': round(max(s_ub1, s_ub2), 2), 'h_u': hu, 'h_b': h[2]}
+    # (height only when ads are a small share, since removed ads also shorten the page)
+    fires = (s_uu >= 0.7 and s_ub <= s_uu - 0.3) or (share < 0.1 and abs(h[0] - h[1]) / hu < 0.1 and hchg >= 0.5)
+    return fires, {'grid_uu': round(s_uu, 2), 'grid_ub': round(s_ub, 2), 'how': how, 'ad_share': round(share, 2), 'h_u': hu, 'h_b': h[2]}
 
 
 def t_content(u1, u2, b):

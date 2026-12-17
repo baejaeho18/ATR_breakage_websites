@@ -22,7 +22,7 @@ import argparse, collections, gzip, json, os, re, sys
 from urllib.parse import urlsplit
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from signals import TESTS, t_embeds, ad_mask, pixel_diff  # noqa: E402
+from signals import TESTS, t_embeds, ad_mask, ad_share, pixel_diff  # noqa: E402
 
 try:
     import numpy as np
@@ -129,7 +129,7 @@ def shadow_detect(Sh, B, blocked_hosts, im_s, im_b):
         if at and (at != ['load'] or name == 'P_perf'):
             out[name] = at[0]
     if im_s is not None and im_b is not None and good(ss.get('settle')):
-        dd = pixel_diff(im_s, im_b, ad_mask(ss['settle'].get('grid')))
+        dd = pixel_diff(im_s, im_b, ad_mask(ss['settle'].get('grid'))) if ad_share(ss['settle'].get('grid')) < 0.1 else None
         if dd is not None and dd >= 15:
             out['V_pixels'] = 'settle'
     ps = {r['key']: r for r in ((Sh.get('probe') or {}).get('results') or []) if r.get('key')}
@@ -210,7 +210,7 @@ def restored(name, lab, V, X, site, cases, blocked_hosts, im):
             return None
         g = [(V[m].get('state') or {}).get('settle') or {} for m in ('cdp', 'ext')]
         cells = ad_mask(g[0].get('grid'), g[1].get('grid'))
-        noise = pixel_diff(im['cdp'], im['ext'], cells)
+        noise = pixel_diff(im['cdp'], im['ext'], cells) if ad_share(g[0].get('grid'), g[1].get('grid')) < 0.1 else None
         if noise is None:
             return None
         return min(pixel_diff(im['cdp'], im[X], cells), pixel_diff(im['ext'], im[X], cells)) < max(12.0, 2.5 * noise)

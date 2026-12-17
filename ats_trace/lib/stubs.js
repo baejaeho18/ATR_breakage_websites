@@ -6,7 +6,7 @@
 //   3. anti-flicker / hidden-page release 2.5 s after DOMContentLoaded.
 // Blocked script requests are answered with an empty 200 by the crawler, so their onload fires.
 (() => {
-  const NAMES = window.__ATS_GLOBALS__ || [];
+  const NAMES = window.__ATS_STUB_NAMES__ || window.__ATS_GLOBALS__ || [];
   const QUEUES = new Set(['dataLayer', '_gaq', '_paq', '_hsq', 'criteo_q', '_kmq', '_mfq', 'adsbygoogle', '_tfa', '_comscore', 'pp_gemius_hit']);
   const CB_KEY = /callback|^(success|done|complete|onload|onready|onReady|then)$/i;
   const later = (fn, args) => setTimeout(() => { try { fn(...args); } catch (e) { /* ignore */ } }, 0);
@@ -18,7 +18,9 @@
       } else if (x && typeof x === 'object' && Array.isArray(x)) runCbs(x, cbArgs);
     }
   };
-  const mk = () => {
+  // depth-limited: past 3 levels unknown properties are undefined, so code that walks a chain
+  // (while (x.next) x = x.next) terminates
+  const mk = (depth = 0) => {
     const kids = new Map();
     let p;
     const push = function (...items) { runCbs(items, []); return items.length; };
@@ -30,7 +32,7 @@
         if (k === 'toString' || k === 'valueOf') return () => '';
         if (k === 'length') return 0;
         if (k === 'prototype') return f.prototype;
-        if (!kids.has(k)) kids.set(k, mk());
+        if (!kids.has(k)) { if (depth >= 3) return undefined; kids.set(k, mk(depth + 1)); }
         return kids.get(k);
       },
       set(t, k, v) { kids.set(k, v); return true; },
@@ -41,11 +43,20 @@
   };
   const queue = () => { const q = []; q.push = function (...items) { runCbs(items, []); return Array.prototype.push.apply(this, items); }; return q; };
   const cmp = (data) => function (cmd, ver, cb) { if (typeof cb === 'function') later(cb, [data, true]); };
+  const monitor = () => {
+    const o = {};
+    for (const m of ['init', 'captureException', 'captureMessage', 'captureEvent', 'configureScope', 'withScope', 'setUser', 'setTag', 'setTags', 'setExtra', 'setContext', 'addBreadcrumb', 'config', 'install', 'setUserContext', 'forceLoad']) o[m] = () => o;
+    o.onLoad = (cb) => { if (typeof cb === 'function') later(cb, []); };
+    return o;
+  };
   const SPECIAL = {
     __tcfapi: () => cmp({ eventStatus: 'tcloaded', cmpStatus: 'loaded', gdprApplies: false, tcString: '', purpose: { consents: {}, legitimateInterests: {} }, vendor: { consents: {}, legitimateInterests: {} } }),
     __uspapi: () => cmp({ version: 1, uspString: '1---' }),
     __gpp: () => cmp({ gppVersion: '1.1', cmpStatus: 'loaded', signalStatus: 'ready', applicableSections: [-1], gppString: '' }),
     __cmp: () => cmp({ gdprApplies: false, consentData: '' }),
+    // error monitors: plain no-op objects (the generic proxy sent Sentry's loader snippet on vevo.com into a hang)
+    Sentry: () => monitor(),
+    Raven: () => monitor(),
   };
   for (const g of NAMES) {
     if (Object.prototype.hasOwnProperty.call(window, g)) continue;
