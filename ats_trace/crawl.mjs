@@ -42,6 +42,7 @@ const VER = 4;
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const HOOKS = fs.readFileSync(path.join(HERE, 'extension/hooks.js'), 'utf8');
 const STUBS = fs.readFileSync(path.join(HERE, 'lib/stubs.js'), 'utf8');
+const DOMLOG = fs.readFileSync(path.join(HERE, 'lib/domlog.js'), 'utf8');
 const EXT_DIR = path.join(HERE, 'extension');
 
 function parseArgs(argv) {
@@ -64,13 +65,14 @@ function parseArgs(argv) {
     else if (a === '--lists') o.lists = argv[++i];
     else if (a === '--settle') o.settle = +argv[++i];
     else if (a === '--force') o.force = true;
+    else if (a === '--targets') o.targets = argv[++i]; // {site: [element keys]} for the DOM life log (facade pilot)
     else if (a === '--headful') o.headful = true; // real (non-headless) browser; run under xvfb-run
     else throw new Error(`unknown arg ${a}`);
   }
   o.probe = o.probe === undefined ? 8 : o.probe;
   o.sitesRules = o.sitesRules || '/home/user/atr_data/sites.jsonl';
   o.modes = (o.modes || o.mode || '').split(',').filter(Boolean);
-  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late');
+  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late', 'swap'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late,swap');
   return o;
 }
 
@@ -161,6 +163,8 @@ function fakeBody(type, url = '') {
 async function visitCdp(env, site, opt, engines, mode) {
   const ctx = await env.browser.newContext(UA_VIEWPORT);
   await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${process.env.STUB_NAMES ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify(process.env.STUB_NAMES.split(',')) + ';' : ''}${mode === 'stub' && !process.env.NO_STUBS ? STUBS : ''}\n${HOOKS}`);
+  const tk = opt.targetMap && opt.targetMap[site];
+  if (tk && tk.length) await ctx.addInitScript(`window.__ATR_KEYS__ = ${JSON.stringify(tk)};\n${DOMLOG}`);
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
   const rec = { net: [], scripts: [], exceptions: [], frames: [], lifecycle: [], blocked: [], console: [], fix_targets: [], fixed_allowed: [] };
@@ -193,7 +197,7 @@ async function visitCdp(env, site, opt, engines, mode) {
     await cdp.send('Profiler.startPreciseCoverage', { callCount: true, detailed: false, allowTriggeredUpdates: false });
   }
   const late = { on: false, scripts: [] };
-  if (mode === 'block' || mode === 'fixed' || mode === 'shadow' || mode === 'stub' || mode === 'late') {
+  if (mode === 'block' || mode === 'fixed' || mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap') {
     await ctx.route('**/*', (route) => {
       const r = route.request();
       let fr = null; try { fr = r.frame(); } catch (e) { fr = null; }
@@ -201,7 +205,7 @@ async function visitCdp(env, site, opt, engines, mode) {
       if (r.isNavigationRequest() && fr === null && !page.url().startsWith('http')) return route.continue();
       const src = fr ? safeFrameUrl(fr) || `https://${site}/` : `https://${site}/`;
       const ty = r.resourceType() === 'document' ? 'sub_frame' : (RTYPE[r.resourceType()] || 'other');
-      if (mode === 'late' && !late.on) {
+      if ((mode === 'late' || mode === 'swap') && !late.on) {
         const c = classifyUrl(engines.block, r.url(), src, ty);
         if (!c) return route.continue();
         rec.blocked.push({ url: r.url().slice(0, 500), type: r.resourceType(), category: c.category, filter: c.filter, action: 'abort_before' });
@@ -214,12 +218,12 @@ async function visitCdp(env, site, opt, engines, mode) {
         rec.blocked.push({ url: r.url().slice(0, 500), type: r.resourceType(), category: c.category, filter: c.filter });
         return route.abort('blockedbyclient');
       }
-      if (mode === 'shadow' || mode === 'stub' || mode === 'late') {
+      if (mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap') {
         const c = classifyUrl(engines.block, r.url(), src, ty);
         if (!c) return route.continue();
         const rt = r.resourceType();
         const code = rt === 'script' || rt === 'stylesheet' || rt === 'document';
-        const act = (mode === 'shadow' || mode === 'late') && code ? 'run' : 'fake';
+        const act = (mode === 'shadow' || mode === 'late' || mode === 'swap') && code ? 'run' : 'fake';
         if (rec.blocked.length < 1500) rec.blocked.push({ url: r.url().slice(0, 500), type: rt, category: c.category, filter: c.filter, action: act });
         if (rt === 'websocket') return route.abort('blockedbyclient');
         if (act === 'run') {
@@ -336,6 +340,40 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
       out.late = { injected: urls.length, at_ms: Date.now() - t0 };
       if (urls.length) await v.page.evaluate((us) => { for (const u of us) { const e = document.createElement('script'); e.src = u; e.async = false; (document.head || document.documentElement).appendChild(e); } }, urls).catch((e) => { out.late.err = String(e.message).slice(0, 120); });
       await v.page.waitForTimeout(Math.max(0, opt.settle - 1000));
+    } else if (mode === 'swap') {
+      // facade pilot, simulated in one visit: signal at load+1 s -> facade from the last good
+      // snapshot; user clicks at +2 s are held; "patch" (in-place re-run of the blocked
+      // scripts, egress faked) at +2.x s; swap facade -> real element and replay the held click
+      const page = v.page; const keys = (opt.targetMap && opt.targetMap[s.site]) || [];
+      const ev = (fn, a, ms = 5000) => Promise.race([page.evaluate(fn, a), new Promise((r) => setTimeout(() => r({ timeout: true }), ms))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
+      const sw = { keys };
+      await page.waitForTimeout(1000);
+      sw.facade = await ev(() => (window.__atrFacade ? window.__atrFacade() : null));
+      sw.facade_ms = Date.now() - t0;
+      await ev(() => window.__atrHold && window.__atrHold(true));
+      await page.waitForTimeout(1000);
+      const url0 = page.url(); sw.click = {};
+      for (const k of keys) {
+        const tg = await ev((kk) => window.__atrTarget(kk), k);
+        if (!tg || tg.err || tg.timeout) { sw.click[k] = { target: false }; continue; }
+        await page.mouse.click(tg.x, tg.y).catch(() => {});
+        sw.click[k] = { target: true, facade: tg.facade, covered: tg.covered };
+        await page.waitForTimeout(150);
+        if (page.url() !== url0) { sw.click[k].navigated = true; sw.navigated = true; break; }
+      }
+      if (!sw.navigated) {
+        sw.held = await ev(() => window.__atrHold(true));
+        v.late.on = true;
+        const urls = v.late.scripts.slice();
+        sw.patch = { injected: urls.length, at_ms: Date.now() - t0 };
+        if (urls.length) await page.evaluate((us) => { for (const u of us) { const e = document.createElement('script'); e.src = u; e.async = false; (document.head || document.documentElement).appendChild(e); } }, urls).catch((e) => { sw.patch.err = String(e.message).slice(0, 120); });
+        await page.waitForTimeout(3000);
+        sw.swap = await ev(() => window.__atrSwap());
+        sw.swap_ms = Date.now() - t0;
+        sw.replay = {};
+        for (const k of keys) if (sw.swap && sw.swap[k] && sw.swap[k].real && sw.swap[k].held) { sw.replay[k] = await ev((kk) => window.__atrReplay(kk), k, 3000); if (page.url() !== url0) { sw.replay[k].navigated = true; break; } }
+      }
+      out.swap = sw;
     } else await v.page.waitForTimeout(opt.settle);
     await snap('settle');
     if (opt.shots) {
@@ -343,6 +381,7 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
     }
     await scrollAround(v.page);
     await snap('scrolled');
+    if (opt.targetMap && opt.targetMap[s.site]) out.domlog = await Promise.race([v.page.evaluate(() => window.__atrDom && window.__atrDom()), new Promise((r) => setTimeout(() => r({ timeout: true }), 5000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
     out.hooks = await collectHooks(v.page);
     if (opt.probe > 0 && out.nav && !out.nav.error) out.probe = await probe(v, opt, probeKeys && probeKeys.keys, probeKeys && probeKeys.link);
     if (mode === 'ext') {
@@ -372,6 +411,7 @@ function safeUrl(p) { try { return p.url().slice(0, 500); } catch (e) { return n
 async function main() {
   const opt = parseArgs(process.argv.slice(2));
   if (opt.headful) HEADLESS = false;
+  if (opt.targets) opt.targetMap = JSON.parse(fs.readFileSync(opt.targets, 'utf8'));
   const all = fs.readFileSync(opt.sites, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
   let sites = opt.only ? all.filter((s) => opt.only.has(s.site)) : all;
   sites = sites.slice(opt.offset, opt.offset + opt.limit);
