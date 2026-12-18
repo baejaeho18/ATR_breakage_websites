@@ -89,6 +89,34 @@
     for (const k of KEYS) {
       if (findReal(k)) { out[k] = 'present'; continue; }
       const e = log[k];
+      const off = window.__ATR_SNAP__ && window.__ATR_SNAP__[k];
+      if ((!e || !e.snap) && off && off.html) {
+        // offline facade: snapshot from an earlier vanilla visit (site rule cache / our crawl)
+        const tpl = document.createElement('template'); tpl.innerHTML = off.html;
+        const f = tpl.content.firstElementChild;
+        if (!f) { out[k] = 'offline_empty'; continue; }
+        strip(f); f.setAttribute('data-atr-facade', k);
+        const seg = (off.path || '').split(' < ')[0] || '';
+        let parent = null;
+        try {
+          const m = seg.match(/^([a-z0-9-]+)(?:#([^.]+))?(?:\.(.+))?$/i);
+          if (m) {
+            const sel = m[1] + (m[2] ? '#' + CSS.escape(m[2]) : '') + (m[3] ? '.' + CSS.escape(m[3]) : '');
+            parent = [...document.querySelectorAll(sel)].find((x) => visible(x)) || document.querySelector(sel);
+          }
+        } catch (err) { parent = null; }
+        if (parent && parent !== document.documentElement && !(parent === document.body && seg.indexOf('body') !== 0)) { parent.appendChild(f); out[k] = 'offline_in_place'; }
+        else {
+          const [x, y, w, h] = off.rect || [0, 0, 0, 0];
+          Object.assign(f.style, { position: 'absolute', left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', zIndex: 2147483000, margin: 0 });
+          document.body.appendChild(f); out[k] = 'offline_overlay';
+        }
+        facades.set(k, f);
+        const fr = f.getBoundingClientRect();
+        (window.__atrFacadeInfo = window.__atrFacadeInfo || {})[k] = { rect: [Math.round(fr.x + scrollX), Math.round(fr.y + scrollY), Math.round(fr.width), Math.round(fr.height)], vanilla: off.rect };
+        if (fr.width < 4 || fr.height < 4) out[k] += '_invisible';
+        continue;
+      }
       if (!e || !e.snap) { out[k] = e ? 'seen_never_visible' : 'never_seen'; continue; }
       const parent = e.parent && e.parent.deref();
       const tpl = document.createElement('template'); tpl.innerHTML = e.snap.html;
@@ -151,7 +179,7 @@
   window.__atrDom = () => {
     poll();
     const o = {};
-    for (const [k, e] of Object.entries(log)) o[k] = { first_ms: e.first_ms, parser: e.parser, n_added: e.n_added, shown_ms: e.shown_ms, hidden_ms: e.hidden_ms, removed_ms: e.removed_ms, snap_at: e.snap && e.snap.at, snap_len: e.snap && e.snap.html.length, rect: e.snap && e.snap.rect, path: e.snap && e.snap.path };
-    return { t: now(), keys: [...KEYS], log: o, held: held.slice() };
+    for (const [k, e] of Object.entries(log)) o[k] = { first_ms: e.first_ms, parser: e.parser, n_added: e.n_added, shown_ms: e.shown_ms, hidden_ms: e.hidden_ms, removed_ms: e.removed_ms, snap_at: e.snap && e.snap.at, snap_len: e.snap && e.snap.html.length, rect: e.snap && e.snap.rect, path: e.snap && e.snap.path, html: e.snap && e.snap.html };
+    return { t: now(), keys: [...KEYS], log: o, held: held.slice(), facade_info: window.__atrFacadeInfo || null };
   };
 })();

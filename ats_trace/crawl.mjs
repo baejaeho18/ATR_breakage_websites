@@ -67,6 +67,7 @@ function parseArgs(argv) {
     else if (a === '--force') o.force = true;
     else if (a === '--patches') o.patches = argv[++i]; // {site: [{id, inject: start|load, code, expect}]} for mode patch
     else if (a === '--targets') o.targets = argv[++i]; // {site: [element keys]} for the DOM life log (facade pilot)
+    else if (a === '--snaps') o.snaps = argv[++i]; // {site: {key: {html, rect, path}}} offline facade snapshots from a vanilla visit
     else if (a === '--headful') o.headful = true; // real (non-headless) browser; run under xvfb-run
     else throw new Error(`unknown arg ${a}`);
   }
@@ -165,7 +166,8 @@ async function visitCdp(env, site, opt, engines, mode) {
   const ctx = await env.browser.newContext(UA_VIEWPORT);
   await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${process.env.STUB_NAMES ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify(process.env.STUB_NAMES.split(',')) + ';' : ''}${mode === 'stub' && !process.env.NO_STUBS ? STUBS : ''}\n${HOOKS}`);
   const tk = opt.targetMap && opt.targetMap[site];
-  if (tk && tk.length) await ctx.addInitScript(`window.__ATR_KEYS__ = ${JSON.stringify(tk)};\n${DOMLOG}`);
+  const sn = opt.snapMap && opt.snapMap[site];
+  if (tk && tk.length) await ctx.addInitScript(`window.__ATR_KEYS__ = ${JSON.stringify(tk)};\nwindow.__ATR_SNAP__ = ${JSON.stringify(sn || null)};\n${DOMLOG}`);
   // patch mode: neutralized load (as shadow) plus candidate patches injected at document start
   for (const p of (mode === 'patch' && opt.patchMap && opt.patchMap[site]) || []) if (p.inject === 'start') await ctx.addInitScript(`try{${p.code}\n}catch(e){(window.__atrPatchErr=window.__atrPatchErr||[]).push(${JSON.stringify(p.id)}+': '+e)}`);
   const page = await ctx.newPage();
@@ -200,6 +202,7 @@ async function visitCdp(env, site, opt, engines, mode) {
     await cdp.send('Profiler.startPreciseCoverage', { callCount: true, detailed: false, allowTriggeredUpdates: false });
   }
   const late = { on: false, scripts: [] };
+  const atsFrames = new Set(); // URLs of iframe documents classified as ATS
   if (mode === 'block' || mode === 'fixed' || mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap' || (mode === 'patch' && !process.env.PATCH_VANILLA)) {
     await ctx.route('**/*', (route) => {
       const r = route.request();
@@ -222,7 +225,11 @@ async function visitCdp(env, site, opt, engines, mode) {
         return route.abort('blockedbyclient');
       }
       if (mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap' || mode === 'patch') {
-        const c = classifyUrl(engines.block, r.url(), src, ty);
+        let c = classifyUrl(engines.block, r.url(), src, ty);
+        // frame lineage (2026-12-18): a request made inside an ATS iframe counts as ATS even if no rule
+        // matches it ($third-party rules do not fire when the tracker frame is the source)
+        if (!c && process.env.FRAME_LINEAGE) { for (let f = fr; f && f !== page.mainFrame(); f = f.parentFrame()) { const fu = f.url(); if (atsFrames.has(fu) || (fu.startsWith('http') && classifyUrl(engines.block, fu, `https://${site}/`, 'sub_frame'))) { c = { category: 'ats_frame', filter: '(frame lineage)' }; break; } } }
+        if (c && r.resourceType() === 'document') atsFrames.add(r.url());
         if (!c) return route.continue();
         const rt = r.resourceType();
         const code = rt === 'script' || rt === 'stylesheet' || rt === 'document';
@@ -445,6 +452,7 @@ async function main() {
   const opt = parseArgs(process.argv.slice(2));
   if (opt.headful) HEADLESS = false;
   if (opt.targets) opt.targetMap = JSON.parse(fs.readFileSync(opt.targets, 'utf8'));
+  if (opt.snaps) opt.snapMap = JSON.parse(fs.readFileSync(opt.snaps, 'utf8'));
   if (opt.patches) opt.patchMap = JSON.parse(fs.readFileSync(opt.patches, 'utf8'));
   const all = fs.readFileSync(opt.sites, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
   let sites = opt.only ? all.filter((s) => opt.only.has(s.site)) : all;
