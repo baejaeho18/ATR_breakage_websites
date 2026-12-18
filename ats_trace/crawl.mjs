@@ -311,7 +311,7 @@ async function probe(v, opt, keys, linkKey) {
       const r = await page.evaluate(([k, h]) => window.__atsTrace.clickLink(k, h), [link.key, link.href]).catch((e) => ({ error: String(e.message).slice(0, 100) }));
       out.link.found = r.found;
       if (r.found) {
-        const navd = await page.waitForURL((u) => u.href !== mainUrl, { timeout: 5000 }).then(() => true).catch(() => false);
+        const navd = await page.waitForURL((u) => u.href !== mainUrl, { timeout: 5000, waitUntil: 'commit' }).then(() => true).catch(() => false);
         out.link.navigated = navd; out.link.nav_ms = navd ? Date.now() - t0 : null; out.link.to = page.url().slice(0, 300);
         if (v.rec.net) out.link.requests = v.rec.net.slice(n0).filter((x) => x.ev === 'req').length;
       }

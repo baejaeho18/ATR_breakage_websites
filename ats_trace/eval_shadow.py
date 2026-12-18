@@ -18,6 +18,7 @@ look like vanilla again (same tests, vanilla references)?
 
 usage: eval_shadow.py --runs RUNS_V4 --shots SHOTS_V4 --labels all.jsonl --cases cases.jsonl --out eval.jsonl --summary eval.md
 """
+from linknav import annotate
 import argparse, collections, gzip, json, os, re, sys
 from urllib.parse import urlsplit
 
@@ -56,7 +57,7 @@ bare = lambda u: (u or '').split('#')[0].split('?')[0]
 def load(m, f):
     p = os.path.join(a.runs, m, f)
     try:
-        return json.load(gzip.open(p)) if os.path.exists(p) else None
+        return annotate(json.load(gzip.open(p))) if os.path.exists(p) else None
     except Exception:
         return None
 

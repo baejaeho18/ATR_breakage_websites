@@ -13,6 +13,7 @@ Each case gets evidence, an automatic type (F1-F7, see docs/functional_breakage.
 
   python3 extract_cases.py --runs /home/user/atr_data/runs_v3 --out cases.jsonl --summary summary.md
 """
+from linknav import annotate
 import argparse
 import collections
 import gzip
@@ -35,7 +36,7 @@ norm = lambda m: re.sub(r'\d+', 'N', re.sub(r'https?://\S+', 'URL', str(m or '')
 
 def load(m, f):
     try:
-        return json.load(gzip.open(os.path.join(a.runs, m, f)))
+        return annotate(json.load(gzip.open(os.path.join(a.runs, m, f))))
     except Exception:
         return None
 

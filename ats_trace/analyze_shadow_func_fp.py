@@ -17,6 +17,7 @@ and the label has no matching case, assign the first matching cause:
   E5 other             everything else.
 Links: L1 vanilla_dead (a vanilla visit also fails), L2 slow_only (navigated but slow), L3 other.
 """
+from linknav import annotate
 import argparse, collections, gzip, json, os, re, sys
 from urllib.parse import urlsplit
 
@@ -34,7 +35,7 @@ bare = lambda u: (u or '').split('#')[0].split('?')[0]
 
 def load(m, site):
     p = os.path.join(a.runs, m, site + '.json.gz')
-    return json.load(gzip.open(p)) if os.path.exists(p) else None
+    return annotate(json.load(gzip.open(p))) if os.path.exists(p) else None
 
 
 def works(r):
