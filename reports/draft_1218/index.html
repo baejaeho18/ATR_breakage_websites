@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중간 보고 초안 수정본 (12/18)</title>
+<meta name="claude:search" content="중간 보고 초안 수정본과 해설: breakage case·ATS 단위 재집계, 유형 묶음과 시점, stub·무력화 복구율, 이미지 가림막 픽셀 검증, patch 입력 ablation, 확장 대 브라우저 계측, 남은 실험">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e4eaeb);--mut:light-dark(#5b6168,#9aa6a8);--teal:light-dark(#0b5d63,#5bb8bf);--tealbg:light-dark(#e3f0f1,#12302f);--red:light-dark(#c8402f,#ff7f6b);--redbg:light-dark(#fbe9e6,#3a1c17);--rule:light-dark(#d9dcdf,#2a3638);--card:light-dark(#f6f7f8,#121c1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif KR",Georgia,serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(28px,4.2vw,44px)}h2{font-size:clamp(22px,2.8vw,30px)}
+h3{font-size:18px;margin:1.4em 0 .4em}
+p,li{max-width:76ch}p{margin:.4em 0 1em}
+ul,ol{padding-left:1.3em}li{margin:.25em 0}
+.band{padding-block:clamp(28px,4vw,52px);padding-inline:max(5vw,16px)}
+.in{max-width:1120px;margin:0 auto}
+.top{background:var(--teal);color:#fff}.top p,.top li{color:#e8f3f4}
+.alt{background:var(--card)}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;white-space:nowrap}
+nav a{color:var(--teal);text-decoration:none}nav a:hover{text-decoration:underline}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;margin:10px 0 18px;font-size:14.5px;width:100%}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;background:var(--card)}
+.alt th{background:var(--bg)}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--tealbg)}
+figure{margin:18px 0 8px}figcaption{color:var(--mut);font-size:14px;margin-top:6px;max-width:86ch}
+svg.d{width:100%;height:auto;display:block;min-width:760px}
+svg text{font-family:"Noto Sans KR",sans-serif}
+.box{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin:14px 0;background:var(--bg)}
+.box.key{border-color:var(--teal);border-width:1.5px}
+.box.warn{border-color:var(--red)}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--rule);color:var(--mut);margin-right:4px}
+.tag.ok{border-color:var(--teal);color:var(--teal)}.tag.no{border-color:var(--red);color:var(--red)}
+code{font-size:.9em;background:var(--card);padding:1px 5px;border-radius:4px}
+pre{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.5}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:18px 0}
+.sum div{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px}
+.sum b{display:block;font-size:26px;font-family:"Noto Serif KR",serif}
+.sum span{font-size:14px;color:#e8f3f4}
+.mut{color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}}
+nav.scroll a{flex:none}
+.draft{border-left:4px solid var(--teal);background:var(--tealbg);padding:10px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+.draft p{margin:.3em 0}
+.note{color:var(--ink);border-left:2px solid var(--rule);padding-left:14px}
+</style>
+
+</head>
+<body>
+<header class="band top"><div class="in">
+<p style="margin:0 0 .3em;font-size:14px">WebSec Lab · ATR breakage 연구 · 중간 보고 초안 수정본 · 2026-12-18 · 단위: breakage case(사이트·신호 한 쌍)와 ATS</p>
+<h1>중간 보고 초안: 고친 문장과 해설</h1>
+<p>보내 주신 초안의 문장 순서를 그대로 두고 빈칸을 채웠다. 숫자는 모두 breakage case 단위로 다시 셌다. 문단마다 아래에 해설을 붙여, 무엇을 고쳤는지, 숫자가 어디서 나왔는지, 어떻게 입증했는지, 아직 무엇이 약한지를 적었다. 오늘 새로 돌린 실험은 다섯 개다(E1~E4, E6). E5(패턴 카드 갱신)는 E1 표에 흡수했다.</p>
+</div></header>
+
+<nav class="scroll">
+<a href="#unit">세는 단위</a><a href="#p1">1 대상</a><a href="#p2">2 판정</a><a href="#p3">3 유형</a><a href="#p4">4 페이지 전체</a><a href="#p5">5 가림막</a><a href="#p6">6 사용 시도</a><a href="#p7">7 실제 수행</a><a href="#p8">8 patch·ablation</a><a href="#p9">9 확장 vs 계측</a><a href="#p10">10 확인 방법</a><a href="#left">남은 것</a>
+</nav>
+
+<section class="band" id="unit"><div class="in">
+<h2>먼저: 왜 사이트 단위로 셌고, 이제 무엇으로 세나</h2>
+<p>지금까지의 대표 숫자(차단하면 35.2%가 깨진다, 무력화하면 64.9%가 완전히 복구된다)는 사이트 단위였다. 사이트 단위는 "사용자가 그 사이트에서 문제를 하나라도 겪나"를 묻는 기준이라, 차단기의 사용자 경험을 말할 때는 자연스럽다. 하지만 사이트 하나에 breakage가 여러 개 있으면 그중 하나만 남아도 "복구 실패"가 되고, 어떤 breakage가 어떤 수단으로 풀렸는지가 가려진다. 처리 수단을 고르고 patch를 평가하는 일은 breakage 하나하나에 대한 것이므로 case 단위가 맞다.</p>
+<p>이 보고에서 case는 <b>사이트 하나와 신호 하나의 쌍</b>이다. 예를 들어 한 사이트에서 레이아웃이 어긋나고 클릭도 죽었다면 case 두 개다. 신호는 13가지다(빈 화면, 벽, 레이아웃, 픽셀, 콘텐츠, 이미지, 임베드, 미디어, 폰트, 자리 표시, 기능(클릭), 링크·이동, 성능). 기능 case는 죽은 요소가 여러 개일 수 있어서 요소 단위 수(881개)도 함께 적었다.</p>
+<p>ATS 단위는 원인 쪽에서 센다. 깨진 1,525개 사이트에서 차단된 ATS 코드 요청(스크립트·프레임·스타일시트)은 8,852건이고, 서로 다른 ATS(eTLD+1 기준)는 1,153곳이다. 다만 case 하나를 특정 ATS 하나에 확실히 귀속시킬 수 있는 경우는 적다. 사이트당 평균 5.8건의 ATS 코드 요청이 함께 막히고, 범인을 지목하는 증거(에러 stack, 로드 콜백, 전역 읽기)가 있는 case는 일부다. 그래서 ATS 단위 표는 "어떤 ATS가 깨진 사이트에 많이 걸려 있나"와 "사이트 코드가 어떤 ATS 전역을 읽고 있었나"의 두 가지로 냈다(§3 끝).</p>
+</div></section>
+
+<section class="band alt" id="p1"><div class="in">
+<h2>1. 대상</h2>
+<div class="draft"><p><b>수정한 문장.</b> 실시간 평가 집합 4,332개 사이트에서, 필터 리스트대로 전부 차단했을 때 깨진 사이트는 1,525개이고, 여기서 나온 breakage case 2,738건(죽은 요소·링크 단위로는 기능 case 601건 안에 881개)을 모두 검토했다.</p></div>
+<p class="note"><b>해설.</b> 초안의 "3,799건"은 대상이 달랐다. 3,799건은 지금까지 크롤한 8,048개 사이트 전체(그중 깨진 사이트 2,315개)에서 나온 case이고, 그 안에는 콘솔 에러만 있고 화면이나 기능에는 아무 변화가 없는 458건이 섞여 있다. 사용자에게 보이지 않는 에러는 breakage 라벨에서 빠지므로, 1,525개 사이트에 맞는 수는 2,738건이다. "뽑아 검토"는 표본이 아니라 전수다.</p>
+</div></section>
+
+<section class="band" id="p2"><div class="in">
+<h2>2. 판정: block rule은 모두 차단, exception rule은 적용하지 않음</h2>
+<div class="draft"><p><b>수정한 문장.</b> 사이트에 처음 방문하면, 요청이 나갈 때마다 필터 리스트의 block rule로 판정한다. 요청 하나를 판정하는 데 89 µs가 걸리므로 페이지 로드에 영향이 없다(필터 엔진은 브라우저를 켤 때 한 번 2.8 s 동안 올린다). block rule에 걸린 요청은 모두 ATS로 보고 막는다. 이때 exception rule은 적용하지 않는다. 이렇게 하면 4,332개 사이트 중 1,525개(35.2%)에서 breakage가 생기고, 차단한 페이지의 로드 시간 중앙값은 4.0 s로 차단하지 않은 페이지(7.4 s)보다 빠르다.</p></div>
+<p class="note"><b>해설.</b> 초안의 "2.8 s 안에 로딩이 완료"는 두 숫자를 섞은 것이다. 2.8 s는 엔진 준비 시간이고 페이지 로드와 무관하다. 판정 시간은 실제 크롤 기록 54,146개 요청을 다시 판정해 잰 값이다.</p>
+<p class="note">exception rule을 적용하지 않는 이유도 case 단위로 다시 쟀다. exception을 허용하는 판(fixed)은 2,738건 중 1,120건(40.9%)만 복구하면서, exception이 걸리는 1,290개 사이트에서 추적 요청 4,356건을 그대로 내보낸다. 같은 case를 무력화 실행(뒤에 설명)은 1,932건(70.6%) 복구한다. 그래서 exception은 허용 근거가 아니라 "여기가 깨질 수 있다"는 위치 힌트로만 쓴다. 힌트로서의 품질은 exception이 걸린 사이트의 49.6%가 실제로 깨졌고, 깨진 사이트의 42.0%에 exception이 걸려 있었다는 정도다.</p>
+</div></section>
+
+<section class="band alt" id="p3"><div class="in">
+<h2>3. 유형: "무엇이 끊겼나"와 "언제 드러나나"는 다른 축이다</h2>
+<div class="draft"><p><b>수정한 문장.</b> 이 breakage 2,738건은 차단된 ATS와 사이트 사이에서 무엇이 끊겼는지에 따라 다섯 묶음으로 나뉜다. (A) ATS가 실어 나르던 자원이나 자리가 사라진 경우가 1,742건(63.6%)으로 가장 많고, 이는 다시 ATS 자체가 콘텐츠였던 경우(광고 자리·광고 영상, 879건)와 ATS가 사이트의 비-ATS 콘텐츠를 실어 나르던 경우(태그 매니저가 넣던 위젯, 폰트, 이미지 지연 로딩, 863건)로 나뉜다. (B) 사이트 코드가 ATS의 함수나 콜백에 의존하다 멈춘 경우가 485건(17.7%), (C) ATS가 페이지를 직접 통제하다(숨김, 광고 차단 감지 벽) 풀어 주지 못한 경우가 120건(4.4%), (D) 링크·폼·클릭이 추적 코드를 거쳐 가다 막힌 경우가 62건(2.3%), (E) ATS 응답을 기다리느라 느려지거나 문서 자체가 막힌 경우가 283건(10.3%)이다. 원인을 특정할 증거가 없는 case가 46건(1.7%) 남는다.</p>
+<p>이 묶음과 별개로, 각 case는 드러나는 시점이 있다. 페이지가 로드되는 순간 보이는 case가 972건(35.5%), 사용자가 아무것도 하지 않아도 몇 초 뒤나 스크롤했을 때 보이는 case가 1,165건(42.5%), 사용자가 무언가를 눌러야만 드러나는 잠복 case가 601건(22.0%)이다. 잠복 case 601건 중 492건(81.9%)이 B·D 묶음에서 나온다.</p></div>
+
+<p class="note"><b>해설: 초안의 두 유형이 왜 헷갈렸나.</b> 초안의 "로드 즉시 노출 / 잠복"은 시점 축이고, 그 안의 예시(페이지 가림, 레이아웃 장애, 콜백 중단, 블록 미로드)는 원인 축이다. 두 축을 한 줄에 섞어서 서로 무엇이 다른지가 보이지 않았다. 두 축은 하는 일이 다르다. 원인 축은 <b>무엇으로 고칠지</b>를 정하고(자원 소실은 가림막이나 빈자리 접기, 의존은 무력화 실행이나 API 대역, 통제는 템플릿, 행동 경유는 이동 보장), 시점 축은 <b>그동안 사용자에게 무엇을 보여 줄지</b>를 정한다(로드 즉시 보이는 것은 가림막, 잠복은 대기). 그래서 보고서에서는 두 축을 표 하나에 겹쳐 보여 주는 것이 맞다.</p>
+
+<div class="scroll"><table>
+<thead><tr><th>묶음 (원인 축)</th><th>case</th><th>로드 즉시</th><th>몇 초 뒤</th><th>스크롤</th><th>상호작용</th></tr></thead>
+<tbody>
+<tr><td>A1 ATS 자체가 콘텐츠 (P3 광고 자리 799, P13 광고 영상 80)</td><td>879 (32.1%)</td><td>304 (34.6%)</td><td>481 (54.7%)</td><td>94 (10.7%)</td><td>0 (0.0%)</td></tr>
+<tr><td>A2 ATS가 비-ATS 콘텐츠를 실어 나름 (P17 자원 612, P6 로더 하위 251)</td><td>863 (31.5%)</td><td>371 (43.0%)</td><td>207 (24.0%)</td><td>222 (25.7%)</td><td>63 (7.3%)</td></tr>
+<tr><td>B 사이트 코드가 ATS에 의존 (P4 177, P5 125, P7 107, P8 71, P2 5)</td><td>485 (17.7%)</td><td>26 (5.4%)</td><td>19 (3.9%)</td><td>10 (2.1%)</td><td>430 (88.7%)</td></tr>
+<tr><td>C ATS가 페이지를 직접 통제 (P19 벽 118, P1 숨김 2)</td><td>120 (4.4%)</td><td>77 (64.2%)</td><td>36 (30.0%)</td><td>7 (5.8%)</td><td>0 (0.0%)</td></tr>
+<tr><td>D 사용자 행동이 추적을 경유 (P12 35, P10 20, P11 7)</td><td>62 (2.3%)</td><td>0</td><td>0</td><td>0</td><td>62 (100%)</td></tr>
+<tr><td>E 부수 증상 (P18 대기 257, P20 문서 차단 26)</td><td>283 (10.3%)</td><td>194 (68.6%)</td><td>43 (15.2%)</td><td>46 (16.3%)</td><td>0 (0.0%)</td></tr>
+<tr><td>? 증거 부족</td><td>46 (1.7%)</td><td>0</td><td>0</td><td>0</td><td>46 (100%)</td></tr>
+<tr><td><b>전체</b></td><td><b>2,738</b></td><td>972 (35.5%)</td><td>786 (28.7%)</td><td>379 (13.8%)</td><td>601 (22.0%)</td></tr>
+</tbody></table></div>
+
+<p class="note"><b>해설: 묶음마다 실제 코드 한 조각.</b> 묶음의 경계는 코드에서 보인다. 아래는 실제 사이트에서 가져온 코드를 줄인 것이다(전체 카드는 <code>docs/ats_case_catalog.md</code> §3).</p>
+<ul class="note">
+<li><b>A1</b>(rp5.kz): 광고 스크립트 하나를 막자 광고 래퍼가 크기를 잃고 페이지 높이가 2,556 px에서 29,048 px로 늘었다. 광고 자체가 사라진 것은 차단의 목적이지만, 자리가 무너지는 것은 breakage다.</li>
+<li><b>A2</b>(adweek.com): 이미지 지연 로딩이 ATS 콜백 <code>onLoad</code>에 걸려 있어, ATS가 막히면 기사 이미지가 뜨지 않는다. 사라진 것이 광고가 아니라 사이트 콘텐츠라는 점이 A1과 다르다.</li>
+<li><b>B</b>(it.ign.com): <code>window.googletag = window.googletag || {cmd: []}</code>로 큐만 만들어 둔 뒤 <code>googletag.defineSlot(...)</code>을 직접 부른다. gpt.js가 막히면 여기서 TypeError가 나고, 그 아래의 슬롯 배치와 레이아웃 코드가 모두 실행되지 않는다. 증상은 사용자가 그 기능을 누를 때 드러난다.</li>
+<li><b>C</b>(kinsfarmmarket.com): Monotype 폰트 로더가 먼저 <code>html</code>을 숨기고, 숨김을 푸는 코드와 40초 폴백을 모두 차단된 <code>mt.js</code>의 로드 콜백 안에 둔다. 차단되면 페이지가 영영 보이지 않는다. 광고 차단 감지 벽도 같은 구조다. 미끼 광고 스크립트의 <code>onerror</code>에서 벽을 띄운다.</li>
+<li><b>D</b>: 링크 클릭을 막고 <code>gtag('event', 'click', {event_callback: () =&gt; location = href})</code>로 추적 전송이 끝난 뒤 이동하게 만든 코드다. 추적이 막히면 콜백이 오지 않아 이동도 없다.</li>
+<li><b>E</b>: prebid가 막힌 광고 입찰 응답을 <code>failsafe timeout 6500</code> ms 동안 기다렸다가 진행한다. 결국 동작은 하지만 몇 초 늦다.</li>
+</ul>
+
+<p class="note"><b>해설: 더 합치거나 나눌 수 있나.</b> 19개 패턴은 증거 종류로 나눈 것이라 처리 수단이 같은 것끼리 다섯 묶음으로 합쳤다. 더 합칠 수 있는 곳은 B와 D다(둘 다 "사이트 코드가 추적 API를 부른다"). 다만 D는 "클릭하면 이동·제출을 보장한다"는 범용 규칙 하나로 처리되므로 따로 두는 편이 실용적이다. 더 나눠야 하는 곳은 A다. A1(광고 자체)은 "비워 두되 자리를 접는다"가 목표이고, A2(사이트 콘텐츠)는 "진짜로 되살린다"가 목표여서 성공 기준이 다르다. 오늘 이 둘을 나눴다(879 / 863).</p>
+<p class="note"><b>해설: 시점 칸의 주의점.</b> 스크롤 때 처음 드러나는 379건은 어떤 처리 방법으로 다시 열어도 96~98%가 "복구"된다. exception만 허용한 판에서도 96.8%다. 이 신호는 방문마다 흔들리는 것으로 보인다. 이 379건을 빼면 무력화 실행의 case 복구율은 70.6%에서 66.5%(1,569 / 2,359)로 내려간다. 보고서에는 두 값을 모두 적는 것이 안전하다.</p>
+
+<p class="note"><b>ATS 단위.</b> 깨진 사이트에서 가장 많이 막힌 ATS는 googletagmanager.com(1,121개 사이트, 그 사이트들의 case 2,004건, 범인으로 지목된 case 430건)이다. 그 뒤를 doubleclick.net(433개 사이트), googlesyndication.com(314), cloudflareinsights.com(321), amazon-adsystem.com(180), scorecardresearch.com(180), taboola.com(141)이 잇는다. 사이트 코드가 읽다가 멈춘 ATS 전역은 <code>googletag</code>(758 case), <code>__gpp</code>(563), <code>__tcfapi</code>(427), <code>adsbygoogle</code>(339), <code>OneTrust</code>(294), <code>__uspapi</code>(292), <code>ga</code>(272) 순이다. 즉 breakage의 큰 몫은 소수의 태그 매니저, 광고 라이브러리, 동의(CMP) API에 몰려 있다. 이것이 범용 템플릿이 통하는 이유이고, 템플릿이 다루지 않는 사이트별 전역(<code>CallTrk</code>, <code>kakaoPixel</code> 등)은 LLM이 쓴 patch가 맡는다.</p>
+</div></section>
+
+<section class="band" id="p4"><div class="in">
+<h2>4. 로드 즉시 페이지 전체를 막는 breakage</h2>
+<div class="draft"><p><b>수정한 문장.</b> 로드 즉시 페이지 전체에 장애를 주는 breakage는 광고 차단 감지 벽·동의 벽(121건)과 빈 화면·숨김(107건), 모두 228건(case의 8.3%)이다. 이 경우에는 두 가지를 적용한다. 하나는 <b>범용 템플릿(stub)</b>이다. ATS 전역을 받아 주는 가짜 API, "동의가 필요 없다"고 답하는 CMP 응답, 2.5 s 뒤의 숨김 해제, 이 세 템플릿을 페이지 시작 시점에 넣는다. 다른 하나는 <b>무력화 실행</b>이다. 차단 대상 ATS 코드를 쿠키와 Referer 없이 받아 실행하고, 그 코드가 바깥으로 보내는 요청에는 브라우저 안에서 가짜 응답을 준다. 템플릿은 228건 중 174건(76.3%), 무력화 실행은 189건(82.9%)을 복구하고, 둘 중 하나라도 통한 경우는 194건(85.1%)이다. 둘 다 요청 순간에 규칙으로 정해지므로 추가 지연이 없다.</p></div>
+<p class="note"><b>해설: stub이 무엇인가.</b> stub은 "차단된 ATS가 있었다면 존재했을 전역 객체와 함수"를 대신 세워 두는 짧은 코드다(<code>ats_trace/lib/stubs.js</code>). 사이트별 지식은 없다. 예를 들어 사이트가 <code>googletag.cmd.push(f)</code>를 부르면 f를 바로 실행해 주고, <code>__tcfapi('getTCData', 2, cb)</code>를 부르면 "적용 대상 아님"으로 cb를 불러 준다. 무력화 실행은 stub 대신 진짜 ATS 코드를 돌리되, 사용자를 식별할 수 있는 정보(쿠키, Referer)를 빼고 바깥으로 나가는 전송을 막는다. 진짜 코드가 돌기 때문에 사이트가 기대하는 API 모양을 맞출 필요가 없다.</p>
+<div class="scroll"><table>
+<thead><tr><th>묶음</th><th>case</th><th>exception 허용</th><th>템플릿 stub</th><th>늦은 재실행</th><th>무력화 실행</th><th>규칙 선택</th><th>사후 최선 (상한)</th></tr></thead>
+<tbody>
+<tr><td>A1 ATS 자체가 콘텐츠</td><td>879</td><td>39.6%</td><td>42.8%</td><td>31.6%</td><td>67.9%</td><td>67.9%</td><td>75.2%</td></tr>
+<tr><td>A2 비-ATS 콘텐츠 운반</td><td>863</td><td>41.7%</td><td>41.7%</td><td>46.5%</td><td>67.9%</td><td>67.9%</td><td>72.0%</td></tr>
+<tr><td>B 사이트 코드가 의존</td><td>485</td><td>20.6%</td><td>12.0%</td><td>59.0%</td><td>69.9%</td><td>69.9%</td><td>76.3%</td></tr>
+<tr><td>C 페이지 직접 통제</td><td>120</td><td>51.7%</td><td>81.7%</td><td>15.8%</td><td>85.8%</td><td>81.7%</td><td>89.2%</td></tr>
+<tr><td>D 행동이 추적 경유</td><td>62</td><td>30.6%</td><td>27.4%</td><td>67.7%</td><td>77.4%</td><td>77.4%</td><td>85.5%</td></tr>
+<tr><td>E 부수 증상</td><td>283</td><td>77.0%</td><td>74.2%</td><td>73.1%</td><td>80.9%</td><td>80.9%</td><td>91.9%</td></tr>
+<tr><td>? 증거 부족</td><td>46</td><td>28.3%</td><td>26.1%</td><td>71.7%</td><td>65.2%</td><td>65.2%</td><td>82.6%</td></tr>
+<tr><td><b>전체</b></td><td><b>2,738</b></td><td>1,120 (40.9%)</td><td>1,131 (41.3%)</td><td>1,266 (46.2%)</td><td>1,932 (70.6%)</td><td>1,927 (70.4%)</td><td>2,110 (77.1%)</td></tr>
+</tbody></table></div>
+<p class="note">표의 값은 case 단위 복구율이다. 각 case를 같은 사이트의 각 처리 방문에서 그 신호가 사라졌는지로 판정했다. "규칙 선택"은 C 묶음에 템플릿, 나머지에 무력화 실행을 쓴 결과이고, "사후 최선"은 case마다 네 방법 중 통한 것이 하나라도 있으면 복구로 센 상한이다.</p>
+<p class="note"><b>해설: 모든 breakage가 해결되나.</b> 아니다. 228건 중 34건(14.9%)은 두 방법 모두 실패했다. 대표 사례는 Planet Sport 계열(cricket365, tennis365, golf365)처럼 광고 서버의 실제 응답까지 검사하는 벽이다. 이 남은 것들을 오늘 ablation(§8)에서 다시 다뤘다. 범용 "벽 걷기" 코드(화면 절반 이상을 덮는 고정 레이어 숨김 + 스크롤 잠금 해제)가 6건 중 6건을 풀었다.</p>
+<p class="note"><b>해설: 뭘 적용할지 어떻게 정하나, LLM이 골라야 하나.</b> 지금은 규칙이다. 벽·숨김 묶음(C)에는 템플릿, 나머지에는 무력화 실행. 이 규칙으로 고른 결과(case 1,927건, 70.4%)는 "무조건 무력화"(1,932건, 70.6%)와 거의 같다. 네 방법 중 가장 좋은 것을 case마다 사후에 골랐을 때의 상한이 2,110건(77.1%)이다. 따라서 수단을 더 잘 고르는 선택기(LLM이든 학습된 분류기든)가 얻을 수 있는 몫은 최대 6.7%p다. 이 단계에서 LLM이 할 일은 patch를 쓰는 것이 아니라 고르는 것이면 충분하다는 판단의 근거가 이것이다. LLM 선택기 자체는 아직 시험하지 않았다.</p>
+<p class="note"><b>해설: 일반성(generality)은 입증됐나.</b> 템플릿은 v3 크롤과 400개 표본 사이트(합쳐서 3,662개)를 보며 만들었고, 마지막으로 고친 것은 2026-12-17 01:42 UTC다. 그 뒤에 처음 크롤한, 개발 때 본 적이 없는 사이트만 떼어 보면 템플릿의 case 복구율은 40.2%(708 / 1,762)다. 개발에 쓴 사이트에서는 43.3%(423 / 976)였다. 벽·숨김 묶음만 보면 처음 보는 사이트 78.7%(59 / 75), 개발 사이트 86.7%(39 / 45)다. 처음 보는 사이트에서 몇 %p 떨어지지만 크게 무너지지는 않는다. 즉 템플릿은 일반적으로 통하되, 처음 보는 사이트에서 약 8%p 정도 낙차가 있다고 쓰는 것이 정확하다.</p>
+</div></section>
+
+<section class="band alt" id="p5"><div class="in">
+<h2>5. 레이아웃 장애에 씌우는 가림막(facade)</h2>
+<div class="draft"><p><b>수정한 문장.</b> 레이아웃 장애를 일으키는 breakage(검색창 사라짐, 빈 영역, 이미지·미디어 깨짐 등 A 묶음 1,742건)에는, 같은 사이트를 차단 없이 열었을 때의 그 요소 모습을 미리 저장해 두었다가, 차단된 페이지의 같은 좌표에 같은 크기로 겹쳐 그린다. 이를 <b>가림막(facade)</b>이라 부른다. 가림막은 사전 방문의 스크린샷에서 요소 영역을 잘라 낸 이미지이고, 스크립트와 이벤트가 없다. 이미지 가림막을 끼운 요소 47개 중 33개(70.2%)가 vanilla와 같은 모습으로 보였다. 요소의 HTML을 복사해 끼운 경우는 10개(21.3%)에 그쳤다.</p></div>
+<p class="note"><b>해설: DOM을 조작하는 것인가.</b> 그렇다. 처리 순서는 세 단계다. (1) 사전 방문(우리 크롤 또는 사용자가 예전에 그 사이트를 방문했을 때)에서, 나중에 사라질 수 있는 요소의 위치(rect), DOM 경로, 그리고 그 영역의 스크린샷을 저장한다. (2) 차단된 페이지가 로드되고 1초 뒤, 그 요소가 없거나 비어 있으면 저장한 그림을 담은 <code>&lt;div&gt;</code>를 원래 좌표와 크기로 끼운다. DOM 경로의 첫 단계로 부모를 찾으면 그 안에, 못 찾으면 <code>position:absolute</code>로 페이지 위에 겹친다. (3) 나중에 진짜 요소가 생기거나 patch가 끝나면 가림막을 걷는다.</p>
+<p class="note"><b>해설: 원래 외관을 어떻게 맞추나.</b> dependency를 따라가서 재구성하는 방식이 아니다. 그 요소가 생기려면 어떤 스크립트가 어떤 순서로 돌아야 하는지를 따라가면 결국 ATS를 실행해야 하기 때문이다. 대신 결과물의 겉모습만 가져온다. 같은 방문 안의 정보로는 만들 수 없다는 것이 파일럿에서 확인됐다. 사라진 요소의 60.3%는 차단된 페이지의 DOM에 한 번도 나타난 적이 없고, 그중 67%는 vanilla에서도 로드 뒤 중앙값 5.1 s에야 스크립트가 만들기 때문이다. 그래서 사본은 반드시 사전 방문에서 와야 한다.</p>
+<p class="note"><b>해설: 실제로 맞는지 어떻게 입증했나, 그리고 무엇을 고쳤나.</b> 처음에는 요소의 HTML을 복사해 끼웠고, "요소가 DOM에 있고 보이며 크기가 있다"는 기준으로 151개 중 72.2%가 멀쩡해 보인다고 보고했다. 오늘 이것을 스크린샷 픽셀로 다시 쟀다(E3). 같은 요소를 vanilla로 두 번 연 결과를 잡음 기준으로 삼았다. vanilla끼리의 유사도 하위 25%(0.941) 이상이면 "같아 보임"으로 셌다. 결과는 HTML 사본이 기대보다 훨씬 나빴다. 끼운 47개 중 10개(21.3%)만 같아 보였다. 원인은 두 가지였다. 첫째, 캐러셀이나 지연 로딩 이미지처럼 스크립트가 그리던 요소는 HTML만 옮기면 다르게 그려진다. 둘째, 요소가 빠진 차단 페이지는 이미 레이아웃이 위로 당겨져 있어서, 원래 좌표에 놓은 사본이 다른 콘텐츠와 겹친다. 그래서 같은 요소에 스크린샷 이미지를 끼우는 방식으로 바꿔 다시 쟀고, 47개 중 33개(70.2%)가 같아 보였다. 같은 요소끼리 짝지어 비교해도 이미지 71.4%, HTML 22.4%(49개)다. 이미지는 첫 vanilla 방문에서 잘라 냈고, 두 번째 vanilla 방문과 비교했다. 같은 그림끼리 비교한 것이 아니다.</p>
+<div class="scroll"><table>
+<thead><tr><th>가림막 출처</th><th>사본이 있는 요소 (112개 중)</th><th>끼운 요소</th><th>가림막 전 같아 보임</th><th>가림막 후 같아 보임</th><th>유사도 중앙값 (후)</th></tr></thead>
+<tbody>
+<tr><td>vanilla 방문의 HTML 사본</td><td>106 (94.6%)</td><td>47</td><td>9 (19.1%)</td><td>10 (21.3%)</td><td>0.722</td></tr>
+<tr><td>exception 허용 방문의 HTML 사본</td><td>65 (58.0%)</td><td>13</td><td>5 (38.5%)</td><td>7 (53.8%)</td><td>0.958</td></tr>
+<tr><td><b>vanilla 방문의 스크린샷 이미지</b></td><td>97 (86.6%)</td><td>47</td><td>11 (23.4%)</td><td><b>33 (70.2%)</b></td><td>0.979</td></tr>
+</tbody></table></div>
+<p class="note">대상은 비어 있지 않은 요소 82개(49개 사이트)다. 빈 영역끼리의 비교는 항상 같다고 나오므로 뺐다. "가림막 전"은 같은 방문에서 가림막을 넣기 직전의 스크린샷이다.</p>
+<p class="note"><b>해설: 초안의 "exception rule에 해당했던 resource를 차단하지 않았을 때의 외관".</b> 이것도 시험했다(표 둘째 줄). exception을 허용한 방문에서 사본을 뜨면 list 관리자가 인정한 범위의 외관이라 배포할 때 정당성이 높다. 끼운 13개 중 7개(53.8%)가 같아 보였다. 문제는 사본이 있는 요소가 58.0%뿐이라는 점이다. exception이 다루지 않는 요소는 그 방문에서도 깨져 있다. 그래서 출처로는 vanilla 스크린샷이 낫다.</p>
+<p class="note"><b>해설: 남은 약점.</b> 이미지 가림막은 대부분(39 / 47) 부모를 못 찾아 원래 좌표에 겹쳐 그렸다. 겹친 자리에는 위로 당겨진 다른 콘텐츠가 있었을 수 있다. 그 콘텐츠가 가려지는지는 이번 측정(요소 영역 픽셀)에 잡히지 않는다. 부모 안에 끼운 8개는 2개만 같아 보였다. 주변 레이아웃이 이미 바뀌어 있었기 때문이다. 다음 단계는 가림막 자리를 미리 비워 두는 방식(요소 크기만큼 자리 예약)과 페이지 전체 픽셀 비교다. 이미지 가림막은 클릭에 반응하지 않으므로, 사용자가 누르면 대기(§6)로 넘어간다.</p>
+<p class="note"><b>해설: 가림막이 늦게 뜨나.</b> 오히려 빠르다(E4). 사전 snapshot으로 끼운 가림막 56개는 방문 시작 후 중앙값 6.6 s(차단된 페이지의 load 뒤 1.2 s)에 나타났다. 같은 요소가 vanilla에서 화면에 나타난 시각은 중앙값 10.6 s였다. 가림막이 진짜 요소보다 중앙값 2.0 s 먼저 뜨고, 56개 중 29개(51.8%)에서 더 빨랐다(사분위 −11.9 s ~ +1.9 s). 차단된 페이지 자체가 vanilla보다 빨리 로드되기 때문이다(5.2 s 대 11.4 s). 다만 두 값은 다른 방문에서 잰 것이고, 가림막 시각은 방문 시작(탐색 시작보다 조금 앞)부터 쟀으므로 가림막에 약간 불리하게 잡혔다.</p>
+</div></section>
+
+<section class="band" id="p6"><div class="in">
+<h2>6. 가림막 뒤에서 사용자가 쓰려고 할 때</h2>
+<div class="draft"><p><b>수정한 문장.</b> 가림막은 겉모습만 같으므로 사용자가 실제로 누르면 잠복해 있던 breakage가 드러난다. 이때는 클릭을 붙잡아 "준비 중"을 띄우고(대기), 그 사이에 patch를 검증해 적용한다. patch가 준비되면 요소가 페이지에 이미 있던 경우는 <b>그 자리에서 진짜 요소로 갈아끼우고(hot-swap)</b> 붙잡아 둔 클릭을 다시 보낸다(재실행). 요소가 처음부터 없던 경우는 검증된 patch를 페이지 시작 시점에 넣고 <b>조용히 다시 불러온다(재로드)</b>. 그래도 안 되면 이번 방문에서만 ATS를 허용할지 묻는다.</p></div>
+<p class="note"><b>해설: 각 대응의 실측(요소 151개).</b> 대기는 실제 마우스 클릭의 56.4%(31 / 55)를 붙잡았다. 21.8%(12 / 55)는 쿠키 배너나 광고 overlay가 대상을 덮고 있어 클릭이 그쪽으로 갔다. 그래서 대기 층은 문서 최상단에서 가장 먼저 이벤트를 잡아야 한다. 재실행은 54.8%(17 / 31) 성공했다. 실패 14건 중 10건은 스크립트를 한꺼번에 다시 돌린 직후 페이지가 바빠 시간 안에 반응하지 못했다. 다시 보낸 클릭은 브라우저가 사용자 클릭으로 인정하지 않는다(isTrusted false). 팝업, 전체 화면, 결제 창처럼 사용자 동작이 필요한 기능은 재실행으로 살릴 수 없다. 끝까지 동작한 비율은 제자리 갈아끼우기 25.2%, 재로드 59.6%, exception 허용 22.5%였다. 제자리 갈아끼우기가 약한 이유는, load 뒤에 스크립트를 다시 넣어도 이미 지나간 초기화 순서를 되돌릴 수 없기 때문이다. 처음부터 요소가 있던 handler 계열은 제자리에서도 76~85%가 동작했다.</p>
+<p class="note"><b>해설: 이름.</b> "바꿔치기"는 hot-swap(갈아끼우기)으로, "임시 조치"는 facade(가림막)와 hold(대기)로 부르는 것을 제안한다.</p>
+</div></section>
+
+<section class="band alt" id="p7"><div class="in">
+<h2>7. 이 절차를 실제로 수행한 결과</h2>
+<div class="draft"><p><b>수정한 문장.</b> 이 절차를 case 2,738건 전체(사이트 단위 처리), 요소 151개(가림막·대기·갈아끼우기 파일럿), patch 대상 case 61건(파일럿 25건 + 오늘 36건)에 대해 실제로 수행했다. 페이지 전체 장애(228건)는 템플릿과 무력화 실행으로 각각 76.3%, 82.9% 복구했고, 둘 중 하나로 85.1%를 복구했다. 이 단계에서는 LLM이 patch를 쓰지 않는다. 규칙(벽·숨김이면 템플릿, 아니면 무력화)으로 고른다. 외관 덮어씌우기는 사전 방문의 스크린샷에서 요소 영역을 잘라 load 1초 뒤에 같은 좌표에 끼우는 방식으로 수행했다. 스크린샷 픽셀로 vanilla와 비교했을 때 끼운 요소 47개 중 70.2%가 같아 보였다. 같은 요소에 HTML 사본을 끼우면 21.3%, exception을 허용한 방문의 사본은 53.8%(13개 중)였다. 가림막은 진짜 요소보다 중앙값 2.0 s 먼저 떴다.</p></div>
+<p class="note"><b>해설: 초안의 "덮어씌워진 요소가 다른 요소들과 로딩되는 시간을 비교했을 때 XX s 더 걸렸다".</b> 비교 기준을 "vanilla에서 같은 요소가 나타난 시각"으로 잡으면 가림막이 더 빠르다(위 E4). 차단된 페이지의 다른 요소와 비교하면 가림막은 차단된 페이지 load 뒤 1.2 s(사분위 1.1~1.5 s)에 들어간다. 이 1.2 s는 "load 뒤 1초에 감시가 결과를 낸다"고 정한 설계 값이다. 더 앞당기는 실험은 아직 하지 않았다.</p>
+<p class="note"><b>해설: 한 방문 안에서 처음부터 끝까지 돌린 것인가.</b> 반만 그렇다. 가림막 → 대기 → 제자리 patch → 갈아끼우기 → 재실행은 요소 151개에서 한 방문 안에 이어서 돌렸다(끝까지 동작 25.2%). LLM patch → 검증 → 재로드는 따로 돌렸다. 두 흐름을 한 방문에 묶어 사용자 클릭 시각을 바꿔 가며 재는 실험(E7)은 남았다.</p>
+</div></section>
+
+<section class="band" id="p8"><div class="in">
+<h2>8. 잠복 breakage를 patch로 고치는 데 걸린 시간과 입력 ablation</h2>
+<div class="draft"><p><b>수정한 문장.</b> 외관을 덮은 breakage가 patch로 실제 복구되기까지는, 제자리 patch 뒤 진짜 요소가 나타나기까지 중앙값 3.6 s, patch를 숨긴 페이지에서 검증하는 방문 한 번에 중앙값 11~19 s가 걸렸다. LLM에 넘기는 입력은 네 단계로 나눴다. (I1) 대상 요소와 증상, (I2) 여기에 차단된 ATS 목록과 로더 체인, (I3) 여기에 ATS를 읽거나 기다리는 사이트 코드와 에러, (I4) 여기에 무력화 페이지에서의 검사 결과와 vanilla에만 있던 요청. 오늘 새 case 80건으로 입력을 한 단계씩 늘려 가며 patch를 쓴 결과, 실제로 고칠 것이 있던 16건(벽 6건, 기능 10건) 중 벽 6건은 입력 없는 범용 코드(I0)만으로 모두 풀렸고, 기능 10건은 어느 입력 단계에서도 풀리지 않았다. 입력을 늘린 효과는 복구율이 아니라 판정에서 나왔다. I4까지 본 뒤에는 기능 10건 중 6건이 사이트 기능이 아니라 광고 영상 플레이어·설문 위젯·광고 프레임워크가 붙인 클래스였음을 알 수 있었고, 이 6건은 고칠 대상이 아니라 숨길 대상으로 분류됐다. 지금까지 가장 좋은 조합은 "범용 코드로 먼저 처리하고, 실패하면 I4 입력으로 대상을 다시 분류한 뒤, 사이트 기능으로 남은 것만 재patch하고, 그래도 안 되면 이번만 허용을 묻는다"이다.</p></div>
+<p class="note"><b>해설: ablation을 어떻게 짰나.</b> 무력화 실행 뒤에도 남은 기능·벽 case 중 파일럿에서 본 적 없는 80건을 무작위로 뽑았다. 먼저 각 case를 vanilla와 무력화 상태로 다시 열어 "vanilla에서는 되고 무력화에서는 안 되는" case만 남겼다. 그 다음 같은 case에 대해 입력을 다섯 단계로 늘려 가며 patch를 썼다. 핵심은 <b>점진 공개</b>다. 한 단계의 patch를 모두 쓴 뒤에야 다음 단계의 입력을 열어 봤으므로, 낮은 단계의 patch는 높은 단계의 정보를 모른 채 쓰였다. API가 없어 patch는 이 세션의 Claude가 썼다. 모든 patch는 무력화된 페이지에 페이지 시작 시점에 넣고 같은 검사로 판정했다. 같은 case를 patch 없이 한 번 더 연 결과(N)를 대조군으로 붙여, 방문마다 흔들리는 case와 외부 요청 차이의 잡음을 쟀다.</p>
+<div class="scroll"><table>
+<thead><tr><th>단계</th><th>입력</th><th>고침 (유효 17건)</th><th>새 외부 도메인</th><th>입력 길이 (중앙값)</th><th>작성 시간 (17건 합계)</th><th>검증 방문 (중앙값)</th></tr></thead>
+<tbody>
+<tr><td>I0</td><td>없음. 범용 키트(ATS API 대역, 큐 실행, 벽 걷기, 빈 광고 자리 접기, 링크 이동 보장)</td><td>7 (41.2%)</td><td>4 (23.5%)</td><td>0자</td><td>0분</td><td>11.1 s</td></tr>
+<tr><td>I1</td><td>대상 요소 + 증상</td><td>6 (35.3%)</td><td>3 (17.6%)</td><td>229자</td><td>1.9분</td><td>10.9 s</td></tr>
+<tr><td>I2</td><td>+ 차단된 ATS 목록과 로더 체인</td><td>7 (41.2%)</td><td>5 (29.4%)</td><td>1,037자</td><td>0.6분</td><td>11.9 s</td></tr>
+<tr><td>I3</td><td>+ ATS를 읽거나 기다리는 사이트 코드, 에러</td><td>6 (35.3%)</td><td>4 (23.5%)</td><td>2,027자</td><td>0.3분</td><td>11.5 s</td></tr>
+<tr><td>I4</td><td>+ 무력화 페이지 검사 결과, vanilla에만 있던 요청</td><td>7 (41.2%)</td><td>3 (17.6%)</td><td>2,912자</td><td>0.4분</td><td>10.8 s</td></tr>
+<tr><td>R</td><td>I4 + 자기 patch의 검증 결과로 한 번 재patch</td><td>7 (41.2%)</td><td>4 (23.5%)</td><td>-</td><td>0.3분</td><td>11.9 s</td></tr>
+<tr><td>N</td><td>대조군: patch 없이 다시 열기</td><td>1 (5.9%)</td><td>2 (11.8%)</td><td>-</td><td>-</td><td>11.0 s</td></tr>
+</tbody></table></div>
+<p class="note"><b>해설: 80건이 17건으로 줄어든 과정.</b> 이것 자체가 중요한 결과다. 사이트 기능으로 보이는 대상 56건 중 39건은 vanilla에서도 클릭이 동작하지 않아 재현되지 않았고, 6건은 무력화만으로 이미 동작했다. 광고·추적 UI가 대상이던 14건(DeeperDive 위젯, Freestar 광고 닫기 버튼, Mixpo, vdo.ai, Funding Choices, Sprig 설문)은 "광고 UI가 동작하는가"가 아니라 "깨진 잔해가 보이는가"로 다시 판정했더니, 13건은 무력화된 페이지에 잔해가 전혀 보이지 않았다. 벽 10건 중 3건은 무력화로 이미 풀려 있었다. 결국 무력화 실행 뒤에도 "실패"로 남아 있던 case의 약 80%는 재현되지 않거나, 이미 괜찮거나, 사용자에게 보이지 않는 광고 UI였다. 남은 17건 중 1건(kompasiana)은 patch 없이 다시 열었을 때도 통과해서 불안정한 case로 뺐다.</p>
+<p class="note"><b>해설: 무엇을 알 수 있나.</b> 첫째, 벽 6건은 입력이 전혀 없는 범용 코드(화면 절반 이상을 덮는 고정 레이어 숨김과 스크롤 잠금 해제)로 모두 풀렸고, 입력을 늘려도 달라지지 않았다. 둘째, 사이트 기능 대상 10건은 I0부터 R까지 하나도 풀리지 않았다. 셋째, 입력을 늘려서 얻은 것은 복구가 아니라 <b>올바른 분류</b>였다. I4 입력(무력화 페이지에서 요소가 아예 없음, vanilla에만 광고 거래소 요청이 있음, 요소를 만든 스크립트)을 보고 나서야 10건 중 6건이 사이트 기능이 아니라는 것을 알았다. video.js 플레이어 4건은 광고 태그(membrana, adtcdn)가 만든 광고 영상이었고, 1건은 Mopinion 설문 버튼, 1건은 광고 프레임워크가 <code>#__next</code>에 붙이는 클래스였다. 이 6건은 "고칠 수 없음"이 아니라 "숨기면 되는 광고 UI" 또는 "라벨 오류"다. 실제 사이트 기능으로 남은 4건(tennis365 메뉴, ktab3ndna 차트, gogriffs 슬라이더, sketchup 목록)은 이번 방문에서는 T4(이번만 허용 묻기)나 T5(알림)로 넘어간다.</p>
+<p class="note"><b>해설: 외부 요청 누출.</b> 대조군(patch 없음)에서도 17건 중 2건에 새 외부 도메인이 잡혔다. 방문마다 광고가 바뀌기 때문이다. 이 잡음을 넘어 일관되게 잡힌 것은 i.ua와 daily.co.jp다. 범용 키트가 들어간 모든 단계에서 mobilefuse, pubmatic, smartadserver 같은 쿠키 동기화 도메인이 새로 나타났고, 대조군에서는 나타나지 않았다. 원인은 키트의 "광고 큐 실행"(<code>googletag.cmd</code>, <code>pbjs.que</code>를 바로 실행)이 깨워 낸 광고 코드다. 파일럿에서도 같은 현상이 있었다(25건 중 9곳). 그래서 큐 실행은 기본값에서 빼고, 입력에서 필요성이 확인될 때만 켜야 한다.</p>
+<p class="note"><b>해설: 파일럿과 합쳐 보면.</b> 파일럿(유효 12건)에서는 입력 기반 patch가 첫 시도에 7건, 재patch까지 8건(66.7%)을 고쳤고, 입력 없는 범용 키트는 9건을 고쳤지만 새 외부 도메인이 25건 중 9곳에서 생겼다. 두 실험을 합치면 결론은 같다. 범용 코드가 고칠 수 있는 것(벽, 잠금, 빈자리, 이동 보장)은 입력이 필요 없다. 그 밖의 기능 breakage는 입력을 늘려도 잘 고쳐지지 않는다. 입력의 가치는 무엇이 진짜 사이트 기능인지 가려내고, 누출되는 patch를 걸러 내는 데 있다.</p>
+<p class="note"><b>한계.</b> 유효 case가 17건으로 작다. patch 작성자가 이 세션의 Claude라서 실제 LLM API의 지연과 품질은 다를 수 있다. 작성 시간은 입력을 연 시각부터 patch 파일을 쓴 시각까지의 실제 경과 시간이다. 클릭 판정은 "DOM 변화 3건 이상"이라 영상 재생처럼 DOM이 거의 안 바뀌는 기능에 엄격하다.</p>
+</div></section>
+
+<section class="band alt" id="p9"><div class="in">
+<h2>9. 확장 프로그램만으로 되는 것, 브라우저 계측이 필요한 것</h2>
+<div class="draft"><p><b>수정한 문장.</b> 위 절차 중 판정, 차단, stub 주입, 가림막, 대기, 클릭 재실행, DOM 기록은 확장 프로그램(MV3)만으로 가능하다. 무력화 실행도 확장의 요청 헤더 수정(Cookie·Referer 제거)과 리다이렉트로 대부분 흉내 낼 수 있다. 반면 ATS를 누가 불러왔는지(로더 체인) 확인, cross-origin 스크립트의 에러 위치, 함수 단위 실행 기록, 응답 본문 수정, 사용자 클릭으로 인정되는 재실행은 브라우저 계측이 필요하다. 따라서 LLM 입력을 만드는 분석은 계측 브라우저(서버)에서 하고, 사용자 브라우저에서는 확장이 캐시된 patch와 가림막을 적용한다.</p></div>
+<p class="note"><b>해설: 근거.</b> 같은 hook을 확장(MAIN world, document_start)과 계측 브라우저(CDP)에 넣고 같은 사이트를 방문해 비교한 측정이 있다(<code>docs/pipeline.md</code> §2). ATS URL 관측은 동등했다(6,980 대 6,224, 차이는 광고 회전). 전역 의존 관계도 동등했다(12,962 대 12,927, 94% 겹침). hook이 사이트 코드보다 먼저 설치된 비율은 확장 100%, 계측 99.6%였다. 차이가 난 곳은 로더 식별(확장 66.0%, 계측 99.9%)과 에러 stack(확장은 cross-origin 스크립트 에러가 "Script error."로 가려짐)이다. 무력화 실행을 확장으로 옮긴 판은 아직 만들지 않았다. 그래서 위 문장의 "대부분 흉내 낼 수 있다"는 API 기능을 근거로 한 판단이고, 측정한 값이 아니다.</p>
+</div></section>
+
+<section class="band" id="p10"><div class="in">
+<h2>10. breakage 발생과 ATS 차단을 어떻게 확인했나</h2>
+<div class="draft"><p><b>수정한 문장.</b> breakage가 생겼는지는, 같은 사이트를 차단 없이 두 번 열어 두 방문이 서로 일치하는 모습만 정답으로 삼고, 처리한 방문이 그 정답과 다른지를 13가지 신호(빈 화면, 벽, 레이아웃, 픽셀, 콘텐츠, 이미지, 임베드, 미디어, 폰트, 자리 표시, 클릭, 링크 이동, 성능)로 비교해 판정했다. ATS가 제대로 막혔는지는 세 가지로 확인했다. (1) block rule에 해당하는 요청이 실제 네트워크로 나갔는지, (2) patch가 목록에 없는 새 외부 도메인으로 요청을 보냈는지(egress diff), (3) ATS iframe 안에서 나간 요청이 새는지. patch가 기능을 살려도 (2)에 걸리면 기각한다.</p></div>
+<p class="note"><b>해설.</b> 클릭 판정은 "요소를 찾았고, 핸들러가 실행됐고, 예외가 없고, DOM 변화가 3건 이상"일 때만 동작한 것으로 본다. 링크는 새 문서가 commit되는 순간(load가 아니라)으로 판정한다. 이 기준을 바꾸기 전에는 느린 페이지를 죽은 링크로 잘못 세서 죽은 링크가 6.7%로 나왔고, 바꾼 뒤 0.8%가 됐다. egress diff는 파일럿에서 기능을 살린 patch 1건(13wham.com)을 기각시켰다. 위젯을 되살리면서 광고 입찰 묶음이 따라와 list에 없는 도메인 13곳으로 요청이 나갔기 때문이다. iframe 누출은 보강 뒤 누출 사이트 비율이 32.0%에서 14.4%로 줄었다.</p>
+</div></section>
+
+<section class="band alt" id="left"><div class="in">
+<h2>오늘 한 실험과 아직 남은 것</h2>
+<p><b>오늘 한 실험.</b></p>
+<ul>
+<li>E1: 모든 수치를 breakage case 단위로 다시 셌다. 묶음 다섯 개 × 시점 네 개로 나눴고, ATS 단위 표를 추가했다(<code>reports/draft_1218/case_units.md</code>).</li>
+<li>E2: 수단 선택 규칙과 사후 최선(상한)을 비교했다. 개발 때 본 적 없는 사이트로 템플릿의 일반성도 확인했다.</li>
+<li>E3: 가림막을 스크린샷 픽셀로 비교했다. 사본 출처는 vanilla HTML, exception 허용 HTML, 이미지 세 가지로 바꿔 봤다.</li>
+<li>E4: 가림막이 뜬 시각과 vanilla에서 진짜 요소가 나타난 시각을 비교했다.</li>
+<li>E6: 새 case 80건으로 patch 입력을 점진 공개하며 ablation했다(I0~I4, 재patch, 대조군).</li>
+</ul>
+<p><b>남은 것.</b></p>
+<ul>
+<li>E7, 한 방문 안의 전 과정: 판정 → 가림막 → 대기 → LLM patch → 검증 → 교체를 한 방문에 묶고, 사용자 클릭 시각을 바꿔 가며 잰다. 지금은 두 흐름을 따로 쟀다.</li>
+<li>E8, 확장 프로그램 판 무력화 실행: 헤더 수정과 리다이렉트로 무력화 실행을 옮기고, 같은 사이트에서 CDP 판과 비교한다.</li>
+<li>독립 작성자: patch를 API의 독립 호출로 쓰고, 지연 시간과 품질을 잰다. 오늘의 점진 공개는 같은 작성자 안에서의 블라인드다.</li>
+<li>광고·추적 UI 라벨 정리: 기능 breakage 라벨에서 광고·추적 UI 대상을 자동으로 걸러 낸다. 오늘 표본에서는 무력화 뒤 남은 기능 실패의 대다수가 여기에 해당했다.</li>
+</ul>
+<p class="mut">재현 자료: <code>ats_trace/case_units.py</code>(E1, E2), <code>ats_trace/e3_pixels.py</code>(E3), <code>ats_trace/abl_view.py</code>와 <code>abl_score.py</code>(E6), <code>reports/draft_1218/</code>(결과 표, patch 원문, 단계별 판단 이유). 메인 크롤은 실험 동안 잠시 멈췄다가 다시 시작했다.</p>
+</div></section>
+</body>
+</html>
