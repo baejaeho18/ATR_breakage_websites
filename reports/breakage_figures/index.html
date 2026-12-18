@@ -132,7 +132,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{ove
   <rect x="650" y="112" width="330" height="64" rx="9" fill="var(--tealbg)" stroke="var(--teal)" stroke-width="2"/>
   <text x="664" y="136" font-weight="700">전송 (beacon · xhr · fetch · img · ping)</text>
   <text x="664" y="158">보내지 않고 정상 모양의 빈 응답</text>
-  <text x="966" y="158" text-anchor="end" fill="var(--mut)">ATS 요청의 62.2%</text>
+  <text x="966" y="158" text-anchor="end" fill="var(--mut)">ATS 요청의 61.9%</text>
   <rect x="650" y="192" width="330" height="150" rx="9" fill="var(--tealbg)" stroke="var(--teal)" stroke-width="2"/>
   <text x="664" y="216" font-weight="700">코드 (script · frame · css): 위에서부터</text>
   <text x="966" y="216" text-anchor="end" fill="var(--mut)">37.8%</text>
@@ -142,13 +142,13 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{ove
   <text x="682" y="314" fill="var(--mut)">쿠키·Referer 없이 코드만 받아 실행,</text>
   <text x="682" y="333" fill="var(--mut)">그 코드가 보내는 것은 모두 빈 응답</text>
   <rect x="20" y="284" width="590" height="58" rx="9" fill="var(--bg)" stroke="var(--teal)"/>
-  <text x="36" y="308" font-weight="700">효과 (2,300개 사이트): 깨진 사이트 857 (37.3%) → 322 (14.1%)</text>
-  <text x="36" y="330" fill="var(--mut)">새 로드 실패 4 / 1,443 · 비교: 필터 예외 규칙만 32.6%, 템플릿만 31.6% 복구</text>
+  <text x="36" y="308" font-weight="700">효과 (3,079개 사이트): 깨진 사이트 1,168 (37.9%) → 438 (14.3%)</text>
+  <text x="36" y="330" fill="var(--mut)">새 로드 실패 8 / 1,911 · 비교: 필터 예외 규칙만 31.7%, 템플릿만 30.2% 복구</text>
   <rect x="20" y="404" width="300" height="120" rx="9" fill="var(--redbg)" stroke="var(--red)" stroke-width="2"/>
   <text x="36" y="428" font-weight="700">③ 로드 중 감시 (같은 페이지, 정답 없음)</text>
   <text x="36" y="452">비-ATS 코드 에러, 가짜 응답 onload 대기,</text>
   <text x="36" y="472">가림·벽, 남은 스피너, 죽은 클릭·링크</text>
-  <text x="36" y="498" fill="var(--red)" font-weight="700">정밀도 16.2% · 재현율 84.5%</text>
+  <text x="36" y="498" fill="var(--red)" font-weight="700">정밀도 16.5% · 재현율 85.4%</text>
   <text x="36" y="516" fill="var(--red)">가장 약한 칸: ATS와 엮인 신호만 세야 한다</text>
   <rect x="350" y="404" width="300" height="120" rx="9" fill="var(--bg)" stroke="currentColor"/>
   <text x="366" y="428" font-weight="700">④ 이번 방문 안에서 대처</text>
@@ -159,7 +159,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{ove
   <text x="696" y="428" font-weight="700">⑤ 방문 후 LLM (서버, 비동기)</text>
   <text x="696" y="452">사례 기록 → patch 명세 → 숨은 무력화</text>
   <text x="696" y="472">페이지에서 expect 검증 → 사이트 규칙</text>
-  <text x="696" y="498" fill="var(--mut)">입력 생성: 모든 ATS 사례 2,410건</text>
+  <text x="696" y="498" fill="var(--mut)">입력 생성: 모든 ATS 사례 3,026건</text>
   <g fill="none" stroke="currentColor">
    <path d="M120,76V119" marker-end="url(#ah3)"/>
    <path d="M220,154H255" marker-end="url(#ah3)"/>
@@ -177,21 +177,21 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{ove
   <text x="932" y="384" text-anchor="end" fill="var(--teal)" font-weight="700">검증 통과 → 다음 방문 0 ms</text>
  </g>
 </svg>
-<figcaption>청록 상자는 사용자에게 보이지 않게 끝나는 처리, 빨간 상자는 아직 약한 단계다. 수치는 v4 중간 4 데이터(12/17 20:50 UTC)의 실시간 평가 2,300개 사이트에서 나왔다. 측정에서는 vanilla를 정답으로만 쓴다. 도구는 vanilla를 쓰지 않는다.</figcaption>
+<figcaption>청록 상자는 사용자에게 보이지 않게 끝나는 처리, 빨간 상자는 아직 약한 단계다. 수치는 v4 중간 5 데이터(12/18 02:10 UTC)의 실시간 평가 3,079개 사이트에서 나왔다. 측정에서는 vanilla를 정답으로만 쓴다. 도구는 vanilla를 쓰지 않는다.</figcaption>
 </figure></div>
 
-<h3 class="gh">무력화된 페이지에서 감시 신호는 얼마나 맞나 (남은 breakage 322개 사이트 기준)</h3>
+<h3 class="gh">무력화된 페이지에서 감시 신호는 얼마나 맞나 (남은 breakage 438개 사이트 기준)</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>감시 신호</th><th>표시된 사이트</th><th>정밀도</th><th>재현율</th></tr></thead><tbody>
-<tr><td>아무 신호</td><td>1,679 / 2,287 (73.4%)</td><td>272 / 1,679 (16.2%)</td><td>272 / 322 (84.5%)</td></tr>
-<tr><td>비-ATS 코드 TypeError</td><td>826 / 2,287 (36.1%)</td><td>150 / 826 (18.2%)</td><td>150 / 322 (46.6%)</td></tr>
-<tr><td>에러가 ATS 전역 이름을 포함</td><td>41 / 2,287 (1.8%)</td><td>18 / 41 (43.9%)</td><td>18 / 322 (5.6%)</td></tr>
-<tr><td>가짜 응답 자원의 onload 대기</td><td>265 / 2,287 (11.6%)</td><td>62 / 265 (23.4%)</td><td>62 / 322 (19.3%)</td></tr>
-<tr><td>가림·스크롤 잠김·큰 오버레이</td><td>486 / 2,287 (21.3%)</td><td>89 / 486 (18.3%)</td><td>89 / 322 (27.6%)</td></tr>
-<tr><td>죽은 링크</td><td>530 / 2,287 (23.2%)</td><td>120 / 530 (22.6%)</td><td>120 / 322 (37.3%)</td></tr>
+<tr><td>아무 신호</td><td>2,260 / 3,060 (73.9%)</td><td>374 / 2,260 (16.5%)</td><td>374 / 438 (85.4%)</td></tr>
+<tr><td>비-ATS 코드 TypeError</td><td>1,097 / 3,060 (35.8%)</td><td>204 / 1,097 (18.6%)</td><td>204 / 438 (46.6%)</td></tr>
+<tr><td>에러가 ATS 전역 이름을 포함</td><td>55 / 3,060 (1.8%)</td><td>24 / 55 (43.6%)</td><td>24 / 438 (5.5%)</td></tr>
+<tr><td>가짜 응답 자원의 onload 대기</td><td>379 / 3,060 (12.4%)</td><td>82 / 379 (21.6%)</td><td>82 / 438 (18.7%)</td></tr>
+<tr><td>가림·스크롤 잠김·큰 오버레이</td><td>666 / 3,060 (21.8%)</td><td>122 / 666 (18.3%)</td><td>122 / 438 (27.9%)</td></tr>
+<tr><td>죽은 링크</td><td>723 / 3,060 (23.6%)</td><td>162 / 723 (22.4%)</td><td>162 / 438 (37.0%)</td></tr>
 </tbody></table></div>
 <p>감시 신호는 대부분 vanilla에서도 뜬다. 원래 동작하지 않는 요소, 사이트 자체 에러, 쿠키 배너 같은 것들이다. 그래서 신호만 보고 경고하면 사이트의 73.4%에서 경고가 뜬다. 다음 단계는 두 가지다. 무력화한 ATS와 엮인 신호만 센다. 그리고 경고는 사이트당 1회로 줄이고, 나머지는 조용히 ⑤로 보낸다.</p>
 
-<h3 class="gh">LLM에 무엇을 주고 무엇을 받나 (모든 ATS 사례 2,410건에 대해 생성)</h3>
+<h3 class="gh">LLM에 무엇을 주고 무엇을 받나 (모든 ATS 사례 3,026건에 대해 생성)</h3>
 <div class="steps">
  <div class="st"><b>입력 (방문 중 아는 것만)</b>무력화한 코드 요청과 걸린 규칙 (96.6%), 그 코드를 넣은 사슬 (96.6%), 그 ATS를 기다리거나 읽거나 throw한 페이지 코드 (86.6%)와 원문 ±400자 (52.7%; 크롤이 원문을 저장하지 않아 다시 받음), 감시 신호와 시점, 이번 방문에서 해 본 방법의 결과</div>
  <div class="arr">→</div>
@@ -337,18 +337,18 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{ove
 </div></section>
 
 <section class="band" id="rteval"><div class="in">
-<h2>섀도 실행으로 탐지하고, 현재 방문 안에서 되돌린다 (v4 중간 4, 실시간 조건 2,300개 사이트)</h2>
+<h2>섀도 실행으로 탐지하고, 현재 방문 안에서 되돌린다 (v4 중간 5, 실시간 조건 3,079개 사이트)</h2>
 <p>사이트마다 cdp·ext(vanilla 2회), block, fixed, shadow, stub, late 방문을 연달아 했다 (block과 shadow 방문 간격 중앙값 48초). vanilla는 정답으로만 쓴다. <b>shadow</b>: ATS 코드는 실행하고, ATS가 보내는 데이터는 브라우저 안에서 빈 응답으로 끝낸다. <b>stub</b>: 0 ms 템플릿(범용 API 스텁, 큐·콜백 실행, CMP 응답, 가림 해제). ATS 네트워크 없음. <b>late</b>: load 1초 뒤 차단했던 스크립트를 같은 페이지에 다시 넣는다 (전송 차단, 새로고침 없음).</p>
-<h3>탐지 (사이트 단위, 깨진 사이트 857 / 2,300)</h3>
+<h3>탐지 (사이트 단위, 깨진 사이트 1,168 / 3,079)</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>탐지기</th><th>플래그</th><th>정밀도</th><th>재현율</th></tr></thead><tbody>
-<tr><td>A. 섀도 비교</td><td>882 / 2300 (38.3%)</td><td>656 / 882 (74.4%)</td><td>656 / 857 (76.5%)</td></tr>
-<tr><td>A. 섀도 비교, 픽셀·타이밍 제외</td><td>740 / 2300 (32.2%)</td><td>579 / 740 (78.2%)</td><td>579 / 857 (67.6%)</td></tr>
-<tr><td>B. block 단독 규칙</td><td>1736 / 2300 (75.5%)</td><td>725 / 1736 (41.8%)</td><td>725 / 857 (84.6%)</td></tr>
-<tr><td>A와 B 모두</td><td>734 / 2300 (31.9%)</td><td>562 / 734 (76.6%)</td><td>562 / 857 (65.6%)</td></tr>
-<tr><td>A 또는 B</td><td>1884 / 2300 (81.9%)</td><td>819 / 1884 (43.5%)</td><td>819 / 857 (95.6%)</td></tr>
+<tr><td>A. 섀도 비교</td><td>1197 / 3079 (38.9%)</td><td>895 / 1197 (74.8%)</td><td>895 / 1168 (76.6%)</td></tr>
+<tr><td>A. 섀도 비교, 픽셀·타이밍 제외</td><td>1007 / 3079 (32.7%)</td><td>796 / 1007 (79.0%)</td><td>796 / 1168 (68.2%)</td></tr>
+<tr><td>B. block 단독 규칙</td><td>2330 / 3079 (75.7%)</td><td>992 / 2330 (42.6%)</td><td>992 / 1168 (84.9%)</td></tr>
+<tr><td>A와 B 모두</td><td>998 / 3079 (32.4%)</td><td>768 / 998 (77.0%)</td><td>768 / 1168 (65.8%)</td></tr>
+<tr><td>A 또는 B</td><td>2529 / 3079 (82.1%)</td><td>1119 / 2529 (44.2%)</td><td>1119 / 1168 (95.8%)</td></tr>
 </tbody></table></div>
-<p>섀도 기능 신호의 오탐 대부분은 트래커가 직접 붙인 클릭 핸들러(chartbeat, AdSense 등)였다. 이를 빼자 기능 신호 정밀도가 39.5%에서 78.6%로 올랐다(중간 4: 256 / 351, 72.9%). 남은 오탐 사이트 95개 중 69개(72.6%)는 vanilla에서도 같은 요소·링크가 실패하는 불안정 사례다. 섀도 비교가 놓친 신호의 대부분(중간 2: 192개 중 147개, 76.6%)은 섀도 자체도 깨진 경우다. 광고 데이터, 요청 단계 광고 차단 감지, ATS가 실어 오는 피드가 그렇다. 이런 경우는 block 단독 규칙이 보완한다.</p>
-<h3>현재 방문 복구 (깨진 857개 사이트, 모든 증상이 vanilla와 같아져야 복구)</h3>
+<p>섀도 기능 신호의 오탐 대부분은 트래커가 직접 붙인 클릭 핸들러(chartbeat, AdSense 등)였다. 이를 빼자 기능 신호 정밀도가 39.5%에서 78.6%로 올랐다(중간 5: 343 / 462, 74.2%). 남은 오탐 사이트 119개 중 95개(79.8%)는 vanilla에서도 같은 요소·링크가 실패하는 불안정 사례다. 섀도 비교가 놓친 신호의 대부분(중간 2: 192개 중 147개, 76.6%)은 섀도 자체도 깨진 경우다. 광고 데이터, 요청 단계 광고 차단 감지, ATS가 실어 오는 피드가 그렇다. 이런 경우는 block 단독 규칙이 보완한다.</p>
+<h3>현재 방문 복구 (깨진 1,168개 사이트, 모든 증상이 vanilla와 같아져야 복구)</h3>
 <div class="bars" id="rbars"></div>
 <div class="scroll"><table class="stack"><thead><tr><th>종류</th><th>stub (0 ms)</th><th>late (load+1초)</th><th>섀도 교체</th></tr></thead><tbody>
 <tr><td>가림·스크롤 잠김 (62)</td><td>50 (80.6%)</td><td>9 (14.5%)</td><td>50 (80.6%)</td></tr>
@@ -358,7 +358,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{ove
 <tr><td>이미지 (109)</td><td>54 (49.5%)</td><td>43 (39.4%)</td><td>86 (78.9%)</td></tr>
 <tr><td>동영상·오디오 (117)</td><td>39 (33.3%)</td><td>37 (31.6%)</td><td>55 (47.0%)</td></tr>
 </tbody></table></div>
-<p><b>광고 차단 감지 벽은 0 ms에 막아야 한다.</b> load+1초에는 벽이 이미 그려져 있어 스크립트를 다시 넣어도 남는다. 기능 breakage는 반대로 실제 코드가 돌아야 해서 템플릿(stub)으로는 거의 고쳐지지 않는다. 어떤 방법으로도 안 되는 것도 있다. 요청 단계에서 감지하는 광고 차단 벽(cricket365.com)은 벽 제거 템플릿이나 LLM 선택자로 대처한다. 비-ATS 자원 실패와 사이트 고유 전역 의존은 LLM 몫이다. 새 부작용: block에서 멀쩡하던 1,443개 중 로드 실패는 stub 5 (0.3%), late 8 (0.6%), shadow 4 (0.3%)이다. 섀도가 실제로 받아 온 ATS 요청은 코드뿐이며 165,425개 중 62,610개 (37.8%)이다.</p>
+<p><b>광고 차단 감지 벽은 0 ms에 막아야 한다.</b> load+1초에는 벽이 이미 그려져 있어 스크립트를 다시 넣어도 남는다. 기능 breakage는 반대로 실제 코드가 돌아야 해서 템플릿(stub)으로는 거의 고쳐지지 않는다. 어떤 방법으로도 안 되는 것도 있다. 요청 단계에서 감지하는 광고 차단 벽(cricket365.com)은 벽 제거 템플릿이나 LLM 선택자로 대처한다. 비-ATS 자원 실패와 사이트 고유 전역 의존은 LLM 몫이다. 새 부작용: block에서 멀쩡하던 1,911개 중 로드 실패는 stub 6 (0.3%), late 11 (0.6%), shadow 8 (0.4%)이다. 섀도가 실제로 받아 온 ATS 요청은 코드뿐이며 220,444개 중 83,901개 (38.1%)이다.</p>
 </div></section>
 
 <section class="band" id="measure"><div class="in">
@@ -374,7 +374,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{ove
 </div></section>
 
 <section class="band alt" id="data"><div class="in">
-<h2>모든 종류를 합치면 vanilla가 정상인 사이트의 37.0%에서 차이가 난다 (v4 중간 4, 3,278 사이트)</h2>
+<h2>모든 종류를 합치면 vanilla가 정상인 사이트의 37.6%에서 차이가 난다 (v4 중간 5, 4,057 사이트)</h2>
 <p>vanilla 2회가 서로 같고 block만 다를 때만 센다. 광고·동의 UI가 사라진 것은 제외했다. 아래는 v3 기능 수치(1,702 사이트).</p>
 <div class="bars" id="bars"></div>
 </div></section>
@@ -429,10 +429,10 @@ tab('chan',[
  ['⑤ 서버 측 상태','추적 호출·지문을 서버에 보내고 서버가 이를 기억','서버가 다음 요청을 거절 (결제·로그인 검증)','크롤로는 측정 불가 (결제·로그인을 실행하지 않음)']
 ]);
 tab('deftab',[
- ['P1 화면 가림 해제 대기','html이 A/B 실험 스크립트의 "보여도 돼" 신호를 기다림','v4: 가림·스크롤 잠김 90 / 3,278 (2.7%), 빈 화면 79 (2.4%). stub 0 ms 가림 해제로 실시간 조건 62개 중 50개 (80.6%) 복구','흰 화면'],
+ ['P1 화면 가림 해제 대기','html이 A/B 실험 스크립트의 "보여도 돼" 신호를 기다림','v4: 가림·스크롤 잠김 110 / 4,057 (2.7%), 빈 화면 95 (2.3%). stub 0 ms 가림 해제로 실시간 조건 82개 중 65개 (79.3%) 복구','흰 화면'],
  ['P2 동의 신호 대기','사이트가 CMP의 동의 결과를 기다린 뒤 영상·댓글을 띄움','bien.hu: window.__tcfapi is not a function','빈 영상 칸, 스크롤 잠김'],
  ['P3 레이아웃 조정 의존','레이아웃이 광고 스크립트의 크기 조정에 기대고 있음','rp5.kz: 광고 스크립트 1개 차단 → 화면 전체가 흰 래퍼','빈 화면, 무너진 배치'],
- ['P17 정적 자원 누락','이미지·폰트·임베드를 추적 목록에 오른 CDN에서 받음','v4: 이미지 깨짐 151 / 3,278 (4.6%), 폰트 실패 33 (1.0%)','깨진 이미지, □ 아이콘'],
+ ['P17 정적 자원 누락','이미지·폰트·임베드를 추적 목록에 오른 CDN에서 받음','v4: 이미지 깨짐 200 / 4,057 (4.9%), 폰트 실패 43 (1.1%)','깨진 이미지, □ 아이콘'],
  ['P19 광고 차단 감지 벽','미끼 광고·광고 스크립트 로드 여부를 보고 "광고 차단을 꺼 달라" 벽을 띄움','aflamicose.com, fotopixel.es, keralatelecom.info (전역·onload 확인 → stub/섀도로 복구) · cricket365.com (광고 요청 결과 확인 → 어떤 현재 방문 방법으로도 안 됨)','전체 가림, 스크롤 잠김'],
  ['P18 타임아웃 대기','코드가 응답을 기다리다 타이머가 끝나야 진행','rp5.kz: 첫 화면 4.5초 → 9.3초','느린 첫 화면'],
  ['P4 없는 함수 호출','사이트 코드가 ATS가 만들던 함수를 부름','dailynewsonline.jp: ga is not a function · ehow.com: _googCsa is not defined','에러 뒤의 기능이 무반응'],
@@ -473,8 +473,8 @@ tab('rttab',[
 
 document.getElementById('groups').innerHTML=G.map(([h,ps])=>`<h3 class="gh">${esc(h)}</h3><div class="grid">${ps.map(card).join('')}</div>`).join('');
 
-const B4=[['어떤 종류든 breakage (에러만 있는 경우 제외)',1214,3278,'r'],['보이는 증상 (상호작용·타이밍 제외)',786,3278,''],['기능: 요소·링크 동작 실패 (F)',543,3278,''],['레이아웃 변화',316,3278,''],['새 비-ATS 에러만',271,3278,''],['스크린샷 차이',200,3278,''],['성능: FCP/LCP 지연, CLS',196,3278,''],['동영상·오디오 플레이어',166,3278,''],['임베드 사라짐 (광고 제외)',160,3278,''],['텍스트·제목 사라짐',153,3278,''],['이미지 깨짐',151,3278,''],['가림·스크롤 잠김·오버레이',90,3278,''],['빈 화면',79,3278,''],['스피너가 남음',32,3278,''],['폰트 실패',33,3278,''],['페이지 로드 실패',20,3278,'']];
-const R4=[['기존 필터 목록 (fixed)',279,857,''],['stub (0 ms 템플릿)',271,857,''],['late (load+1초 제자리 주입)',394,857,''],['섀도 교체',526,857,''],['stub → late',479,857,''],['stub → late → 섀도 교체',584,857,'r']];
+const B4=[['어떤 종류든 breakage (에러만 있는 경우 제외)',1525,4057,'r'],['보이는 증상 (상호작용·타이밍 제외)',998,4057,''],['기능: 요소·링크 동작 실패 (F)',682,4057,''],['레이아웃 변화',394,4057,''],['새 비-ATS 에러만',337,4057,''],['스크린샷 차이',255,4057,''],['성능: FCP/LCP 지연, CLS',239,4057,''],['동영상·오디오 플레이어',214,4057,''],['임베드 사라짐 (광고 제외)',197,4057,''],['텍스트·제목 사라짐',192,4057,''],['이미지 깨짐',200,4057,''],['가림·스크롤 잠김·오버레이',110,4057,''],['빈 화면',95,4057,''],['스피너가 남음',44,4057,''],['폰트 실패',43,4057,''],['페이지 로드 실패',24,4057,'']];
+const R4=[['기존 필터 목록 (fixed)',370,1168,''],['stub (0 ms 템플릿)',353,1168,''],['late (load+1초 제자리 주입)',532,1168,''],['섀도 교체',719,1168,''],['stub → late',643,1168,''],['stub → late → 섀도 교체',798,1168,'r']];
 const bar=([l,n,d,c])=>`<div>${l}</div><div class="bar ${c}"><i style="width:${(100*n/d).toFixed(1)}%"></i></div><div class="num">${n.toLocaleString()} / ${d.toLocaleString()} (${(100*n/d).toFixed(1)}%)</div>`;
 document.getElementById('rbars').innerHTML=R4.map(bar).join('');
 const B=[...B4,['— v3 기능 breakage (요소 또는 링크)',291,1702,''],['일반 키 제외 보수적 추정',169,1702,''],['요소가 동작하지 않음',235,1702,''],['링크 이동 실패',67,1702,''],['새 비-ATS JS 에러',282,1702,'r'],['기능 breakage 중 fixed로 복구',71,291,'']];
