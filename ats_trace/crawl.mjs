@@ -64,6 +64,7 @@ function parseArgs(argv) {
     else if (a === '--lists') o.lists = argv[++i];
     else if (a === '--settle') o.settle = +argv[++i];
     else if (a === '--force') o.force = true;
+    else if (a === '--headful') o.headful = true; // real (non-headless) browser; run under xvfb-run
     else throw new Error(`unknown arg ${a}`);
   }
   o.probe = o.probe === undefined ? 8 : o.probe;
@@ -85,11 +86,14 @@ const PROF_ROOT = '/tmp/claude-0/s/981676060249/scratchpad';
 // profiles left behind by a killed crawl (container restart, ENOSPC): one crawl runs at a time
 for (const d of (fs.existsSync(PROF_ROOT) ? fs.readdirSync(PROF_ROOT) : [])) if (d.startsWith('extprof-')) fs.rmSync(`${PROF_ROOT}/${d}`, { recursive: true, force: true });
 
+// --headful: launch a windowed browser (needs a display, e.g. xvfb-run) for sites that refuse headless Chromium
+let HEADLESS = true;
+
 async function launch(mode) {
   if (mode === 'ext') {
     const userDir = fs.mkdtempSync(`${PROF_ROOT}/extprof-`);
     const ctx = await chromium.launchPersistentContext(userDir, {
-      headless: true, channel: 'chromium', ...UA_VIEWPORT,
+      headless: HEADLESS, channel: 'chromium', ...UA_VIEWPORT,
       args: [...COMMON_ARGS, `--disable-extensions-except=${EXT_DIR}`, `--load-extension=${EXT_DIR}`],
     });
     let sw = ctx.serviceWorkers()[0];
@@ -98,7 +102,7 @@ async function launch(mode) {
     const close = async () => { await ctx.close().catch(() => {}); try { fs.rmSync(userDir, { recursive: true, force: true }); } catch (e) { /* ignore */ } };
     return { ctx, sw, persistent: true, close, userDir };
   }
-  const browser = await chromium.launch({ headless: true, args: COMMON_ARGS });
+  const browser = await chromium.launch({ headless: HEADLESS, args: COMMON_ARGS });
   return { browser, close: () => browser.close().catch(() => {}) };
 }
 
@@ -365,6 +369,7 @@ function safeUrl(p) { try { return p.url().slice(0, 500); } catch (e) { return n
 
 async function main() {
   const opt = parseArgs(process.argv.slice(2));
+  if (opt.headful) HEADLESS = false;
   const all = fs.readFileSync(opt.sites, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
   let sites = opt.only ? all.filter((s) => opt.only.has(s.site)) : all;
   sites = sites.slice(opt.offset, opt.offset + opt.limit);
