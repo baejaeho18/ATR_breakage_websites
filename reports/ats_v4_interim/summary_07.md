@@ -36,7 +36,7 @@ Effect on this report: F_func 817 / 4,789 (17.1%) in report 06 → 729 / 5,312 (
 - Hold / swap / replay: held 31 / 55 (56.4%); end to end 38 / 151 (25.2%); document-start reload (shadow) makes 90 / 151 (59.6%) of the same elements work.
 - LLM patch (written by this session, no API): 12 / 25 cases valid after re-measurement; fixed 8 / 12 (66.7%) with re-patch; 1 rejected for leakage (egress diff). Generic no-input kit: 9 / 12 but new third-party hosts on 9 / 25 sites.
 - Exception rules as a breakage hint: precision 640 / 1,290 (49.6%), recall 640 / 1,525 (42.0%).
-- Shadow leak found: sub-requests inside ATS iframes escape ($third-party rules do not fire with the tracker frame as source). Frame-lineage containment (`FRAME_LINEAGE=1`, opt-in): leaking sites 22 / 76 (28.9%) → 8 / 76 (10.5%), element restoration 61 / 126 → 59 / 126.
+- Shadow leak found: sub-requests inside ATS iframes escape ($third-party rules do not fire with the tracker frame as source). Frame-lineage containment (`FRAME_LINEAGE=1`, opt-in): leaking sites 31 / 97 (32.0%) → 14 / 97 (14.4%), leaking requests 300 → 15, element restoration 80 / 158 (50.6%) → 76 / 158 (48.1%).
 
 ## Open items
 - Monitor precision 13.9%: count only ATS-linked signals.
