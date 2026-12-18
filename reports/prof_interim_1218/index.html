@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>실시간 ATR 도구 중간 보고 (12/18)</title>
-<meta name="claude:search" content="ATS를 filter list로 전부 차단하면서 breakage를 사용자에게 보이지 않게 하는 실시간 ATR 도구의 두 번째 중간 보고. 가림막(facade) 원천 비교, 방법별 breakage 은폐율, 사용자가 먼저 쓰려 할 때의 대응, patch 입력, Claude 수동 patch와 갈아끼우기, 단계별 소요 시간, ablation, 전체 파이프라인을 표로 정리한 보고서.">
+<meta name="claude:search" content="실시간 ATR 도구 중간 보고(산문): 열 가지 질문에 대한 답, 한 조건씩 바꾼 변주 실험으로 확인한 근거, 질문별 답변 점검. 가림막, 무력화 실행, LLM patch, 갈아끼우기, 대기·재로드, 시간, ablation, 파이프라인">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -52,214 +52,243 @@ pre{background:var(--card);border:1px solid var(--rule);border-radius:8px;paddin
 </head>
 <body>
 <header class="band top"><div class="in">
-<p style="margin:0 0 .3em;font-size:14px">WebSec Lab · ATR breakage 연구 · 중간 보고 2 · 2026-12-18 (v4 크롤 진행 중: 라벨·6모드가 모두 있는 4,332개 사이트, 소규모 파일럿 100개·25개 사이트)</p>
-<h1>추적은 전부 막고, 페이지는 멀쩡해 보이게: 실시간 ATR 도구 중간 보고 2</h1>
-<p>전제는 세 가지다. ① 실시간으로 동작한다. ② 판정은 filter list의 block rule과 exception rule을 쓴다. ③ ATS는 전부 막고, 그로 인한 breakage는 가림막(facade)·무력화·patch로 감춘다. 이번 보고는 이 전제에서 지금까지의 실험을 정리하고, 빈 곳을 채우기 위해 오늘 소규모 실험 5개를 새로 돌린 결과를 담았다.</p>
-<div class="sum">
-<div><b>64.9%</b><span>무력화 실행(shadow)만으로 깨진 사이트 완전 복구 (990 / 1,525). 템플릿·늦은 재실행과 묶으면 70.6%</span></div>
-<div><b>72.2%</b><span>오프라인 vanilla snapshot 가림막으로 깨진 요소가 결정 시점(load+1 s)에 멀쩡해 보임 (109 / 151). 같은 방문 snapshot만 쓰면 36.4%</span></div>
-<div><b>66.7%</b><span>Claude가 직접 쓴 patch(재patch 포함)로 기존 전술이 다 실패한 기능 breakage 복구 (8 / 12)</span></div>
-<div><b>0.8%</b><span>링크 breakage 재측정: 차단 시 죽은 링크 32 / 4,039 (기존 판정 6.7%는 대부분 느린 load를 실패로 센 측정 오류)</span></div>
-</div>
+<p style="margin:0 0 .3em;font-size:14px">WebSec Lab · ATR breakage 연구 · 중간 보고 2 · 2026-12-18 · v4 크롤 진행 중 데이터(실시간 평가 4,332개 사이트)와 오늘 돌린 소규모 파일럿(100개·25개 사이트)</p>
+<h1>추적은 전부 막고, 페이지는 멀쩡해 보이게</h1>
+<p>이 보고는 열 가지 질문에 차례로 답한다. 질문마다 무엇을 측정했고, 어떤 조건 하나만 바꿔서 주장을 확인했는지, 그리고 무엇이 아직 증명되지 않았는지를 함께 적는다. 끝에 질문별 답변 상태를 다시 정리했다.</p>
 </div></header>
 
 <nav class="scroll">
-<a href="#prem">전제</a><a href="#pipe">파이프라인</a><a href="#facade">가림막 만들기</a><a href="#hide">방법별 비교</a><a href="#user">사용자가 먼저 쓰면</a><a href="#input">patch 입력</a><a href="#swap">patch와 갈아끼우기</a><a href="#time">시간</a><a href="#best">최고 성능·ablation</a><a href="#issues">발견한 문제</a>
+<a href="#how">입증 방식</a><a href="#q1">1 실시간</a><a href="#q2">2 판정</a><a href="#q3">3 가림막</a><a href="#q4">4 방법 비교</a><a href="#q5">5 patch 입력</a><a href="#q6">6 갈아끼우기</a><a href="#q7">7 먼저 쓰면</a><a href="#q8">8 시간</a><a href="#q9">9 최선·ablation</a><a href="#q10">10 파이프라인</a><a href="#audit">답변 점검</a>
 </nav>
 
-<section class="band" id="prem"><div class="in">
-<h2>0. 전제: 실시간, filter list 판정, 전부 차단</h2>
-<p><b>실시간.</b> 처음 방문한 사이트에서도 요청이 들어오는 순간(0 ms) 판정한다. vanilla(차단 없는 방문)를 볼 수 없다는 가정이므로, 정답 페이지는 사이트 캐시나 우리 오프라인 크롤로만 얻는다.</p>
-<p><b>판정 = block rule + exception rule.</b> block rule에 걸리는 요청은 ATS다. exception rule은 "이걸 막으면 깨진다"고 list 관리자가 표시한 곳이다. 우리는 exception이 걸린 요청도 <b>막는다</b>. 대신 exception을 <b>breakage 위치 힌트</b>로 쓴다.</p>
-<div class="scroll"><table>
-<tr><th>exception rule을 힌트로 쓸 때</th><th>값</th></tr>
-<tr><td>exception이 걸린 사이트 중 실제로 깨진 사이트 (힌트 precision)</td><td class="n">640 / 1,290 (49.6%)</td></tr>
-<tr><td>깨진 사이트 중 exception이 걸린 사이트 (힌트 recall)</td><td class="n">640 / 1,525 (42.0%)</td></tr>
-<tr><td>exception을 그대로 허용해도(=list 기본 동작) 완전 복구된 사이트</td><td class="n">264 / 640 (41.3%)</td></tr>
-<tr><td>exception 때문에 통과된 ATS 요청</td><td class="n">4,356건 (1,290개 사이트)</td></tr>
-</table></div>
-<p>→ exception rule은 breakage의 절반도 짚지 못하고, 허용해도 절반 이상은 여전히 깨지며, 그 대가로 4,356건의 추적이 나간다. 그래서 "전부 차단 + 감추기"가 맞는 방향이다. exception은 감추기를 먼저 준비할 곳을 알려 주는 우선순위 힌트로만 쓴다.</p>
-</div></section>
-
-<section class="band alt" id="pipe"><div class="in">
-<h2>1. 전체 실시간 ATR 파이프라인 (방문 → 차단 → 가림막 → 감시 → patch → 갈아끼우기 → 재patch → 피드백)</h2>
-<div class="scroll"><table>
-<tr><th>단계</th><th>무엇을</th><th>언제 / 걸린 시간 (측정)</th><th>근거</th></tr>
-<tr><td>① 요청 판정</td><td>block rule에 걸리면 ATS. exception 걸린 곳은 힌트로 기록</td><td class="n">요청당 89 µs (JS 엔진, 54,146 요청) · 엔진 로딩 2.8 s(시작 시 1회)</td><td>오늘 측정</td></tr>
-<tr><td>② 무력화 실행 (기본값)</td><td>ATS 코드(스크립트·CSS·iframe)는 Cookie/Referer 없이 받아 실행, 나머지 ATS 요청은 가짜 응답. <b>ATS iframe 안 하위 요청도 ATS로 간주(frame lineage)</b></td><td class="n">페이지 load 중앙값 5.6 s (vanilla 7.4 s, 차단 4.0 s)</td><td>깨진 사이트 64.9% 완전 복구</td></tr>
-<tr><td>③ 가림막 (T1)</td><td>깨질 것으로 알려진 요소 자리에 오프라인 vanilla snapshot을 이벤트 없이 끼움</td><td class="n">load + 1 s</td><td>결정 시점 멀쩡해 보임 72.2%</td></tr>
-<tr><td>④ 감시</td><td>무력화 페이지에서 남은 breakage 감시 (빈 화면, 벽, 죽은 클릭, 오류 등)</td><td class="n">load 50.9% · settle 20.8% · 스크롤 7.5% · 상호작용 20.7%에 처음 감지</td><td>recall 81.1%, precision 13.9%</td></tr>
-<tr><td>⑤ hold (T3)</td><td>사용자가 아직 고쳐지지 않은 요소를 누르면 클릭을 잡아 두고 "준비 중" 표시</td><td class="n">즉시</td><td>잡힘 56.4%, overlay에 가려짐 21.8%</td></tr>
-<tr><td>⑥ patch 생성</td><td>범용 무력화 키트 먼저 → 실패 시 LLM patch (입력 §5)</td><td class="n">LLM 지연은 미측정(API 없음, Claude 수동 작성)</td><td>복구 66.7%~75.0% (§6, §8)</td></tr>
-<tr><td>⑦ 검증</td><td>숨긴 무력화 페이지에 patch 적용 → expect 검사 + <b>egress diff(누출) 검사</b> + 본문 보존 검사</td><td class="n">검증 방문 중앙값 18.5 s</td><td>누출로 1건 기각</td></tr>
-<tr><td>⑧ 갈아끼우기</td><td>handler 계열: 제자리 hot-swap + 잡아 둔 클릭 replay. 요소 없음 계열: 조용한 재로드(document-start patch)</td><td class="n">제자리 swap 후 진짜 요소 등장 중앙값 3.6 s · 재로드 ≈ 5.6 s</td><td>§6 표</td></tr>
-<tr><td>⑨ 재patch</td><td>실패 신호(expect 세부, egress diff, vanilla 요청 diff)로 최대 2회</td><td class="n">회당 검증 1회(≈18.5 s)</td><td>7 → 8건</td></tr>
-<tr><td>⑩ 실패 시</td><td>T4: "이 기능은 추적을 허용해야 동작합니다 — 이번만 허용?" · T5: 알림 + 보고</td><td class="n">사용자 응답 대기</td><td>2 / 12건</td></tr>
-<tr><td>⑪ 피드백</td><td>검증된 patch와 가림막 snapshot을 사이트 규칙 캐시에 저장 → 다음 방문은 ①~③에서 0 ms 적용</td><td class="n">다음 방문</td><td></td></tr>
-</table></div>
-<p class="mut">수치 출처: v4 크롤 eval(4,332개 사이트, 오늘 재계산), 가림막 파일럿(100개 사이트, 요소 151개), patch 파일럿(25 case). 감시 precision이 낮은 것(13.9%)은 아직 미해결이다. 이 때문에 감시만으로 patch를 부르지 않고, ③ 가림막과 ⑤ hold로 먼저 시간을 버는 구조다.</p>
-</div></section>
-
-<section class="band" id="facade"><div class="in">
-<h2>2. 가림막(facade)은 어떻게 만드나: 원천별 비교</h2>
-<p>가림막은 깨진 요소의 겉모습만 이벤트 없이 다시 그린 것이다. 원천을 바꿔 가며 같은 151개 요소(100개 사이트)에서 비교했다.</p>
-<div class="scroll"><table>
-<tr><th>가림막 원천</th><th>결정 시점(load+1 s)에 멀쩡해 보임</th><th>요소가 아예 없는 case(element_missing)</th><th>비고</th></tr>
-<tr><td>없음 (그냥 차단)</td><td class="n">53 / 151 (35.1%)</td><td class="n">20 / 117 (17.1%)</td><td>요소가 이미 있는 handler 계열만 멀쩡</td></tr>
-<tr><td>같은 방문의 마지막 정상 snapshot</td><td class="n">55 / 151 (36.4%)</td><td class="n">21 / 117 (17.9%)</td><td>snapshot을 쓸 수 있었던 건 2건(1.3%)뿐. 깨지는 요소의 67%는 vanilla에서도 load 후 수 초 뒤 script가 만듦(중앙값 5.1 s)</td></tr>
-<tr class="hl"><td>오프라인 vanilla snapshot (사이트 캐시 / 우리 크롤)</td><td class="n">109 / 151 (72.2%)</td><td class="n">77 / 117 (65.8%)</td><td>snapshot 확보 108 / 151 (71.5%). 끼운 위치가 vanilla와 일치(±40/80 px, 크기 ±30%) 47 / 56 (83.9%)</td></tr>
-<tr><td>vendor 템플릿 (stub, 0 ms)</td><td colspan="2">사이트 단위: 빈 화면 71.7%, 벽 81.7%, 이미지 53.7%, 레이아웃 43.5% 복구</td><td>기능은 12.0%만 복구</td></tr>
-</table></div>
-<div class="box key"><b>결론.</b> 실시간 가림막의 원천은 같은 방문이 아니라 <b>미리 모아 둔 vanilla snapshot</b>이어야 한다. 처음 보는 사이트에는 vendor 템플릿과 무력화 실행이 겉보기를 맡고, 한 번이라도 본 사이트(또는 우리 크롤에 있는 사이트)는 snapshot 가림막을 쓴다. 남은 문제는 부모를 못 찾아 절대 위치로 덮은 경우(47 / 58)가 대부분이라, 스크롤이나 레이아웃 변화에 약하다는 점이다.</div>
-</div></section>
-
-<section class="band alt" id="hide"><div class="in">
-<h2>3. 방법별로 breakage가 얼마나 안 드러나나 (vanilla 두 번 방문과 같은 시험으로 비교)</h2>
-<p>각 방법으로 연 페이지가 vanilla 두 방문과 같은 시험을 통과하면 "감춰짐"으로 셌다. 대상은 차단 시 깨진 사이트 1,525개(4,332개 중 35.2%)다.</p>
-<div class="scroll"><table>
-<tr><th>breakage 종류</th><th>사이트</th><th>exception 허용(list 기본)</th><th>템플릿 stub</th><th>늦은 재실행(제자리)</th><th>무력화 실행</th></tr>
-<tr><td>빈 화면</td><td class="n">107</td><td class="n">48.1%</td><td class="n">71.7%</td><td class="n">18.9%</td><td class="n">81.1%</td></tr>
-<tr><td>벽(gate)</td><td class="n">121</td><td class="n">51.7%</td><td class="n">81.7%</td><td class="n">16.7%</td><td class="n">85.8%</td></tr>
-<tr><td>레이아웃</td><td class="n">425</td><td class="n">42.3%</td><td class="n">43.5%</td><td class="n">39.7%</td><td class="n">73.0%</td></tr>
-<tr><td>콘텐츠</td><td class="n">189</td><td class="n">39.7%</td><td class="n">31.7%</td><td class="n">43.4%</td><td class="n">60.3%</td></tr>
-<tr><td>이미지</td><td class="n">229</td><td class="n">39.3%</td><td class="n">53.7%</td><td class="n">43.2%</td><td class="n">83.4%</td></tr>
-<tr><td>임베드</td><td class="n">194</td><td class="n">51.0%</td><td class="n">47.4%</td><td class="n">53.6%</td><td class="n">71.6%</td></tr>
-<tr><td>미디어</td><td class="n">232</td><td class="n">35.8%</td><td class="n">33.6%</td><td class="n">32.8%</td><td class="n">51.7%</td></tr>
-<tr><td>기능(클릭·링크)</td><td class="n">601</td><td class="n">20.1%</td><td class="n">12.0%</td><td class="n">61.6%</td><td class="n">70.0%</td></tr>
-<tr class="hl"><td><b>사이트 완전 복구</b></td><td class="n">1,525</td><td class="n">32.5%</td><td class="n">30.3%</td><td class="n">47.1%</td><td class="n">64.9%</td></tr>
-<tr><td>ATS 데이터 유출</td><td></td><td>있음 (exception 허용분)</td><td>없음</td><td>없음(가짜 응답)</td><td>코드 다운로드만 + iframe 하위 누출(§9)</td></tr>
-</table></div>
-<p>stub → 늦은 재실행 → 무력화 순으로 시도하는 사다리는 70.6%(1,077 / 1,525)를 복구했다. 무력화 페이지에 남는 breakage는 518 / 4,305 사이트(12.0%)다. 이 12%가 가림막·hold·patch의 몫이다.</p>
-</div></section>
-
-<section class="band" id="user"><div class="in">
-<h2>4. patch 전에 사용자가 그 기능을 쓰려 하면</h2>
-<p>네 가지 대응을 같은 요소 151개(가림막 파일럿)에서 비교했다. "기능 동작"은 해당 방법으로 연 페이지에서 그 요소의 클릭이 실제로 일을 했는지다.</p>
-<div class="scroll"><table>
-<tr><th>대응</th><th>사용자가 보는 것</th><th>기능 동작</th><th>요소 없음 계열</th><th>handler 계열</th><th>비용 / 위험</th></tr>
-<tr><td>로딩 중 대기 (hold)</td><td>"준비 중" 표시, 클릭은 잡아 둠</td><td class="n">잡힘 31 / 55 (56.4%)</td><td colspan="2">가려진 대상 12 / 55 (21.8%): hold 층은 document 최상단 capture에 있어야 함</td><td>대기 시간</td></tr>
-<tr><td>이벤트 기록 후 재활성화 (replay)</td><td>잠깐 뒤 원래 동작</td><td class="n">25.2% (end-to-end)</td><td class="n">9.4%</td><td class="n">76.2~84.6%</td><td>replay 클릭은 isTrusted=false. 실패 14건 중 10건은 재실행 직후 main thread 포화로 timeout</td></tr>
-<tr class="hl"><td>조용한 재로드 (document-start 무력화)</td><td>페이지가 한 번 다시 그려짐</td><td class="n">90 / 151 (59.6%)</td><td class="n">59 / 117 (50.4%)</td><td class="n">31 / 34 (91.2%)</td><td>≈5.6 s, 입력·스크롤 상태 잃음</td></tr>
-<tr><td>ATS 허용 묻기 (T4, 이번만)</td><td>"추적을 허용해야 동작합니다"</td><td class="n">vanilla와 같음</td><td colspan="2">exception 허용만으로는 34 / 151 (22.5%)</td><td>데이터 유출 (사용자 동의)</td></tr>
-</table></div>
-<div class="box key"><b>권장 조합.</b> handler 계열(요소는 있고 동작만 안 함)은 <b>hold → 제자리 patch → replay</b>. 요소 없음 계열은 가림막을 보여 주다가 사용자가 누르면 <b>hold + "잠시만요"</b>를 띄우고, 검증된 patch로 <b>조용히 재로드</b>한다(클릭 위치는 기록해 두고 재로드 후 다시 안내). patch가 끝내 실패하면 T4(이번만 허용) 또는 T5(알림).</div>
-</div></section>
-
-<section class="band alt" id="input"><div class="in">
-<h2>5. patch에 넘기는 입력</h2>
-<div class="two">
-<div>
-<h3>지금 넘기는 것 (전 case 자동 생성, llm_inputs.jsonl)</h3>
+<section class="band" id="how"><div class="in">
+<h2>입증 방식: 같은 대상에서 한 가지만 바꾼다</h2>
+<p>모든 비교는 같은 대상 위에서 조건 하나만 바꿔 가며 했다. 사이트 단위 비교는 차단했을 때 깨진 1,525개 사이트가 대상이다. 요소 단위 비교는 가림막 파일럿의 요소 151개(100개 사이트)가 대상이고, patch 비교는 기존 전술이 모두 실패한 25 case가 대상이다. 정답은 같은 사이트를 차단 없이 두 번 연 vanilla 방문이다. 두 vanilla 방문이 서로 일치하는 차이만 breakage로 셌으므로, 사이트가 원래 불안정해서 생기는 차이는 라벨에서 빠진다.</p>
+<p>바꾼 조건은 여섯 축이다.</p>
 <ul>
-<li>증상: 무력화 페이지 vs 차단 페이지 신호, 감지 시점</li>
-<li>차단·무력화된 ATS 목록과 suspect</li>
-<li>소비자 코드 발췌 (ATS 전역을 읽는 위치를 ⟦HERE⟧로 표시)</li>
-<li>죽은 요소 key와 그 owner script, 죽은 링크 href</li>
-<li>새 오류 메시지, tag manager / CMP 차단 여부</li>
+<li>처리 방법: 그냥 차단, exception 허용, 템플릿 stub, 늦은 재실행, 무력화 실행</li>
+<li>가림막의 원천: 같은 방문의 snapshot, 오프라인 vanilla snapshot</li>
+<li>갈아끼우는 방식: 제자리 교체, 재로드</li>
+<li>patch에 주는 정보: 입력 없음, 입력 기반, 입력 기반 + 재patch 신호</li>
+<li>iframe 누출 보강: 켬, 끔</li>
+<li>링크 판정 기준: load 완료, 이동 시작</li>
 </ul>
-<h3>출력</h3>
-<pre>{ id, inject: "start" | "load", code,
-  expect: { click_works | link_navigates | element_present | js },
-  facade: 가림막 snapshot 지정(선택) }</pre>
-</div>
-<div>
-<h3>파일럿에서 실제로 쓴 입력 (성공 8건 기준)</h3>
-<div class="scroll"><table>
-<tr><th>입력</th><th>결정적이었던 case</th></tr>
-<tr><td>증상(벽, 빈 화면)만</td><td>planetf1, dumpert (벽 제거)</td></tr>
-<tr><td>죽은 요소의 owner가 광고·anti-adblock</td><td>wdsu, kcci, kmbc, titantv, supersoluce (빈 광고 자리 접기 + 벽 제거)</td></tr>
-<tr><td>새 오류 + 코드 발췌</td><td>marcaclaro (정의 안 된 전역 stub)</td></tr>
-<tr><td>expect 세부 결과(재patch)</td><td>dumpert (잠금만 남음 → CSS 강제 해제)</td></tr>
-</table></div>
-<h3>부족해서 추가해야 할 것</h3>
-<ul>
-<li><b>대상이 광고·추적 UI인지</b> (eitb는 측정 대상이 추적기 handler였음)</li>
-<li><b>vanilla에서 요소를 만든 script 체인</b> (domlog로 수집 가능)</li>
-<li><b>vanilla와의 요청 diff</b> (retrohahn, livenewsnow 재patch에 결정적)</li>
-<li>스크린샷 (cosmetic 판정의 순환성 해소)</li>
-</ul>
-</div>
-</div>
+<p>patch 실험에는 대조군을 두 개 붙였다. 하나는 vanilla에서 그 기능이 정말 동작하는지, 다른 하나는 patch 없이 무력화만 해도 이미 동작하는지다. 이 두 조건을 다시 측정해서, 실제로 고칠 것이 있는 case만 남겼다. 성공 판정에는 기능 검사 외에 두 가지를 더 걸었다. patch가 새 외부 요청을 만들지 않았는지(egress diff), 본문 텍스트가 줄지 않았는지다.</p>
 </div></section>
 
-<section class="band" id="swap"><div class="in">
+<section class="band alt" id="q1"><div class="in">
+<h2>1. 실시간성: 처음 보는 사이트에서도 0 ms에 결정할 수 있다</h2>
+<p>요청이 들어오는 순간의 판정은 filter list 엔진 조회 하나다. 실제 크롤 기록 54,146개 요청을 다시 판정해 보니 요청당 89 µs가 걸렸다. 엔진은 브라우저 시작 때 한 번 2.8 s 동안 로드한다. 이 판정에는 vanilla 정보가 전혀 필요 없다.</p>
+<p>vanilla가 필요한 것은 "멀쩡한 모습"을 아는 일뿐이다. 실시간 도구는 이번 방문의 vanilla를 볼 수 없으므로, 그 정보는 미리 모아 둔 snapshot(사이트 규칙 캐시나 우리 크롤)에서만 얻는다. §3에서 이 방식이 같은 방문에서 추정하는 것보다 두 배 낫다는 것을 보였다.</p>
+<p><b>한계.</b> 파이프라인 전체(판정 → 가림막 → 감시 → patch → 검증 → 교체)를 한 방문 안에서 처음부터 끝까지 실시간으로 돌린 실험은 아직 없다. 단계별 시간만 따로 측정했다(§8). LLM 호출 지연은 API가 없어 재지 못했다.</p>
+</div></section>
+
+<section class="band" id="q2"><div class="in">
+<h2>2. 판정은 block rule과 exception rule: exception은 허용 근거가 아니라 위치 힌트다</h2>
+<p>block rule에 걸린 요청은 모두 ATS로 보고 막는다. exception rule은 list 관리자가 "이걸 막으면 깨진다"고 표시한 곳이다. 이것을 그대로 허용하는 것이 지금 차단기의 동작이다. 그래서 "exception 허용"과 "전부 차단 후 감추기"를 같은 1,525개 깨진 사이트에서 비교했다.</p>
+<p>exception을 허용해도 완전히 복구된 사이트는 496개(32.5%)뿐이었다. 그 대가로 1,290개 사이트에서 추적 요청 4,356건이 밖으로 나갔다. exception을 breakage 위치 힌트로만 쓰면 어떨지도 봤다.</p>
+<ul>
+<li>exception이 걸린 사이트 1,290개 중 실제로 깨진 사이트는 640개(49.6%)다.</li>
+<li>깨진 사이트 1,525개 중 exception이 걸린 사이트는 640개(42.0%)다.</li>
+<li>그 640개도 exception을 허용했을 때 완전히 복구된 것은 264개(41.3%)다.</li>
+</ul>
+<p>그래서 exception은 허용하지 않고, 감추기를 먼저 준비할 곳을 알려 주는 우선순위 힌트로만 쓴다.</p>
+</div></section>
+
+<section class="band alt" id="q3"><div class="in">
+<h2>3. 전부 차단할 때 가림막은 어떻게 만드나: 원천이 결과를 가른다</h2>
+<p>가림막은 깨진 요소의 겉모습만 다시 그린 것이다. 스크립트와 이벤트는 빼고, 원래 있던 자리에 끼운다. 요소 151개 각각에 대해 차단된 페이지의 load 1초 뒤에 가림막을 넣고, 그 시점에 요소가 멀쩡해 보이는지 쟀다. 바꾼 것은 가림막의 원천 하나뿐이다.</p>
+<p>원천별 결과는 다음과 같다.</p>
+<ul>
+<li>가림막 없이 그냥 차단: 53개(35.1%)가 멀쩡해 보였다. 요소가 이미 있고 동작만 안 하는 handler 계열이다.</li>
+<li>같은 방문의 마지막 정상 snapshot: 55개(36.4%). 거의 늘지 않았다. 이유는 DOM 생애 기록에 있었다.
+  <ul>
+  <li>깨진 요소의 60.3%는 그 시점에 DOM에 한 번도 나타난 적이 없었다.</li>
+  <li>그 요소들의 67%는 vanilla에서도 load 후 몇 초 뒤(중앙값 5.1 s)에 스크립트가 만든다.</li>
+  <li>즉 같은 방문에는 베낄 원본이 아직 없다.</li>
+  </ul></li>
+<li><b>앞선 vanilla 방문에서 찍어 둔 snapshot을 쓴 가림막: 109개(72.2%).</b>
+  <ul>
+  <li>요소가 아예 없는 계열만 보면 17.9%에서 65.8%가 됐다.</li>
+  <li>끼운 가림막의 83.9%(47 / 56)가 vanilla와 같은 위치·크기(±40/80 px, ±30%)에 놓였다.</li>
+  </ul></li>
+<li>vendor 템플릿(stub): 이름이 알려진 광고·위젯에 0 ms로 쓸 수 있다. 사이트 단위로 빈 화면 71.7%, 벽 81.7%를 감췄다.</li>
+</ul>
+<p>결론적으로 가림막은 처음 보는 사이트에서는 템플릿으로, 한 번이라도 본 사이트에서는 저장된 snapshot으로 만든다.</p>
+<p><b>한계.</b> 위치 일치는 좌표로 쟀고 스크린샷 비교는 하지 않았다. 부모 요소를 못 찾아 절대 위치로 덮은 경우가 58개 중 47개라 스크롤과 레이아웃 변화에 약하다. 실제 서비스라면 snapshot을 누가 언제 모으는지(배포 캐시인지 사용자 첫 방문인지)도 정해야 한다.</p>
+</div></section>
+
+<section class="band" id="q4"><div class="in">
+<h2>4. 방법별로 breakage가 얼마나 안 드러나나: 깨진 사이트와 같은 시험으로 비교</h2>
+<p>대상은 차단했을 때 깨진 1,525개 사이트다(전체 4,332개 중 35.2%). 각 처리 방법으로 같은 사이트를 다시 열고, vanilla 두 방문에 쓴 것과 같은 시험(화면, 레이아웃, 콘텐츠, 이미지, 임베드, 미디어, 폰트, 클릭·링크, 성능)을 통과하는지 봤다. 모든 증상이 사라져야 "감춰짐"으로 셌다.</p>
+<p>방법별 완전 복구율은 다음과 같다.</p>
+<ul>
+<li>exception 허용: 32.5%</li>
+<li>템플릿 stub: 30.3%</li>
+<li>늦은 재실행(load 1초 뒤 제자리에 다시 넣고 외부 전송은 가짜 응답): 47.1%</li>
+<li>무력화 실행(처음부터 ATS 코드를 쿠키 없이 실행하고 외부 전송은 가짜 응답): 64.9%</li>
+<li>stub → 늦은 재실행 → 무력화 사다리: 70.6%</li>
+</ul>
+<p>방법마다 강한 곳이 다르다. 벽과 빈 화면은 stub(81.7%, 71.7%)과 무력화(85.8%, 81.1%)가 비슷하다. 반면 늦은 재실행은 16.7%, 18.9%에 그친다. load 1초 뒤에는 벽이 이미 그려져 있기 때문이다. 클릭·링크 같은 기능은 반대로 실제 코드가 돌아야 해서 stub은 12.0%뿐이고, 늦은 재실행은 61.6%, 무력화는 70.0%다. 무력화한 뒤에도 남는 사이트는 518 / 4,305(12.0%)이고, 이것이 가림막·hold·patch가 맡을 몫이다.</p>
+<p>무력화가 새로 깨뜨린 것도 확인했다. 차단 상태에서 멀쩡하던 2,807개 사이트 중 무력화로 새로 로드에 실패한 사이트는 10개(0.4%)였다.</p>
+<p><b>한계.</b> 이 표는 사이트 단위다. 가림막(§3)은 요소 단위로만 쟀다. 가림막까지 얹은 사이트 단위 은폐율은 아직 측정하지 않았다.</p>
+</div></section>
+
+<section class="band alt" id="q5"><div class="in">
+<h2>5. patch에 무엇을 넘기나</h2>
+<p>ATS breakage case 3,799건(2,315개 사이트) 모두에 대해 입력을 자동으로 만들었다. 입력에는 다음이 들어간다.</p>
+<ul>
+<li>증상과 그 시점</li>
+<li>차단·무력화된 ATS 목록</li>
+<li>ATS 전역을 읽거나 ATS 로드를 기다리는 사이트 코드 발췌(51.1%에서 확보)</li>
+<li>죽은 요소와 그 요소를 만든 스크립트, 죽은 링크의 href</li>
+<li>새 오류</li>
+<li>tag manager와 CMP가 차단됐는지 여부</li>
+</ul>
+<p>vanilla 정답은 넣지 않는다. 실시간 도구는 그것을 모르기 때문이다. 출력은 patch 코드, 주입 시점(document start 또는 load), 성공을 확인할 expect, 그리고 필요하면 가림막 지정이다.</p>
+<p>어떤 입력이 실제로 결정적이었는지는 성공한 8건을 거꾸로 따라가 확인했다.</p>
+<ul>
+<li>벽 제거 2건은 증상만으로 충분했다.</li>
+<li>빈 광고 자리 접기 5건은 "죽은 요소를 만든 스크립트가 광고·anti-adblock"이라는 정보가 결정적이었다.</li>
+<li>정의되지 않은 전역 stub 1건은 오류 메시지와 코드 발췌가 결정적이었다.</li>
+<li>재patch로 고친 1건은 첫 검증 결과의 세부("벽은 없고 스크롤 잠금만 남음")를 썼다.</li>
+</ul>
+<p>입력에 없어서 막힌 경우도 있었다.</p>
+<ul>
+<li>대상 요소가 추적기 자신의 handler였던 case(eitb)</li>
+<li>요소를 만든 스크립트 체인을 몰라 헤맨 case(retrohahn)</li>
+<li>대상이 광고 영상 플레이어였던 case(livenewsnow)</li>
+</ul>
+<p>그래서 다음 네 가지를 입력에 추가해야 한다.</p>
+<ul>
+<li>대상이 광고·추적 UI인지</li>
+<li>vanilla에서 요소를 만든 스크립트 체인(이번에 만든 DOM 생애 기록으로 얻을 수 있다)</li>
+<li>vanilla와의 요청 차이</li>
+<li>스크린샷</li>
+</ul>
+<p><b>한계.</b> 입력 항목을 하나씩 빼 보는 ablation은 하지 않았다. patch를 쓴 쪽이 같은 세션의 Claude라서, 한 번 본 입력을 다시 "모르는 척"할 수 없기 때문이다. 이 실험은 API로 서로 독립된 호출을 할 수 있을 때 해야 한다.</p>
+</div></section>
+
+<section class="band" id="q6"><div class="in">
 <h2>6. Claude로 임시 patch를 만들고 갈아끼우기(hot-swap)</h2>
-<p>API 키가 없어 Claude(이 세션)가 LLM 역할을 직접 했다. 입력만 보고 patch를 썼고 vanilla 정답은 보지 않았다. 대상은 기존 전술(stub·늦은 재실행·무력화)이 모두 실패한 25 case. 각 사이트를 vanilla / 무력화만 / 무력화+patch 세 번 방문해 expect를 채점했다.</p>
-<div class="scroll"><table>
-<tr><th>단계</th><th>case</th></tr>
-<tr><td>재측정하니 실제로 깨진 유효 case</td><td class="n">12 / 25 (48.0%)</td></tr>
-<tr><td>첫 patch로 복구</td><td class="n">7 / 12 (58.3%)</td></tr>
-<tr class="hl"><td>재patch(최대 2회) 후 복구</td><td class="n">8 / 12 (66.7%)</td></tr>
-<tr><td>기능은 살렸지만 누출로 기각 (13wham: ATS 실행 46→100, 목록에 없는 새 host 13개)</td><td class="n">1 / 12</td></tr>
-<tr><td>라벨 오류로 판명 (측정 대상이 추적기 handler)</td><td class="n">1 / 12</td></tr>
-<tr><td>2회 재patch 후 실패 → T4/T5</td><td class="n">2 / 12</td></tr>
-<tr><td>patch 코드 자체 오류 / 본문 텍스트 변화</td><td class="n">0 / 25 · 1% 미만</td></tr>
-</table></div>
-<p><b>갈아끼우기 방식 비교</b> (가림막 파일럿): 제자리 hot-swap 후 진짜 요소가 생긴 비율은 59 / 151 (39.1%)이지만, 처음에 요소가 없던 case는 7 / 91 (7.7%)뿐이었다. load 뒤에 다시 실행해서는 초기화 순서를 되돌릴 수 없기 때문이다. 같은 요소를 document-start 무력화(=재로드)로 열면 59.6%가 동작했다. 그래서 patch는 <b>document-start에 넣는 형태로 검증</b>하고, 적용은 handler 계열만 제자리, 나머지는 재로드 또는 다음 탐색에서 한다.</p>
-</div></section>
-
-<section class="band alt" id="time"><div class="in">
-<h2>7. 각 단계에 걸린 시간</h2>
-<div class="scroll"><table>
-<tr><th>단계</th><th>시간</th><th>측정 방법</th></tr>
-<tr><td>요청 판정</td><td class="n">89 µs / 요청</td><td>v4 기록 60개 사이트의 54,146 요청을 엔진에 재판정</td></tr>
-<tr><td>페이지 load (vanilla / 차단 / stub / 무력화)</td><td class="n">7.4 / 4.0 / 3.7 / 5.6 s</td><td>파일럿 100개 사이트 중앙값</td></tr>
-<tr><td>가림막 삽입</td><td class="n">load + 1 s</td><td>설계값(파일럿)</td></tr>
-<tr><td>감지</td><td class="n">load 50.9% · settle(+4 s) 20.8% · 스크롤 7.5% · 상호작용 20.7%</td><td>무력화 diff가 처음 잡은 시점, 1,210개 사이트</td></tr>
-<tr><td>제자리 patch 후 진짜 요소 등장</td><td class="n">중앙값 3.6 s (사분위 1.8~5.6 s)</td><td>파일럿 18건</td></tr>
-<tr><td>patch 검증 방문</td><td class="n">중앙값 18.5 s (10.8~55.4 s)</td><td>LLM 파일럿 25개 사이트</td></tr>
-<tr><td>patch 작성 (Claude, 수동)</td><td class="n">1차 11건 약 3분, 2·3차 각 약 10분</td><td>파일 시각. API 지연과는 비교 불가</td></tr>
-<tr><td>조용한 재로드</td><td class="n">≈ 5.6 s</td><td>무력화 load 중앙값</td></tr>
-</table></div>
-<p>병목은 patch 작성이 아니라 <b>검증 방문(≈18.5 s)</b>이다. 그래서 이번 방문은 가림막과 hold로 넘기고, 검증된 patch는 재로드나 다음 방문에 쓰는 것이 현실적이다.</p>
-</div></section>
-
-<section class="band" id="best"><div class="in">
-<h2>8. 가장 좋은 조합과 ablation</h2>
-<div class="scroll"><table>
-<tr><th>실험</th><th>변형</th><th>결과</th></tr>
-<tr><td rowspan="4">사이트 복구 (1,525개)</td><td>exception 허용</td><td class="n">32.5% (+ 추적 유출)</td></tr>
-<tr><td>stub만</td><td class="n">30.3%</td></tr>
-<tr><td>무력화만</td><td class="n">64.9%</td></tr>
-<tr class="hl"><td>stub → 늦은 재실행 → 무력화 사다리</td><td class="n">70.6%</td></tr>
-<tr><td rowspan="2">가림막 원천 (151 요소)</td><td>같은 방문 snapshot</td><td class="n">36.4%</td></tr>
-<tr class="hl"><td>오프라인 vanilla snapshot</td><td class="n">72.2%</td></tr>
-<tr><td rowspan="2">갈아끼우기 (151 요소)</td><td>제자리 hot-swap + replay</td><td class="n">25.2%</td></tr>
-<tr class="hl"><td>document-start 재로드</td><td class="n">59.6%</td></tr>
-<tr><td rowspan="3">patch 입력 (유효 12 case)</td><td>입력 없음: 범용 무력화 키트(전역 stub + 큐 실행 + 벽·잠금 해제 + 빈 광고 자리 접기 + 링크 guard)</td><td class="n">9 / 12 (75.0%), 그러나 새 외부 host 9 / 25 사이트 (pubmatic·mobilefuse 등 광고 sync 5곳)</td></tr>
-<tr class="hl"><td>입력 기반 patch (Claude)</td><td class="n">8 / 12 (66.7%), 새 외부 host 4 / 25 (실제 추적 1곳, 기각)</td></tr>
-<tr><td>입력 기반 + 재patch 신호</td><td class="n">첫 시도 7 → 8</td></tr>
-</table></div>
-<div class="box key"><b>현재 최선.</b> 무력화 실행(frame lineage 보강) + 오프라인 snapshot 가림막 + 범용 키트를 먼저 시도하고, 실패하면 입력 기반 LLM patch를 쓴다. 이 순서에서 egress diff 검증이 반드시 들어가야 한다. 범용 키트는 광고 큐(googletag.cmd, pbjs.que)를 실행하면서 광고 sync를 깨워 누출을 만든다. 그래서 "큐 실행"은 입력에서 필요성이 확인될 때만 쓴다.</div>
-</div></section>
-
-<section class="band alt" id="issues"><div class="in">
-<h2>9. 실험 중 발견한 문제와 대처</h2>
-<h3>(1) 링크 breakage 과대 집계 → 수정</h3>
-<p>링크 클릭 후 새 페이지의 load 완료까지 기다려 판정했는데, 차단·무력화 페이지는 load가 느려 이동이 일어났어도 실패로 잡혔다. 이동 시작(commit) 기준으로 재판정했다(재크롤 없이 기존 기록으로).</p>
-<div class="scroll"><table>
-<tr><th></th><th>기존 (load 기준)</th><th>수정 (commit 기준)</th></tr>
-<tr><td>차단 시 죽은 링크 (vanilla 정상 사이트 중)</td><td class="n">205 / 3,080 (6.7%)</td><td class="n">32 / 4,039 (0.8%)</td></tr>
-<tr><td>그중 무력화에서도 실패</td><td class="n">93 / 159 (58.5%)</td><td class="n">4 / 27 (14.8%)</td></tr>
-</table></div>
-<h3>(2) 무력화 중 ATS iframe 하위 요청 누출 → 보강 실험</h3>
-<p>무력화는 ATS iframe 문서를 Cookie 없이 실행한다. 그런데 그 iframe 안의 하위 요청은 출처가 추적기 자신이라 <code>$third-party</code> 규칙이 걸리지 않아 그대로 나갔다(100개 사이트 중 36곳, 383건, 예: quantserve, casalemedia, smartadserver sync). ATS iframe 안에서 나온 요청은 모두 ATS로 간주하는 <b>frame lineage</b>를 넣고 같은 시각·같은 사이트로 켜고 끈 두 번을 비교했다.</p>
-<p>같은 시각·같은 사이트 97곳에서 켜고 끈 결과: 누출 사이트 31곳(32.0%) → 14곳(14.4%), 누출 요청 300건 → 15건. 파일럿 요소 동작은 80 / 158(50.6%) → 76 / 158(48.1%)로 조금 줄었다(요소 없음 계열은 그대로, handler 계열에서 4건 감소). 질문에 직접 답하는 실험은 아니고 "전부 차단" 전제를 지키기 위한 보강이다.</p>
-<h3>(3) 라벨 품질</h3>
+<p>API 키가 없어 이 세션의 Claude가 LLM 역할을 했다. 입력만 보고 patch를 썼고 vanilla 정답은 보지 않았다. 각 사이트를 세 번 열었다: vanilla, 무력화만, 무력화 + patch.</p>
+<p>먼저 대조군에서 걸러졌다. "기존 전술이 모두 실패한" 25 case 중 13건은 다시 재 보니 실제 breakage가 아니었다.</p>
 <ul>
-<li>"모든 전술 실패" 25 case 중 13건(52.0%)이 재측정하면 실제 breakage가 아니었다 (측정 artifact 또는 vanilla 불안정).</li>
-<li>기능 라벨 대상에 추적기 handler(body·linkid·recaptcha)와 광고 UI가 섞여 있다. owner가 광고·추적인 요소는 "기능 복구" 대상이 아니라 "빈 자리 정리" 대상으로 분리해야 한다.</li>
-<li>cosmetic(빈 광고 자리) 성공 판정은 patch와 같은 휴리스틱을 써서 순환적이다. 스크린샷 비교로 바꿀 예정이다.</li>
+<li>8건은 무력화만으로 이미 동작했다.</li>
+<li>5건은 vanilla에서도 동작하지 않았다.</li>
 </ul>
-<h3>다음 단계</h3>
+<p>남은 12건이 결과다.</p>
 <ul>
-<li>v4 크롤 완료(9,366개) 후 전 수치 재계산, 실패 사이트 headful 재크롤</li>
-<li>frame lineage를 기본으로 켜고 전체 무력화 재평가</li>
-<li>오프라인 snapshot 가림막의 부모 찾기 개선(절대 위치 덮기 47 / 58 → 제자리 삽입)</li>
-<li>LLM 입력에 owner 성격, vanilla 생성 체인, 요청 diff, 스크린샷 추가 → API로 대규모 patch 실험</li>
-<li>감시 precision(13.9%) 개선: ATS와 연결된 신호만 세기</li>
+<li>첫 patch로 7건(58.3%)을 고쳤고, 실패 신호를 보고 최대 두 번 다시 써서 8건(66.7%)이 됐다.</li>
+<li>1건(13wham)은 기능을 살렸지만 기각했다. patch가 불러온 위젯이 광고 입찰 묶음을 끌고 와서 ATS 실행이 46회에서 100회로 늘고, list에 없는 새 외부 host 13곳으로 요청이 나갔다. 이것을 잡아낸 것이 egress diff 검사다.</li>
+<li>1건은 측정 대상 자체가 추적기의 handler였다.</li>
+<li>2건은 끝내 실패해서 T4(이번만 허용 묻기)나 T5(알림)로 넘겼다.</li>
+<li>patch 코드 자체가 오류를 낸 경우는 없었다. 본문 텍스트 변화도 1% 미만이었다.</li>
 </ul>
-<p class="mut">재현: <code>reports/pilot_1218/</code>(파일럿 결과·patch 원문), <code>ats_trace/analyze_offline_facade.py</code>, <code>analyze_frame_lineage.py</code>, <code>score_llm_pilot2.py</code>, <code>remeasure_links.py</code>. 이전 판(중간 보고 1)은 git 기록에 있다.</p>
+<p>갈아끼우는 방식은 요소 151개에서 두 가지로 바꿔 봤다.</p>
+<ul>
+<li>제자리 교체: 차단된 스크립트를 load 뒤에 다시 넣어 진짜 요소가 생기면 가림막을 걷고, 잡아 둔 클릭을 다시 실행한다. 처음부터 요소가 있던 handler 계열은 76~85%가 끝까지 동작했다. 처음에 요소가 없던 계열은 진짜 요소가 생긴 경우가 7.7%뿐이었다. load 뒤에 스크립트를 다시 돌려도 이미 지나간 초기화 순서는 되돌릴 수 없다.</li>
+<li>재로드(document start부터 무력화): 같은 요소의 59.6%가 동작했고, 요소가 없던 계열도 50.4%가 동작했다.</li>
+</ul>
+<p>그래서 patch는 document start에 주입하는 형태로 검증한다. 적용은 handler 계열만 제자리에서 하고, 나머지는 조용한 재로드나 다음 탐색에서 한다.</p>
+<p><b>한계.</b> 유효 case가 12건이라 비율의 오차가 크다. 빈 광고 자리를 접는 patch의 성공 판정은 patch와 같은 휴리스틱을 써서 순환적이다. 재로드 쪽 수치는 같은 시각의 재로드가 아니라 메인 크롤의 무력화 방문에서 가져왔다.</p>
+</div></section>
+
+<section class="band alt" id="q7"><div class="in">
+<h2>7. patch 전에 사용자가 그 기능을 쓰려 하면</h2>
+<p>네 가지 대응을 같은 요소 151개에서 비교했다.</p>
+<p><b>대기(hold).</b> 고쳐지지 않은 요소를 누르면 클릭을 붙잡고 "준비 중"을 띄운다. 실제 마우스 클릭을 보냈을 때 hold 층이 잡은 경우는 55건 중 31건(56.4%)이었다. 12건(21.8%)은 쿠키 배너나 광고 overlay가 대상을 덮고 있어 클릭이 그쪽으로 갔다. 그래서 hold 층은 요소가 아니라 문서 최상단에서 가장 먼저 이벤트를 잡아야 한다.</p>
+<p><b>이벤트 기록 후 재실행(replay).</b> 패치 후 잡아 둔 클릭을 다시 보냈을 때 성공은 31건 중 17건(54.8%)이었다. 실패 14건 중 10건은 스크립트를 한꺼번에 다시 돌린 직후 main thread가 바빠 시간 안에 응답하지 못했다. 다시 보낸 클릭은 브라우저가 사용자 클릭으로 인정하지 않는다(isTrusted가 false). 그래서 팝업이나 전체 화면처럼 사용자 동작이 필요한 기능은 재실행으로 살릴 수 없다.</p>
+<p><b>조용한 재로드.</b> 같은 요소의 59.6%가 동작해서 가장 강했다. 대가는 약 5.6 s의 다시 그리기와 입력·스크롤 상태 손실이다.</p>
+<p><b>ATS 허용 묻기(T4).</b> 기능은 vanilla와 같아지지만 데이터가 나간다. 참고로 list의 exception 허용만으로는 같은 요소의 22.5%만 동작했다.</p>
+<p>그래서 권장 흐름은 다음과 같다.</p>
+<ul>
+<li>요소가 있는 handler 계열: 대기 → 제자리 patch → 재실행</li>
+<li>요소가 없는 계열: 가림막을 보여 주다가 누르면 "잠시만요"를 띄우고, 검증된 patch로 조용히 재로드</li>
+<li>끝까지 실패하면: 이번만 허용할지 묻는다</li>
+</ul>
+<p><b>한계.</b> 사용자가 이 화면들을 어떻게 받아들이는지는 사람을 대상으로 시험하지 않았다. 대기 시간을 얼마까지 참는지도 모른다.</p>
+</div></section>
+
+<section class="band" id="q8"><div class="in">
+<h2>8. 각 단계에 걸린 시간</h2>
+<p>요청 판정은 89 µs다. 페이지 load 중앙값(파일럿 100개 사이트)은 vanilla 7.4 s, 차단 4.0 s, stub 3.7 s, 무력화 5.6 s였다. 무력화는 vanilla보다 빠르고 차단보다 1.6 s 느리다.</p>
+<p>감시가 남은 breakage를 처음 잡는 시점은 사이트에 따라 다르다.</p>
+<ul>
+<li>load 때: 50.9%</li>
+<li>4 s 뒤: 20.8%</li>
+<li>스크롤 때: 7.5%</li>
+<li>사용자 상호작용 때: 20.7%</li>
+</ul>
+<p>가림막은 load 1초 뒤에 넣는다. 제자리 patch 후 진짜 요소가 나타나기까지는 중앙값 3.6 s(사분위 1.8~5.6 s)였다. patch를 숨긴 페이지에서 검증하는 방문은 중앙값 18.5 s(10.8~55.4 s)였다. 재로드는 약 5.6 s다. patch 작성은 제가 직접 했다. 1차 11건에 약 3분, 2·3차에 각각 약 10분이 걸렸지만, LLM API의 지연과는 비교할 수 없는 숫자다.</p>
+<p>시간으로 보면 병목은 작성이 아니라 검증이다. 그래서 이번 방문은 가림막과 대기로 버티고, 검증이 끝난 patch는 재로드나 다음 방문에 쓰는 구조가 된다.</p>
+</div></section>
+
+<section class="band alt" id="q9"><div class="in">
+<h2>9. 지금 가장 좋은 조합과, 무엇을 바꿔서 확인했나</h2>
+<p>현재 최선은 다음 순서다.</p>
+<ol>
+<li>요청은 모두 차단 판정한다.</li>
+<li>ATS 코드는 무력화해서 실행한다.</li>
+<li>본 적 있는 사이트는 오프라인 snapshot 가림막을 load 1초 뒤에 깐다.</li>
+<li>남은 breakage는 범용 무력화 키트로 먼저 고친다.</li>
+<li>안 되면 입력 기반 LLM patch를 쓴다.</li>
+<li>모든 patch는 숨긴 페이지에서 기능, 누출, 본문 보존을 함께 검증한다.</li>
+</ol>
+<p>이 순서는 아래 ablation으로 나왔다.</p>
+<p><b>처리 방법.</b> 같은 1,525개 사이트에서 다섯 방법을 바꿔 보니 무력화가 64.9%로 가장 높았다. 사다리로 묶으면 70.6%다(§4).</p>
+<p><b>가림막 원천.</b> 같은 151개 요소에서 원천만 바꾸자 멀쩡해 보이는 비율이 36.4%에서 72.2%가 됐다(§3).</p>
+<p><b>갈아끼우기.</b> 같은 요소에서 방식만 바꾸자 제자리 25.2%, 재로드 59.6%였다(§6).</p>
+<p><b>patch 입력.</b> 유효 12 case에서 세 조건을 비교했다.</p>
+<ul>
+<li>입력을 전혀 쓰지 않는 범용 키트(흔한 전역 stub, 광고 큐 실행, 벽·잠금 해제, 빈 광고 자리 접기, 링크 이동 보장)는 9건을 고쳐서 입력 기반의 8건보다 많았다. 그러나 25개 사이트 중 9곳에서 새 외부 host가 생겼다. 그중 5곳은 광고 동기화(pubmatic, mobilefuse 등)였다. 광고 큐(googletag.cmd, pbjs.que)를 실행하자 광고 코드가 깨어나 쿠키 동기화를 시작한 것이다.</li>
+<li>입력 기반 patch는 새 host가 4곳이었고, 그중 실제 추적은 1곳이었다. 그 1곳은 기각했다.</li>
+<li>재patch 신호를 더하자 7건이 8건이 됐다.</li>
+</ul>
+<p>그래서 범용 키트는 먼저 쓰되, 큐 실행처럼 광고를 깨울 수 있는 부분은 입력에서 필요성이 확인될 때만 켠다.</p>
+<p><b>누출 보강.</b> 같은 시각·같은 97개 사이트에서 iframe 누출 보강을 켜고 껐다. 누출 사이트가 32.0%에서 14.4%로 줄었고, 동작하는 요소는 50.6%에서 48.1%로 조금 줄었다.</p>
+<p><b>판정 기준 자체.</b> 링크 판정을 "새 페이지 load 완료"에서 "이동 시작"으로 바꾸자 차단 시 죽은 링크가 6.7%에서 0.8%로 줄었다. 기존 기능 breakage 상당수는 느린 load를 실패로 센 측정 오류였다. 다른 모든 수치는 이 수정 뒤에 다시 계산했다.</p>
+<p><b>아직 하지 않은 ablation.</b> patch 입력 항목을 하나씩 빼는 실험, 가림막을 넣는 시점을 바꾸는 실험, 감시 신호 조합별로 patch를 부르는 기준(operating point)을 정하는 실험.</p>
+</div></section>
+
+<section class="band" id="q10"><div class="in">
+<h2>10. 전체 실시간 ATR 파이프라인</h2>
+<p><b>요청 판정(0 ms).</b> 사용자가 사이트를 열면 모든 요청을 filter list로 판정한다. block rule에 걸린 것은 ATS다. exception rule에 걸린 곳은 breakage 위치 힌트로 기록한다.</p>
+<p><b>무력화 실행.</b> ATS 코드(스크립트, 스타일, iframe)는 쿠키와 Referer 없이 받아 실행하고, 나머지 ATS 요청에는 가짜 응답을 준다. ATS iframe 안에서 나가는 요청도 ATS로 본다. 이 단계만으로 깨진 사이트의 64.9%가 사라진다.</p>
+<p><b>가림막.</b> load 1초 뒤, 사이트 규칙 캐시에 snapshot이 있는 요소 자리에는 가림막을 깐다. 처음 보는 사이트는 vendor 템플릿을 쓴다.</p>
+<p><b>감시.</b> 페이지 안의 감시가 남은 breakage를 찾는다(빈 화면, 벽, 죽은 클릭, 오류, 가짜 응답을 기다리는 코드). 감시 신호는 남은 breakage의 81.1%를 잡지만 정확도가 13.9%로 낮다. 그래서 감시 신호만으로 사용자에게 경고하지 않고, 가림막과 대기로 먼저 시간을 번다.</p>
+<p><b>대기.</b> 사용자가 고쳐지지 않은 요소를 누르면 클릭을 붙잡고 "준비 중"을 띄운다.</p>
+<p><b>patch와 검증.</b> 뒤에서는 범용 키트를 먼저 시도하고, 안 되면 §5의 입력으로 LLM patch를 만든다. patch는 숨긴 무력화 페이지에서 세 가지를 함께 검증한다: expect, 새 외부 요청이 없는지(egress diff), 본문이 줄지 않았는지.</p>
+<p><b>갈아끼우기.</b> 통과하면 handler 계열은 제자리에서 바꾸고 잡아 둔 클릭을 다시 보낸다. 요소가 없던 계열은 조용히 재로드한다.</p>
+<p><b>재patch와 실패 처리.</b> 실패하면 검증 결과의 세부, egress diff, vanilla와의 요청 차이를 넣어 최대 두 번 다시 만든다. 그래도 안 되면 이번만 ATS를 허용할지 묻거나 알리고 보고한다.</p>
+<p><b>피드백.</b> 검증된 patch와 가림막 snapshot은 사이트 규칙 캐시에 저장한다. 다음 방문에서는 판정·무력화·가림막 단계에서 0 ms로 적용된다.</p>
+</div></section>
+
+<section class="band alt" id="audit"><div class="in">
+<h2>질문별 답변 점검</h2>
+<p><b>답했고 수치로 뒷받침한 것.</b></p>
+<ul>
+<li>판정 방식과 exception의 역할(2)</li>
+<li>가림막 만드는 법(3)</li>
+<li>방법별 은폐율(4)</li>
+<li>사용자가 먼저 쓸 때의 네 가지 대응(7)</li>
+<li>단계별 시간(8)</li>
+<li>파이프라인(10)</li>
+</ul>
+<p><b>답했지만 근거가 약한 것.</b></p>
+<ul>
+<li>patch 입력(5): 입력 항목별 ablation이 없다.</li>
+<li>patch 효과(6): 유효 case가 12건뿐이고, 작성자가 같은 세션의 Claude다.</li>
+<li>최선·ablation(9): 입력·시점·operating point ablation이 남았다.</li>
+<li>실시간성(1): 단계별 시간만 재고 전 과정을 한 번에 돌리지 않았다. LLM 지연도 재지 못했다.</li>
+</ul>
+<p><b>보강이 필요한 측정.</b></p>
+<ul>
+<li>가림막을 얹은 사이트 단위 은폐율을 스크린샷으로 확인하는 것</li>
+<li>사용자 반응(대기와 재로드를 얼마나 받아들이는지)</li>
+</ul>
+<p>다음 실험은 이 약한 칸을 순서대로 메운다: API를 쓴 입력 항목별 ablation, 전 과정을 한 방문에서 돌리는 end-to-end 실행, 스크린샷 기반 은폐 판정.</p>
+<p class="mut">재현 자료: <code>reports/pilot_1218/</code>(파일럿 결과, patch 원문, 판단 근거), <code>reports/ats_v4_interim/summary_07.md</code>(사이트 단위 수치), <code>ats_trace/</code>의 분석 스크립트. 이전 판(표 중심 중간 보고 2)과 중간 보고 1은 git 기록에 있다.</p>
 </div></section>
 </body>
 </html>
