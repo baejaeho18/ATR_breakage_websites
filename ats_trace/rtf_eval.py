@@ -16,6 +16,8 @@ import numpy as np
 from PIL import Image
 
 D, RV4, SV4, CU, OUT = sys.argv[1:6]
+XR, XM = (sys.argv[6], sys.argv[7]) if len(sys.argv) > 7 else ('runs', 'rtf')  # candidate run dir and mode
+XS = XR.replace('runs', 'shots')
 S = json.load(open(os.path.join(D, 'sample.json')))
 grp = {(r['site'], r['sig']): r['grp'] for r in json.load(open(CU))}
 SIGS = ['V_blank', 'V_layout', 'C_content', 'M_images', 'M_embeds', 'M_media', 'V_fonts', 'L_placeholder', 'V_pixels']
@@ -71,7 +73,7 @@ rows = []
 for kind in ('broken', 'control'):
     for site in S[kind]:
         f = site + '.json.gz'
-        V1, V2, B, X = load(f'{D}/runs/cdp/{f}'), load(f'{D}/runs2/cdp/{f}'), load(f'{D}/runs/block/{f}'), load(f'{D}/runs/rtf/{f}')
+        V1, V2, B, X = load(f'{D}/runs/cdp/{f}'), load(f'{D}/runs2/cdp/{f}'), load(f'{D}/runs/block/{f}'), load(f'{D}/{XR}/{XM}/{f}')
         Bo = load(f'{RV4}/block/{f}')
         r = {'site': site, 'kind': kind, 'ok': False}
         rows.append(r)
@@ -81,18 +83,18 @@ for kind in ('broken', 'control'):
         if not all((u1, u2, b, x)):
             continue
         i1, i2 = img(f'{D}/shots/cdp/{site}.jpg'), img(f'{D}/shots2/cdp/{site}.jpg')
-        ib, ix = img(f'{D}/shots/block/{site}.jpg'), img(f'{D}/shots/rtf/{site}.jpg')
+        ib, ix = img(f'{D}/shots/block/{site}.jpg'), img(f'{D}/{XS}/{XM}/{site}.jpg')
         bh = blocked_hosts(B)
         fb = fires(u1, u2, b, i1, i2, ib, bh)
         fx = fires(u1, u2, x, i1, i2, ix, bh)
         fo = None
         if ok(Bo) and st(Bo):
             fo = fires(u1, u2, st(Bo), i1, i2, img(f'{SV4}/block/{site}.jpg'), bh)
-        r.update(ok=True, fb=fb, fx=fx, fo=fo, rtf=X.get('rtf'), load_ms=(X.get('nav') or {}).get('load_ms'))
+        r.update(ok=True, fb=fb, fx=fx, fo=fo, rtf=X.get('rtf'), rtfs=X.get('rtfs'), load_ms=(X.get('nav') or {}).get('load_ms'))
 
 P = lambda a, b: f'{a} / {b} ({100 * a / b:.1f}%)' if b else f'{a} / 0'
 okr = [r for r in rows if r['ok']]
-L = ['# Real-time facade (no earlier visit): case-level results', '']
+L = [f'# Real-time facade (no earlier visit): case-level results ({XR}/{XM})', '']
 L.append(f"Sites: broken sample {len(S['broken'])}, control {len(S['control'])}; all four visits loaded: broken {sum(1 for r in okr if r['kind']=='broken')}, control {sum(1 for r in okr if r['kind']=='control')}.")
 L.append('')
 cases = [(r, s) for r in okr for s, v in r['fb'].items() if v]
@@ -121,7 +123,7 @@ for g in ['A1', 'A2', 'B', 'C', 'E', 'new']:
         L.append(f"| {g} | {len(cs)} | {P(sum(1 for r, s in cs if not r['fx'].get(s, True)), len(cs))} |")
 L.append('')
 # acted on
-act = lambda r: (r['rtf'] or {}).get('boxes', 0) + (r['rtf'] or {}).get('lazy', 0) > 0
+act = lambda r: (r['rtf'] or {}).get('boxes', 0) + (r['rtf'] or {}).get('lazy', 0) + len((r.get('rtfs') or {}).get('inserted') or []) > 0
 for kind in ('broken', 'control'):
     k = [r for r in okr if r['kind'] == kind]
     L.append(f"{kind}: rtf found a hole {P(sum(1 for r in k if (r['rtf'] or {}).get('holes', 0) > 0), len(k))}; acted (box or lazy content) {P(sum(1 for r in k if act(r)), len(k))}")
@@ -158,6 +160,44 @@ L.append(f"Stand-ins inserted: boxes {sum(boxes)} ({', '.join(f'{k} {v}' for k, 
 L.append(f"Time to build all stand-ins in the page: median {q(ms,50):.1f} ms (p90 {q(ms,90):.1f}, max {max(ms):.1f}); round trip from the crawler median {q(wall,50):.0f} ms; inserted at load + {q(at,50):.0f} ms (median).")
 gp = collections.Counter((r['rtf'] or {}).get('replay', {}).get('gpt', 0) > 0 for r in okr)
 L.append(f"Queued ATS calls replayed against the recorder (googletag.cmd) on {gp[True]} / {len(okr)} sites.")
+rs = [r.get('rtfs') for r in okr if r.get('rtfs')]
+if rs:
+    ins = [len(x.get('inserted') or []) for x in rs]
+    sl = [x['shadow_load_ms'] for x in rs if x.get('shadow_load_ms')]
+    mm = [x['ms'] for x in rs if 'ms' in x]; at = [x['at_ms'] - (r['load_ms'] or 0) for r in okr for x in [r.get('rtfs')] if x and 'at_ms' in x]
+    L.append(f"Shadow page: loaded within the cap on {len(sl)} / {len(rs)} sites (median {q(sl,50):.0f} ms from visit start); elements missing in the user's page (top-level) median {q([x.get('missing',0) for x in rs],50):.0f}; image stand-ins inserted {sum(ins)} on {sum(1 for i in ins if i)} sites; time from shadow ready to all images in place median {q(mm,50):.0f} ms (p90 {q(mm,90):.0f}); images in place at user load + {q(at,50):.0f} ms (median).")
 open(OUT, 'w').write('\n'.join(L) + '\n')
 json.dump(rows, open(OUT.replace('.md', '_rows.json'), 'w'))
 print('\n'.join(L))
+
+# ---- visual check (DOM signals cannot see an image stand-in: it has no text, no <img>, no
+# element key of the original). First-screen screenshots, 96x64 grey, ad cells of the vanilla
+# grids masked; closer = mean pixel difference to the nearer vanilla visit drops.
+V = ['', f'## Visual check, first screen ({XR}/{XM})', '']
+rowsv = []
+for r in okr:
+    if r['kind'] != 'broken' or not any(r['fb'].values()):
+        continue
+    s = r['site']
+    i1, i2 = img(f'{D}/shots/cdp/{s}.jpg'), img(f'{D}/shots2/cdp/{s}.jpg')
+    ib, ix = img(f'{D}/shots/block/{s}.jpg'), img(f'{D}/{XS}/{XM}/{s}.jpg')
+    if any(v is None for v in (i1, i2, ib, ix)):
+        continue
+    V1 = load(f'{D}/runs/cdp/{s}.json.gz'); V2 = load(f'{D}/runs2/cdp/{s}.json.gz')
+    g1, g2 = st(V1).get('grid'), st(V2).get('grid')
+    cells = ad_mask(g1, g2) if g1 and g2 else None
+    if cells is not None and len(cells) < 20:
+        cells = None
+    n = pixel_diff(i1, i2, cells); db = min(pixel_diff(i1, ib, cells), pixel_diff(i2, ib, cells)); dx = min(pixel_diff(i1, ix, cells), pixel_diff(i2, ix, cells))
+    acted = act(r)
+    rowsv.append((s, n, db, dx, acted))
+thr = lambda n: max(6.0, 2.5 * n)
+for lab, rr in (('all broken sites with a case', rowsv), ('sites where the stand-in acted', [x for x in rowsv if x[4]])):
+    k = len(rr)
+    if not k:
+        continue
+    closer = sum(1 for x in rr if x[3] < x[2] - 1.0); farther = sum(1 for x in rr if x[3] > x[2] + 1.0)
+    pb = sum(1 for x in rr if x[2] < thr(x[1])); px = sum(1 for x in rr if x[3] < thr(x[1]))
+    V.append(f"{lab}: {k} sites; first screen like vanilla (within noise): block {P(pb, k)}, with stand-ins {P(px, k)}; closer to vanilla {P(closer, k)}, farther {P(farther, k)}; median distance block {float(np.median([x[2] for x in rr])):.1f} -> {float(np.median([x[3] for x in rr])):.1f} (vanilla vs vanilla {float(np.median([x[1] for x in rr])):.1f})")
+open(OUT, 'a').write('\n'.join(V) + '\n')
+print('\n'.join(V))

@@ -1,0 +1,886 @@
+[
+ {
+  "site": "ns.nl",
+  "sig": "V_layout",
+  "pat": "P3",
+  "grp": "A1",
+  "first": "settle",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": false,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-ats",
+  "why": "consent dialog removed"
+ },
+ {
+  "site": "cybermania.ws",
+  "sig": "V_pixels",
+  "pat": "P3",
+  "grp": "A1",
+  "first": "settle",
+  "res": {
+   "fixed": true,
+   "stub": true,
+   "late": false,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "R",
+  "why": "ad-block wall (mis-grouped: C)"
+ },
+ {
+  "site": "cnxx.me",
+  "sig": "V_layout",
+  "pat": "P3",
+  "grp": "A1",
+  "first": "settle",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": false,
+   "shadow": false
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-ats",
+  "why": "ads removed; rotating video list"
+ },
+ {
+  "site": "mundoprimaria.com",
+  "sig": "V_pixels",
+  "pat": "P3",
+  "grp": "A1",
+  "first": "settle",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-ats",
+  "why": "ad space collapsed, content intact"
+ },
+ {
+  "site": "983thesnake.com",
+  "sig": "V_layout",
+  "pat": "P3",
+  "grp": "A1",
+  "first": "settle",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": false,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-ats",
+  "why": "newsletter popup and ads removed"
+ },
+ {
+  "site": "kcci.com",
+  "sig": "V_layout",
+  "pat": "P3",
+  "grp": "A1",
+  "first": "scrolled",
+  "res": {
+   "fixed": true,
+   "stub": true,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-noise",
+  "why": "no difference"
+ },
+ {
+  "site": "berkley-fishing.com",
+  "sig": "V_pixels",
+  "pat": "P3",
+  "grp": "A1",
+  "first": "settle",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-ats",
+  "why": "marketing popup removed"
+ },
+ {
+  "site": "mykhel.com",
+  "sig": "V_layout",
+  "pat": "P3",
+  "grp": "A1",
+  "first": "settle",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": false,
+   "shadow": false
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-noise",
+  "why": "no difference (screenshot)"
+ },
+ {
+  "site": "sinarharian.com.my",
+  "sig": "C_content",
+  "pat": "P6",
+  "grp": "A2",
+  "first": "settle",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": false,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "R",
+  "why": "page lost 263 of 364 text lines, height 11951->2843: article lists missing"
+ },
+ {
+  "site": "aruba.it",
+  "sig": "M_images",
+  "pat": "P17",
+  "grp": "A2",
+  "first": "load",
+  "res": {
+   "fixed": true,
+   "stub": false,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-ats",
+  "why": "cookie banner removed"
+ },
+ {
+  "site": "edinburghlive.co.uk",
+  "sig": "M_embeds",
+  "pat": "P17",
+  "grp": "A2",
+  "first": "scrolled",
+  "res": {
+   "fixed": true,
+   "stub": true,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-noise",
+  "why": "no difference"
+ },
+ {
+  "site": "dailyherald.com",
+  "sig": "C_content",
+  "pat": "P6",
+  "grp": "A2",
+  "first": "load",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": false,
+   "shadow": false
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "R",
+  "why": "\"Recommended for you\" section (sophi.io) missing"
+ },
+ {
+  "site": "komonews.com",
+  "sig": "F_func",
+  "pat": "P6",
+  "grp": "A2",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": false,
+   "shadow": false
+  },
+  "n_el": 3,
+  "weak": false,
+  "verdict": "R",
+  "why": "DeeperDive Q&A widget missing"
+ },
+ {
+  "site": "myfox28columbus.com",
+  "sig": "M_embeds",
+  "pat": "P17",
+  "grp": "A2",
+  "first": "load",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": false,
+   "shadow": false
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "R",
+  "why": "ad-block wall + scroll lock (mis-grouped: C)"
+ },
+ {
+  "site": "ktvl.com",
+  "sig": "C_content",
+  "pat": "P6",
+  "grp": "A2",
+  "first": "load",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": false,
+   "shadow": false
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-noise",
+  "why": "no difference (screenshot)"
+ },
+ {
+  "site": "pomponik.pl",
+  "sig": "L_placeholder",
+  "pat": "P6",
+  "grp": "A2",
+  "first": "load",
+  "res": {
+   "fixed": false,
+   "stub": true,
+   "late": false,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-ats",
+  "why": "pre-roll ad notice removed"
+ },
+ {
+  "site": "vietjetair.com",
+  "sig": "F_func",
+  "pat": "P5",
+  "grp": "B",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 2,
+  "weak": true,
+  "verdict": "R",
+  "why": "116 of 135 text lines missing (site sections); label target was a body class (mis-grouped: A2)"
+ },
+ {
+  "site": "deadspin.com",
+  "sig": "F_func",
+  "pat": "P7",
+  "grp": "B",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": false,
+   "shadow": false
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-ats",
+  "why": "body class set by comment widget tag"
+ },
+ {
+  "site": "4029tv.com",
+  "sig": "F_func",
+  "pat": "P5",
+  "grp": "B",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": false,
+   "shadow": false
+  },
+  "n_el": 6,
+  "weak": true,
+  "verdict": "N-ats",
+  "why": "ad player (mixpo) elements"
+ },
+ {
+  "site": "animestore.docomo.ne.jp",
+  "sig": "F_func",
+  "pat": "P5",
+  "grp": "B",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": true,
+  "verdict": "N-ats",
+  "why": "click tracker on body"
+ },
+ {
+  "site": "phoenixnewtimes.com",
+  "sig": "F_func",
+  "pat": "P8",
+  "grp": "B",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": false,
+   "shadow": false
+  },
+  "n_el": 2,
+  "weak": false,
+  "verdict": "N-ats",
+  "why": "marketing overlay (sailthru)"
+ },
+ {
+  "site": "telehit.com",
+  "sig": "F_func",
+  "pat": "P7",
+  "grp": "B",
+  "first": "interaction",
+  "res": {
+   "fixed": true,
+   "stub": true,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 2,
+  "weak": false,
+  "verdict": "U",
+  "why": "jw-video element missing, no visible difference"
+ },
+ {
+  "site": "picrew.me",
+  "sig": "F_func",
+  "pat": "P7",
+  "grp": "B",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-ats",
+  "why": "adsense click handler; ad video"
+ },
+ {
+  "site": "kentlive.news",
+  "sig": "F_func",
+  "pat": "P5",
+  "grp": "B",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": true,
+  "verdict": "N-noise",
+  "why": "no difference"
+ },
+ {
+  "site": "planetf1.com",
+  "sig": "G_gate",
+  "pat": "P19",
+  "grp": "C",
+  "first": "load",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": false,
+   "shadow": false
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "R",
+  "why": "ad-block wall"
+ },
+ {
+  "site": "680thefan.com",
+  "sig": "G_gate",
+  "pat": "P19",
+  "grp": "C",
+  "first": "load",
+  "res": {
+   "fixed": false,
+   "stub": true,
+   "late": false,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "R",
+  "why": "ad-block wall"
+ },
+ {
+  "site": "ge-map-overlays.appspot.com",
+  "sig": "G_gate",
+  "pat": "P19",
+  "grp": "C",
+  "first": "settle",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "R",
+  "why": "ad-block wall"
+ },
+ {
+  "site": "mad4wheels.com",
+  "sig": "G_gate",
+  "pat": "P19",
+  "grp": "C",
+  "first": "load",
+  "res": {
+   "fixed": false,
+   "stub": true,
+   "late": false,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "R",
+  "why": "ad-block wall"
+ },
+ {
+  "site": "kinsfarmmarket.com",
+  "sig": "G_gate",
+  "pat": "P1",
+  "grp": "C",
+  "first": "settle",
+  "res": {
+   "fixed": true,
+   "stub": true,
+   "late": false,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "R",
+  "why": "page hidden (0 text lines)"
+ },
+ {
+  "site": "dumpert.nl",
+  "sig": "G_gate",
+  "pat": "P19",
+  "grp": "C",
+  "first": "settle",
+  "res": {
+   "fixed": true,
+   "stub": false,
+   "late": false,
+   "shadow": false
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "R",
+  "why": "ad-block wall"
+ },
+ {
+  "site": "fortune.com",
+  "sig": "G_gate",
+  "pat": "P19",
+  "grp": "C",
+  "first": "settle",
+  "res": {
+   "fixed": false,
+   "stub": true,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "R",
+  "why": "ad-block wall"
+ },
+ {
+  "site": "onepiecelabs.tonuriaz.info",
+  "sig": "G_gate",
+  "pat": "P19",
+  "grp": "C",
+  "first": "load",
+  "res": {
+   "fixed": true,
+   "stub": true,
+   "late": false,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "R",
+  "why": "ad-block wall"
+ },
+ {
+  "site": "news4jax.com",
+  "sig": "F_func",
+  "pat": "P12",
+  "grp": "D",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 2,
+  "weak": false,
+  "verdict": "N-noise",
+  "why": "timestamps; fixed ad"
+ },
+ {
+  "site": "mynbc15.com",
+  "sig": "F_func",
+  "pat": "P12",
+  "grp": "D",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-noise",
+  "why": "sponsored links + rotating headlines"
+ },
+ {
+  "site": "ktxs.com",
+  "sig": "F_func",
+  "pat": "P12",
+  "grp": "D",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-noise",
+  "why": "same platform as #33"
+ },
+ {
+  "site": "wsls.com",
+  "sig": "F_func",
+  "pat": "P12",
+  "grp": "D",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 2,
+  "weak": false,
+  "verdict": "N-noise",
+  "why": "timestamps"
+ },
+ {
+  "site": "laleggepertutti.it",
+  "sig": "F_func",
+  "pat": "P12",
+  "grp": "D",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-ats",
+  "why": "sponsored search links"
+ },
+ {
+  "site": "popads.net",
+  "sig": "F_func",
+  "pat": "P10",
+  "grp": "D",
+  "first": "interaction",
+  "res": {
+   "fixed": true,
+   "stub": false,
+   "late": false,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "U",
+  "why": "visit error"
+ },
+ {
+  "site": "ht-instruments.de",
+  "sig": "F_func",
+  "pat": "P12",
+  "grp": "D",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": true,
+   "late": false,
+   "shadow": false
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "U",
+  "why": "visit missing"
+ },
+ {
+  "site": "webcamera.pl",
+  "sig": "F_func",
+  "pat": "P12",
+  "grp": "D",
+  "first": "interaction",
+  "res": {
+   "fixed": true,
+   "stub": false,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-noise",
+  "why": "no difference"
+ },
+ {
+  "site": "strp2p.com",
+  "sig": "P_perf",
+  "pat": "P18",
+  "grp": "E",
+  "first": "load",
+  "res": {
+   "fixed": true,
+   "stub": true,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-noise",
+  "why": "player page, no content in either"
+ },
+ {
+  "site": "findernet.com",
+  "sig": "P_perf",
+  "pat": "P18",
+  "grp": "E",
+  "first": "load",
+  "res": {
+   "fixed": true,
+   "stub": true,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-ats",
+  "why": "cookie banner removed"
+ },
+ {
+  "site": "ds.163.com",
+  "sig": "P_perf",
+  "pat": "P18",
+  "grp": "E",
+  "first": "load",
+  "res": {
+   "fixed": false,
+   "stub": true,
+   "late": false,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "R",
+  "why": "blank page (first-party CDN host blocked)"
+ },
+ {
+  "site": "herculesstands.com",
+  "sig": "P_perf",
+  "pat": "P18",
+  "grp": "E",
+  "first": "settle",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": false,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "U",
+  "why": "page height differs, nothing visible either way"
+ },
+ {
+  "site": "funker530.com",
+  "sig": "P_perf",
+  "pat": "P18",
+  "grp": "E",
+  "first": "load",
+  "res": {
+   "fixed": true,
+   "stub": true,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-noise",
+  "why": "no difference"
+ },
+ {
+  "site": "upns.pro",
+  "sig": "P_perf",
+  "pat": "P18",
+  "grp": "E",
+  "first": "load",
+  "res": {
+   "fixed": true,
+   "stub": true,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-noise",
+  "why": "no difference"
+ },
+ {
+  "site": "animeshqip.uns.bio",
+  "sig": "P_perf",
+  "pat": "P18",
+  "grp": "E",
+  "first": "load",
+  "res": {
+   "fixed": true,
+   "stub": true,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-noise",
+  "why": "no difference"
+ },
+ {
+  "site": "apoteket.se",
+  "sig": "P_perf",
+  "pat": "P18",
+  "grp": "E",
+  "first": "load",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": false,
+   "shadow": false
+  },
+  "n_el": 1,
+  "weak": false,
+  "verdict": "N-noise",
+  "why": "no difference"
+ },
+ {
+  "site": "bearteach.com",
+  "sig": "F_func",
+  "pat": "P?",
+  "grp": "?",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": true,
+  "verdict": "N-noise",
+  "why": "body click, no difference"
+ },
+ {
+  "site": "twe.no",
+  "sig": "F_func",
+  "pat": "P?",
+  "grp": "?",
+  "first": "interaction",
+  "res": {
+   "fixed": true,
+   "stub": true,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": true,
+  "verdict": "U",
+  "why": "blank in both"
+ },
+ {
+  "site": "vibez.pl",
+  "sig": "F_func",
+  "pat": "P?",
+  "grp": "?",
+  "first": "interaction",
+  "res": {
+   "fixed": true,
+   "stub": true,
+   "late": true,
+   "shadow": true
+  },
+  "n_el": 1,
+  "weak": true,
+  "verdict": "N-noise",
+  "why": "no difference"
+ },
+ {
+  "site": "slideshare.net",
+  "sig": "F_func",
+  "pat": "P?",
+  "grp": "?",
+  "first": "interaction",
+  "res": {
+   "fixed": false,
+   "stub": false,
+   "late": true,
+   "shadow": false
+  },
+  "n_el": 2,
+  "weak": true,
+  "verdict": "U",
+  "why": "almost empty in both"
+ }
+]

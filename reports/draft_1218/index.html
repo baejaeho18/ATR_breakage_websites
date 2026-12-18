@@ -62,8 +62,247 @@ nav.scroll a{flex:none}
 </div></header>
 
 <nav class="scroll">
-<a href="#unit">세는 단위</a><a href="#p1">1 대상</a><a href="#p2">2 판정</a><a href="#p3">3 유형</a><a href="#p4">4 페이지 전체</a><a href="#p5">5 가림막</a><a href="#p6">6 사용 시도</a><a href="#p7">7 실제 수행</a><a href="#p8">8 patch·ablation</a><a href="#p9">9 확장 vs 계측</a><a href="#p10">10 확인 방법</a><a href="#left">남은 것</a>
+<a href="#n0"><b>밤 추가</b></a><a href="#n1">N1 판정</a><a href="#n2">N2 페이지 전체</a><a href="#n3">N3 실시간 가림막</a><a href="#n4">N4 재로드</a><a href="#n5">N5 모수</a><a href="#n6">N6 LLM 입력</a><a href="#unit">세는 단위</a><a href="#p1">1 대상</a><a href="#p2">2 판정</a><a href="#p3">3 유형</a><a href="#p4">4 페이지 전체</a><a href="#p5">5 가림막</a><a href="#p6">6 사용 시도</a><a href="#p7">7 실제 수행</a><a href="#p8">8 patch·ablation</a><a href="#p9">9 확장 vs 계측</a><a href="#p10">10 확인 방법</a><a href="#left">남은 것</a>
 </nav>
+<section class="band" id="n0"><div class="in">
+<h2>12/18 밤 추가: 보내 주신 수정 초안에 대한 답</h2>
+<p>이 절이 이 문서의 최신 내용이다. 아래 1~10절은 오후에 쓴 것이고, 그중 5절(가림막)은 사전 방문의 사본을 쓰는 방식이라 실시간 도구에는 맞지 않는다. 실시간 가림막은 이 절의 <a href="#n3">N3</a>로 대체한다.</p>
+<div class="box warn"><p><b>먼저 고칠 사실.</b></p>
+<ul>
+<li><b>4,332개:</b> breakage가 보고된 사이트가 아니라 실시간 평가 집합 전체다. 그중 차단했을 때 깨진 사이트가 1,525개(35.2%)다.</li>
+<li><b>4.7 s:</b> 측정에 없는 숫자다. 페이지 로드 시간 중앙값은 차단하지 않은 페이지 7.4 s, 차단한 페이지 4.0 s다. 2.8 s는 필터 엔진을 브라우저에 올리는 시간이다.</li>
+<li><b>잠복 980건:</b> 스크롤 379건과 조작 601건의 합이다. "잠복 중 2번·4번 유형 492건"은 조작 601건 안에서 센 숫자라, 980건의 50.1%라고 쓰면 안 된다. 601건 중 492건(81.9%)이 맞다.</li>
+<li><b>실패 원인:</b> 오후에는 확인하지 않은 원인이었다. 오늘 밤 직접 확인한 결과는 <a href="#n2">N2</a>에 있다. 광고 차단 감지 코드가 미끼 광고 요청의 응답을 검사하는 경우가 15건으로 가장 많았고, 미끼 응답을 고친 뒤 11건이 풀렸다.</li>
+<li><b>5-fold:</b> 5-fold로 잰 적이 없다. 템플릿을 만들 때 본 사이트(43.3%)와 처음 보는 사이트(40.2%)를 나눈 한 번의 비교다.</li>
+</ul></div>
+</div></section>
+
+<section class="band alt" id="n1"><div class="in">
+<h2>N1. breakage 판정: 직접 보고 다시 판정했다</h2>
+<p>신호만으로 나눈 판정이 얼마나 맞는지 보려고, 2,738건에서 묶음마다 8건씩(설명 없는 묶음은 4건) 무작위로 52건을 뽑았다. 같은 시각에 차단 없이 한 번, 차단해서 한 번 다시 열고 다음을 비교했다.</p>
+<ul>
+<li>페이지 전체 스크린샷</li>
+<li>보이는 본문 텍스트</li>
+<li>iframe</li>
+<li>깨진 이미지</li>
+<li>화면을 덮는 고정 요소</li>
+<li>페이지 높이</li>
+<li>클릭 대상과 그 클릭을 처리하는 스크립트</li>
+</ul>
+<p>판정은 네 가지로 나눴다.</p>
+<ul>
+<li><b>R:</b> 실제 breakage다. 비-ATS 내용이나 기능이 사라졌거나 페이지가 막혔다.</li>
+<li><b>N-ats:</b> 사라진 것이 ATS 자신의 UI뿐이다. 광고, 동의창, 마케팅 팝업, 광고 플레이어, 추적 핸들러가 여기에 든다.</li>
+<li><b>N-noise:</b> 차이가 없거나, 시각 표시나 순환 콘텐츠만 다르다.</li>
+<li><b>U:</b> 판정할 수 없다.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th>묶음</th><th>표본</th><th>R 실제</th><th>N-ats</th><th>N-noise</th><th>U</th><th>판정 가능 중 실제</th></tr></thead><tbody>
+<tr><td>A1 ATS 자체가 콘텐츠</td><td class=n>8</td><td class=n>1</td><td class=n>5</td><td class=n>2</td><td class=n>0</td><td class=n>1 / 8 (12.5%)</td></tr>
+<tr><td>A2 ATS가 비-ATS 콘텐츠 운반</td><td class=n>8</td><td class=n>4</td><td class=n>2</td><td class=n>2</td><td class=n>0</td><td class=n>4 / 8 (50.0%)</td></tr>
+<tr><td>B 사이트 코드가 ATS 의존</td><td class=n>8</td><td class=n>1</td><td class=n>5</td><td class=n>1</td><td class=n>1</td><td class=n>1 / 7 (14.3%)</td></tr>
+<tr><td>C ATS가 페이지 통제</td><td class=n>8</td><td class=n>8</td><td class=n>0</td><td class=n>0</td><td class=n>0</td><td class=n>8 / 8 (100.0%)</td></tr>
+<tr><td>D 조작이 추적 코드 경유</td><td class=n>8</td><td class=n>0</td><td class=n>1</td><td class=n>5</td><td class=n>2</td><td class=n>0 / 6 (0.0%)</td></tr>
+<tr><td>E 부수 효과(느림 등)</td><td class=n>8</td><td class=n>1</td><td class=n>1</td><td class=n>5</td><td class=n>1</td><td class=n>1 / 7 (14.3%)</td></tr>
+<tr><td>? 근거 없음</td><td class=n>4</td><td class=n>0</td><td class=n>0</td><td class=n>2</td><td class=n>2</td><td class=n>0 / 2 (0.0%)</td></tr>
+<tr class=hl><td><b>전체</b></td><td class=n>52</td><td class=n>15</td><td class=n>14</td><td class=n>17</td><td class=n>6</td><td class=n><b>15 / 46 (32.6%)</b></td></tr></tbody></table></div>
+<p>실제 breakage 15건의 내역입니다.</p><ul><li>광고 차단 감지 벽: 9건. 그중 2건은 A 묶음으로 잘못 분류됐습니다.</li><li>페이지 숨김·빈 화면: 2건.</li><li>본문 대량 소실: 2건. sinarharian은 364줄 중 263줄, vietjetair는 135줄 중 116줄이 사라졌습니다.</li><li>사이트 위젯 소실: 2건. dailyherald의 추천 기사, komonews의 질의응답 위젯입니다.</li></ul>
+<p class="note"><b>해설: 왜 ATS 기능과 정상 기능을 혼동했나.</b> 원인은 두 가지다. 둘 다 신호를 거칠게 정의한 탓이다.</p>
+<ul class="note">
+<li><b>모습 비교:</b> 라벨은 "vanilla 두 번이 일치하고 차단 페이지가 다르면 breakage"였다. 그래서 동의창, 광고, 뉴스레터 팝업이 사라진 것도 레이아웃·픽셀 차이로 잡혔다. 사용자에게는 좋아진 변화다.</li>
+<li><b>클릭 확인:</b> 클릭 신호가 <code>body</code>나 <code>html</code>, 슬라이더 컨테이너, 광고 플레이어 요소까지 눌렀다. 그 핸들러는 추적 스크립트가 붙인 것이었고(spot.im, mixpo, adsense, 클릭 추적), 차단하면 반응이 없는 것이 당연하다.</li>
+</ul>
+<p class="note">반대로 실제 breakage가 엉뚱한 묶음에 들어간 경우도 있었다. 광고 차단 감지 벽 2건이 A 묶음으로 분류됐고, 본문 116줄이 사라진 vietjetair는 B 묶음으로 분류됐다.</p>
+<p class="note"><b>해설: 어떻게 분별하나. LLM이 필요한가.</b> 판정 자체에는 LLM이 필요 없다. 같은 표본으로 다시 설계한 규칙은 셋이다. 모두 사용자 페이지와 비교 페이지의 보이는 텍스트와 고정 요소만 쓴다.</p>
+<ol class="note">
+<li><b>벽:</b> 차단한 페이지에만 있는 텍스트나 고정 요소가 광고 차단을 언급한다.</li>
+<li><b>숨김:</b> 비교 페이지에는 텍스트가 10줄 넘게 있는데, 차단한 페이지에는 텍스트가 한 줄도 없다.</li>
+<li><b>내용 소실:</b> 보이는 텍스트가 15줄 이상이면서 10% 이상 사라졌다. 이때 ATS UI 문구와 저절로 바뀌는 줄은 미리 뺀다. ATS UI 문구는 쿠키, 동의, 스폰서, 광고, 뉴스레터이고, 저절로 바뀌는 줄은 시각 표시와 플레이어 카운터다.</li>
+</ol>
+<p class="note">레이아웃 격자, 픽셀, <code>body</code>·<code>html</code> 클릭, 추적 핸들러, 페인트 시각은 단독으로는 breakage로 세지 않는다.</p>
+<p class="note">판정할 수 있었던 40건에서 규칙의 정밀도는 12/13(92.3%), 재현율은 12/14(85.7%)였다. 지금 라벨의 정밀도는 같은 40건에서 14/40(35.0%)이다. 다만 규칙을 만든 표본으로 잰 값이라 낙관적이다. 새 표본으로 다시 재야 한다.</p>
+<p class="note">위 규칙 1·2(벽, 숨김)는 차단한 페이지 하나만 보고도 판단할 수 있다. 규칙 3(내용 소실)은 비교 상대가 있어야 하는데, 실제 도구에는 vanilla 방문도 숨긴 비교 페이지도 없다. 그래서 실시간에는 내용 소실을 "무엇이 비었나"로 바꿔 본다. 쓰는 정보는 방문한 리소스, 실행 trace, 의존성, DOM-리소스 연결이다.</p>
+<ul class="note">
+<li>채울 스크립트가 차단된 컨테이너</li>
+<li>차단된 ATS를 참조하다 난 오류와 그 오류로 멈춘 사이트 코드</li>
+<li>로더가 막혀 <code>data-src</code>로만 남은 콘텐츠</li>
+<li>태그 매니저가 실어 나르려던 비-ATS 스크립트</li>
+</ul>
+<p class="note">무엇이 ATS UI인지도 trace로 가린다. 요소를 만든 스크립트(삽입 스택)나 핸들러를 붙인 스크립트의 호스트가 차단 목록에 있으면, 그것은 ATS UI이고 고칠 대상이 아니다. 오늘 쓴 vanilla 비교는 이 규칙들을 평가하는 정답지일 뿐, 도구의 입력이 아니다.</p>
+<p class="note">애매한 경우만 LLM에 묻는다. 예를 들어 사라진 위젯이 사이트 기능인지 광고인지 같은 경우다.</p>
+<p class="note"><b>숫자에 미치는 영향.</b> 묶음별 실제 비율을 그대로 곱하면, 2,738건 중 실제 breakage는 약 770건(28%)으로 추정된다. 다만 묶음마다 표본이 8건이라 범위가 넓다. 앞의 복구율은 모두 라벨 기준이므로, 새 규칙으로 라벨을 다시 만든 뒤 다시 계산해야 한다. 자료: <code>reports/draft_1218/adjudication.md</code>.</p>
+</div></section>
+
+<section class="band" id="n2"><div class="in">
+<h2>N2. 페이지 전체 장애: 두 방식의 구체적 동작과 실패 34건</h2>
+<h3>템플릿(stub): 페이지가 시작될 때 넣는 코드 세 개</h3>
+<ol>
+<li><b>가짜 API.</b> ATS가 정의하는 전역 이름 78개(<code>googletag</code>, <code>ga</code>, <code>fbq</code>, <code>adsbygoogle</code>, <code>dataLayer</code> …)마다 무엇이든 받아 주는 가짜 객체를 미리 만들어 둔다.
+<ul>
+<li>함수처럼 부르면 자기 자신을 돌려준다. 그래서 <code>googletag.pubads().refresh()</code> 같은 체인이 끊기지 않는다.</li>
+<li>인자 중 함수나 <code>callback</code>·<code>onload</code>·<code>then</code> 같은 키는 바로 실행해 준다. 사이트 코드가 "ATS가 준비되면 실행"하라고 맡긴 일이 멈추지 않게 하려는 것이다.</li>
+<li><code>dataLayer</code>나 <code>adsbygoogle</code> 같은 큐는 배열로 두되, 넣는 순간 콜백을 실행한다.</li>
+</ul></li>
+<li><b>동의 응답.</b> CMP API(<code>__tcfapi</code>, <code>__uspapi</code>, <code>__gpp</code>, <code>__cmp</code>)에는 "로드됨, 동의가 필요 없음"으로 답한다. 동의를 기다리며 숨겨 둔 내용이 풀린다.</li>
+<li><b>숨김 해제.</b> DOMContentLoaded 2.5 s 뒤, <code>async-hide</code>나 <code>anti-flicker</code> 같은 클래스와 <code>opacity:0</code>·<code>visibility:hidden</code>을 걷어 낸다. A/B 테스트 도구가 페이지를 숨겨 놓고 끝내 풀어 주지 못한 경우에 해당한다.</li>
+</ol>
+<p>차단된 스크립트 요청에는 빈 200 응답을 준다. 그래야 그 스크립트의 <code>onload</code>를 기다리는 사이트 코드가 계속 진행된다. 템플릿이 하는 일은 여기까지이고, 네트워크로는 아무것도 나가지 않는다.</p>
+<h3>무력화 실행(shadow): ATS 코드는 실행하되, 밖으로 나가는 것은 막는다</h3>
+<ul>
+<li><b>ATS 코드:</b> 차단 대상인 스크립트, 스타일시트, iframe 문서는 실제 파일을 받는다. 이때 요청에서 Cookie와 Referer 헤더를 지운다. 그래서 ATS 코드가 실제로 돌고, 전역 객체와 DOM이 원래대로 만들어진다.</li>
+<li><b>ATS가 보내는 요청:</b> 그 코드가 보내는 나머지 요청(fetch, XHR, 이미지 비콘, ping)은 브라우저 밖으로 나가지 않게 막는다. 대신 그 자리에서 가짜 응답을 준다. 빈 JSON <code>{}</code>, 1×1 GIF, 광고 요청에는 "광고 없음"을 뜻하는 빈 VAST를 준다. WebSocket은 끊는다.</li>
+<li><b>ATS iframe 안의 요청:</b> 규칙에 안 걸리고 새는 경우가 있었다. 그래서 iframe 계보로 묶는 옵션을 두었다. 새는 사이트가 32.0%에서 14.4%로 줄었다.</li>
+</ul>
+<h3>결과와 실패 34건</h3>
+<p>대상은 페이지 전체 장애 228건이다. 템플릿이 174건(76.3%), 무력화 실행이 189건(82.9%)을 복구했고, 둘 중 하나로 194건(85.1%)이 복구됐다. 실패한 34건(26개 사이트)은 세 화면(vanilla, 차단, 무력화)과 무력화 실행의 요청 기록을 하나씩 보고 원인을 판정했다.</p>
+<div class="scroll"><table>
+<thead><tr><th>원인 (직접 판정)</th><th>case</th><th>사이트</th></tr></thead>
+<tbody>
+<tr><td>광고 차단 감지 벽이 무력화 실행에서도 남음. 감지 코드가 미끼 광고 URL(<code>gpt.js</code>, <code>adsbygoogle.js</code>, <code>ad.doubleclick.net/favicon.ico?ad=300x250</code>)을 직접 요청하고 응답을 검사한다. 무력화 실행이 주는 <code>{}</code>나 1×1 이미지는 가짜로 들킨다</td><td class="n">15 (44.1%)</td><td>cricket365, golf365, planetf1, loverugbyleague, tennis365(같은 네트워크), dumpert, fmodpro, mixrootmod</td></tr>
+<tr><td>주차된 도메인. 페이지 자체가 광고 피드(GoDaddy 주차)라, 광고를 막으면 남는 것이 없다</td><td class="n">8 (23.5%)</td><td>acienciasgalilei, cutnet, docsach24, hqtv, ijubes, johnalwayssame, lewdsenpai, techypopat</td></tr>
+<tr><td>라벨 잡음. 차단 페이지가 vanilla와 같거나, 동의 바만 다르다</td><td class="n">10 (29.4%)</td><td>4029tv, wdsu, wyff4, filmizip, japannews, journaldunet, novy.tv, redbolivision(2), twe.no</td></tr>
+<tr><td>앱이 끝내 로드되지 않음(차단과 무력화 모두)</td><td class="n">1 (2.9%)</td><td>zonerai</td></tr>
+</tbody></table></div>
+<p><b>미끼 규칙을 추가했다.</b></p>
+<ul>
+<li>ATS 호스트의 .js 파일을 fetch나 XHR로 요청하면, 쿠키 없이 실제 파일을 준다.</li>
+<li>URL에 크기(예: 300x250)가 적힌 이미지 요청에는 그 크기의 투명 이미지를 준다.</li>
+</ul>
+<p>벽이 남은 8개 사이트에 다시 돌려 화면을 확인했다. 6개 사이트(15건 중 11건)에서 벽이 사라졌다. 이로써 페이지 전체 장애는 205/228(89.9%)이 복구된다.</p>
+<p>남은 23건 중 실제로 고쳐야 할 것은 5건이다. fmodpro·mixrootmod의 벽 4건과 zonerai 1건이다. 나머지 18건은 주차 도메인과 라벨 잡음이다.</p>
+<p class="note"><b>해설: 실패한 경우는 LLM을 써야 하나. 피드백 루틴이 필요한가.</b> 필요하다. 다만 순서가 있다. 실시간 도구는 다음 사다리를 같은 방문 안에서 밟는다.</p>
+<ol class="note">
+<li>템플릿, 또는 미끼 규칙을 포함한 무력화 실행을 적용한다. 0 ms이고 규칙으로 정해진다.</li>
+<li>사용자 페이지에서 벽 신호(N1의 규칙 1·2)를 다시 확인한다.</li>
+<li>벽이 남아 있으면 범용 벽 제거를 적용한다. 고정 덮개를 걷고 스크롤 잠금을 푼다. 오늘 실험에서 벽 6건은 입력 없이 이것만으로 모두 풀렸다.</li>
+<li>그래도 남으면 LLM에 넘긴다. 입력은 벽 요소를 DOM에 넣은 스크립트(삽입 스택), 그 스크립트가 보낸 미끼 요청과 우리가 준 응답, 벽을 띄운 조건문 주변 코드다. 출력은 그 검사를 통과시키는 응답이나 patch다.</li>
+<li>patch를 숨긴 shadow 페이지에서 검증한다. 벽이 사라지고 새 외부 도메인으로 요청이 나가지 않으면 적용한다.</li>
+</ol>
+<p class="note">이것이 피드백 루프다. LLM을 부르는 일은 전체 페이지 전체 장애 case의 약 2%(5/228)에만 남는다.</p>
+<p class="note"><b>해설: 일반화.</b> 템플릿은 개발 때 본 사이트 43.3%, 처음 보는 사이트 40.2%로 차이가 작았다. 미끼 규칙은 8개 사이트로 확인한 것이라 아직 일반성을 말할 수 없다. 새 case를 만날 때마다 템플릿을 보강하는 방식은 가능하다. 다만 보강한 템플릿은 다음 평가에서 처음 보는 사이트로 따로 재야 한다.</p>
+</div></section>
+
+<section class="band alt" id="n3"><div class="in">
+<h2>N3. 실시간 가림막: 이번 방문의 정보만으로 만들 수 있나</h2>
+<p>전제를 바로잡는다. 실시간 도구는 사전 방문의 사본을 가질 수 없다. 그래서 가림막은 지금 이 방문에서 관찰한 것만으로 만들어야 한다. 쓸 수 있는 것은 세 가지이고, 세 가지를 모두 구현해 시험했다.</p>
+<ol>
+<li><b>차단 요청 추적.</b> 차단된 URL을 src로 가진 DOM 노드(iframe, img, script)를 찾는다. 본문 안에 놓인 script의 부모는 그 스크립트가 채우려던 자리다.</li>
+<li><b>의존성 추적.</b> 사이트 코드가 ATS에 넘기려고 큐에 쌓아 둔 호출이 있다(<code>googletag.cmd</code>, <code>adsbygoogle</code>, <code>apstag</code>). 이 호출을 기록용 가짜 객체에 대고 다시 실행한다. ATS 코드는 실행하지 않는다. 이를 통해 <code>defineSlot('/…', [300,250], 'div-gpt-ad-…')</code>처럼 어느 div에 어떤 크기를 채우려 했는지 알아낸다.</li>
+<li><b>DOM 연결.</b> <code>ins.adsbygoogle</code>처럼 채워져야 할 컨테이너를 찾는다. 또 진짜 주소가 <code>data-src</code>·<code>data-srcset</code>·<code>data-bg</code>에 있는데 ATS가 실어 나르던 로더가 막혀 안 뜬 지연 로딩 이미지를 찾는다.</li>
+</ol>
+<p>빈자리에는 추적이 알려 준 크기의 중립 상자를 끼운다. 진짜 주소가 DOM에 있는 콘텐츠는 직접 띄운다. 여기에 더해, ATS 코드를 실행한 결과를 쓰는 변형도 만들었다. 숨겨 둔 shadow 페이지(무력화 실행)를 같은 URL로 동시에 열고, 사용자 페이지에는 없고 shadow 페이지에만 있는 요소를 찾아 그 렌더링 이미지를 같은 자리에 붙인다.</p>
+<p><b>실험.</b> 깨진 사이트 150개(A 묶음 case가 있는 사이트에서 무작위)와 대조군 50개(깨지지 않은 사이트)를 썼다. 각 사이트를 vanilla로 2번, 차단으로 1번, 가림막을 넣은 차단으로 1번 열었고, 가림막은 load 1초 뒤에 넣었다.</p>
+<p>평가는 두 가지로 했다.</p>
+<ul>
+<li><b>case 복구:</b> 같은 신호로 vanilla와 다시 비교했다.</li>
+<li><b>첫 화면 모습:</b> 광고 칸을 가린 픽셀 거리로 비교했다.</li>
+</ul>
+<p>우연 기준선도 쟀다. 조치 없이 예전 차단 방문으로 같은 case를 쟀을 때 통과하는 비율이다.</p>
+<div class="scroll"><table>
+<thead><tr><th>변형</th><th>무엇으로 만드나</th><th>case 복구</th><th>우연 기준선</th><th>새 breakage를 만든 사이트</th><th>첫 화면이 vanilla에 가까워짐 / 멀어짐</th><th>시간</th></tr></thead>
+<tbody>
+<tr><td>v1</td><td>차단 요청·큐 호출·DOM 연결로 크기 상자 + 지연 이미지 띄우기</td><td class="n">12 / 151 (7.9%)</td><td class="n">15 / 151 (9.9%)</td><td class="n">7 / 128 (5.5%)</td><td class="n">7 / 87 (8.0%) / 8 / 87 (9.2%)</td><td>페이지 안 중앙값 3.2 ms, load + 1.2 s</td></tr>
+<tr><td>v2</td><td>v1 + 크기 추측 없앰, 깨진 광고 이미지 숨김</td><td class="n">16 / 149 (10.7%)</td><td class="n">15 / 149 (10.1%)</td><td class="n">11 / 127 (8.7%)</td><td class="n">9 / 86 (10.5%) / 13 / 86 (15.1%)</td><td>1.9 ms, load + 1.2 s</td></tr>
+<tr><td>v2-s</td><td>v2 + shadow 페이지에만 있는 요소의 이미지 (필터 없음)</td><td class="n">16 / 148 (10.8%)</td><td class="n">15 / 148 (10.1%)</td><td class="n">25 / 126 (19.8%)</td><td class="n">10 / 85 (11.8%) / 26 / 85 (30.6%)</td><td>shadow 준비 중앙값 5.3 s, 이미지 완료 load + 4.6 s</td></tr>
+<tr class="hl"><td>v3-s</td><td>v2 + shadow 이미지, 비-ATS 내용만 (광고·팝업·고정 요소 제외)</td><td class="n">18 / 149 (12.1%)</td><td class="n">15 / 149 (10.1%)</td><td class="n">18 / 128 (14.1%)</td><td class="n">13 / 87 (14.9%) / 21 / 87 (24.1%)</td><td>shadow 준비 7.1 s, 이미지 완료 load + 4.8 s</td></tr>
+</tbody></table></div>
+<p class="mut">case는 vanilla 두 번이 일치하고 지금의 차단 방문이 다른 (사이트, 신호) 쌍이다. 우연 기준선은 같은 case를 며칠 전 차단 방문으로 쟀을 때 통과하는 비율이다. 가림막이 무언가를 넣은 사이트로 좁히면 복구는 v3-s 12/71(16.9%), 아무것도 넣지 않은 사이트는 6/78(7.7%)이다. 대조군 50개에서 v1·v2가 새 breakage를 만든 사이트는 2/49, 3/49였다. v2·v2-s·v3-s의 첫 화면 비교는 기준 방문보다 1~2시간 뒤에 찍어 페이지 변화가 섞인다. 같은 시각에 찍은 것은 v1뿐이다.</p>
+<p>찾고 넣은 것은 다음과 같다. 깨진 사이트의 93.8%에서 빈자리를 찾았다. v1은 광고 슬롯 크기 상자 154개(gpt 49, adsense 84, 막힌 이미지 21)를 넣었고, 지연 이미지 1,257개를 띄웠다. v3-s는 shadow 이미지 129개를 42개 사이트에 붙였다.</p>
+<p class="note"><b>해설: 무엇을 알게 됐나.</b></p>
+<ul class="note">
+<li><b>추적만으로 만드는 가림막(v1·v2).</b> 어디가 비었는지와 크기는 잘 찾는다. gpt 슬롯 크기, adsense 칸, 지연 이미지가 그렇다. 하지만 복구는 우연 기준선 안에 있다. 차단 페이지에서 vanilla와 달라진 것의 대부분은 ATS 코드가 실행돼야만 생기는 내용이기 때문이다. 플레이어, 위젯, 광고가 그렇다. 크기만 맞춘 빈 상자는 그 내용을 대신하지 못한다. 게다가 N1에서 보듯 이 case들 상당수는 원래 광고가 사라진 것이라, 가림막이 맞출 대상이 아니다.</li>
+<li><b>shadow 이미지 가림막(v2-s).</b> 필터 없이 쓰면 오히려 해롭다. 사용자 페이지와 shadow 페이지의 DOM 차이에 광고 틀, 동의 문구, 마케팅 팝업, 캐러셀 상태가 섞여 들어가 그것이 붙는다. dropps에는 할인 팝업이 통째로 붙었고, corkbeo는 광고 틀이 붙어 본문이 밀렸다.</li>
+<li><b>v3-s.</b> 비-ATS 내용(차단되지 않은 호스트의 이미지, 20자 이상 텍스트)을 담고, 고정 위치나 화면 대부분을 덮는 요소가 아닌 것만 대상으로 했다. 결과는 표와 같다.</li>
+</ul>
+<p class="note"><b>해설: shadow 페이지는 왜 넣었고, 도구에 들어가나.</b> 판정용이 아니다. 비교 상대가 없는 실시간 상황에서 원래 모습을 얻는 방법이 ATS 코드를 격리해 실제로 돌려 보는 것밖에 없는지 확인하려고 넣은 대조 실험이다. 실제 도구에는 넣지 않는다. 결과도 그럴 이유를 주지 않았다.</p>
+<ul class="note">
+<li>v3-s의 복구율(12.1%)은 우연 기준선과 구분되지 않는다.</li>
+<li>새 breakage를 만든 사이트가 14.1%로 오히려 늘었다.</li>
+<li>페이지를 하나 더 여는 비용이 든다. 이미지가 다 붙기까지 load 뒤 4.8 s가 걸린다.</li>
+</ul>
+<p class="note">혼동하기 쉬운 점이 하나 있다. N2의 "무력화 실행"은 숨긴 두 번째 페이지가 아니다. 사용자 페이지 자체에서 ATS 코드를 쿠키 없이 돌리고 나가는 요청에 가짜 응답을 주는 방식이다. 이것은 도구의 복구 수단으로 남는다.</p>
+<p class="note"><b>해설: 그래서 가능한가.</b> 방문한 리소스, 실행 trace, 의존성, DOM 연결만으로 할 수 있는 일은 두 가지다.</p>
+<ul class="note">
+<li><b>자리 잡기:</b> 크기를 아는 빈 상자를 넣는다.</li>
+<li><b>주소가 남은 콘텐츠 띄우기:</b> DOM에 주소가 있는데 로더가 막혀 안 뜬 콘텐츠를 띄운다.</li>
+</ul>
+<p class="note">비용은 중앙값 2~4 ms로 거의 없다. 하지만 vanilla 모습을 되돌리는 효과는 오늘 표본에서 우연 기준선 수준이었다. 이유는 두 가지다.</p>
+<ul class="note">
+<li>차단 페이지에서 달라진 것의 다수는 플레이어, 위젯, 광고처럼 ATS 코드가 돌아야만 생기는 내용이다.</li>
+<li>N1에서 보듯 이 case들의 다수는 원래 광고가 사라진 것이라, 되돌릴 대상이 아니다.</li>
+</ul>
+<p class="note"><b>해설: 가림막에 쓸 수 있는 다른 방안.</b> 이번 방문의 정보 안에서 아직 시험하지 않은 것이 세 가지 있다.</p>
+<ol class="note">
+<li><b><code>&lt;noscript&gt;</code> 대체 내용:</b> 사이트가 스크립트가 없을 때를 대비해 넣어 둔 이미지, iframe, 링크다. 막힌 스크립트 바로 옆의 것을 그 자리에 보인다.</li>
+<li><b>위젯 종류별 템플릿:</b> 차단된 스크립트가 무엇인지(로더 체인)와 컨테이너의 속성으로 위젯 종류를 안다. 예를 들어 <code>data-video-id</code>가 있으면 동영상 미리보기 이미지와 재생 단추로 대신한다. 트윗·인스타그램 임베드는 이미 들어 있는 <code>blockquote</code> 본문을 보인다. 지도 컨테이너의 좌표가 있으면 정적 지도 링크를 보인다. 템플릿 수가 유한하다는 점에서 stub과 같은 성격이다.</li>
+<li><b>사이트 자신의 자리 표시:</b> 사이트 CSS에 이미 있는 skeleton이나 <code>min-height</code>를 쓴다. 차단으로 접힌 자리를 그 크기로 펴 둔다.</li>
+</ol>
+<p class="note">이번 방문 밖의 정보를 쓰는 방안도 있다. 다른 사용자의 방문에서 만든 사본을 공유 캐시로 받는 것이다. 엄밀히 말해 실시간·현재 방문만 쓴다는 전제를 벗어나므로 따로 표시한다.</p>
+<p class="note"><b>정리.</b> 실시간 도구에서 가림막의 목표는 "원래 모습 재현"이 아니라 "크기를 맞춘 준비 중 표시"로 낮춘다. 위 1~3은 그 표시를 내용에 가깝게 만드는 선택지다. 실제 외관과 기능은 무력화 실행이나 patch로 되돌린다. 1~3의 효과는 아직 재지 않았다.</p>
+<p class="note"><b>시간.</b></p>
+<ul class="note">
+<li>추적 기반 가림막을 만드는 데 페이지 안에서 중앙값 3 ms(p90 19 ms)가 걸렸고, load 1.2 s 뒤에 들어갔다.</li>
+<li>shadow 이미지는 shadow 페이지가 뜨기를 기다려야 한다. shadow 페이지는 방문 시작부터 중앙값 5.2 s에 떴고, 이미지가 다 붙은 시각은 사용자 페이지 load 뒤 중앙값 4.8 s였다.</li>
+</ul>
+</div></section>
+
+<section class="band" id="n4"><div class="in">
+<h2>N4. 재로드는 무엇이고 왜 필요한가</h2>
+<p><b>갈아끼우기(hot-swap)와 이벤트 재실행</b>은 고칠 요소가 이미 페이지에 있을 때만 된다. 예를 들어 버튼은 있는데, 그 클릭 핸들러가 ATS 함수를 부르다 멈춘 경우다(B 묶음). 이때는 patch로 함수를 채우고, 붙잡아 둔 클릭을 다시 보내면 된다.</p>
+<p>재로드가 필요한 증상은 <b>요소가 처음부터 만들어지지 않은 경우</b>다. 파일럿에서 고칠 대상 요소의 60.3%는 차단 페이지의 DOM에 한 번도 나타나지 않았다. 원인은 세 가지다.</p>
+<ul>
+<li>그 요소를 만드는 사이트 코드가 페이지 초기화 순간에 ATS를 참조하다 예외로 멈췄다. 초기화 함수는 한 번만 돌고 다시 불리지 않는다.</li>
+<li>프레임워크가 초기 렌더에서 오류를 만나 그 부분을 버렸다(SPA hydration).</li>
+<li><code>document.write</code>처럼 파싱 중에만 동작하는 코드였다.</li>
+</ul>
+<p>이 경우 나중에 함수를 채워 줘도 그 초기화 코드를 다시 부를 방법이 없다. 그래서 patch를 페이지 시작 시점에 넣고 페이지를 다시 불러와야 한다. 이것이 재로드다. 파일럿에서 제자리 갈아끼우기는 25.2%, 재로드(무력화 실행을 시작부터)는 59.6%를 복구했다.</p>
+<p class="note"><b>해설: 왜 문제인가.</b> 재로드는 사용자에게 보인다. 스크롤 위치와 입력 중이던 내용이 사라지고, 페이지 로드 시간만큼(중앙값 4~7 s) 다시 기다린다. 그래서 순서를 둔다.</p>
+<ol class="note">
+<li>사용자가 아직 아무것도 하지 않았으면 조용히 재로드한다.</li>
+<li>입력 중이면 재로드하지 않는다. 대신 "이 기능은 다시 불러와야 한다"고 묻는다.</li>
+<li>재로드한 사이트는 다음 방문부터 처음부터 patch를 넣으므로 재로드가 다시 필요 없다.</li>
+</ol>
+</div></section>
+
+<section class="band alt" id="n5"><div class="in">
+<h2>N5. 실제로 실험한 모수와 카테고리</h2>
+<p>2천여 case 전부에 실행한 것은 템플릿과 무력화 실행뿐이다. 나머지는 표본이다.</p>
+<div class="scroll"><table>
+<thead><tr><th>실험</th><th>모수</th><th>카테고리</th></tr></thead>
+<tbody>
+<tr><td>템플릿 / 무력화 실행 / 나중 실행 / 기존 예외 규칙</td><td class="n">case 2,738건 전체 (1,525개 사이트)</td><td>모든 묶음. 페이지 전체 장애 228건은 따로 집계</td></tr>
+<tr><td>실패 34건 판정 + 미끼 규칙</td><td class="n">34건 (26개 사이트), 재실행 8개 사이트</td><td>G_gate, V_blank</td></tr>
+<tr><td>수동 판정</td><td class="n">52건 (묶음별 8건, ? 4건)</td><td>A1, A2, B, C, D, E, ?</td></tr>
+<tr><td>사전 사본 가림막 (오후, 실시간 아님)</td><td class="n">100개 사이트의 요소 151개, 픽셀 검증 82개</td><td>화면 요소가 깨진 case</td></tr>
+<tr><td>실시간 가림막 (오늘 밤)</td><td class="n">깨진 사이트 150개 + 대조군 50개, case 146~151건</td><td>A 묶음 신호가 있는 사이트</td></tr>
+<tr><td>대기 / 갈아끼우기 / 재실행 / 재로드</td><td class="n">요소 151개 (붙잡기 55개)</td><td>클릭 대상</td></tr>
+<tr><td>LLM patch 입력 ablation</td><td class="n">새 case 80건 중 유효 17건 (+ 파일럿 25건 중 유효 12건)</td><td>벽 6건, 클릭 10건, 기타 1건</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="n6"><div class="in">
+<h2>N6. 실시간 도구에서 LLM에 넣을 수 있는 입력</h2>
+<p>실시간 도구에 없는 정보는 두 가지다.</p>
+<ul>
+<li><b>vanilla 방문:</b> 차단하지 않고 연 같은 페이지가 없다.</li>
+<li><b>다른 사용자의 기록:</b> 공유 캐시를 따로 두지 않는 한 쓸 수 없다.</li>
+</ul>
+<p>오후 ablation의 I4 입력 중 "vanilla에만 있던 요청"은 실시간 도구에서는 쓸 수 없다. 대신 <b>같은 방문의 빈자리 목록</b>이 그 자리를 대신한다. 빈자리 목록은 리소스, trace, 의존성, DOM 연결에서 뽑는다. 실시간에 쓸 수 있는 입력은 다음과 같다.</p>
+<div class="scroll"><table>
+<thead><tr><th>입력</th><th>얻는 곳</th><th>확장만으로</th><th>쓰임</th></tr></thead>
+<tbody>
+<tr><td>차단 기록: URL, 요청 유형, 걸린 규칙</td><td>요청 차단기</td><td>가능</td><td>무엇이 빠졌나</td></tr>
+<tr><td>로더 체인: 누가 그 ATS를 불렀나(initiator 스택)</td><td>DevTools 프로토콜</td><td>불가 (계측 필요)</td><td>태그 매니저가 실어 나른 비-ATS 판별</td></tr>
+<tr><td>사이트 코드가 ATS를 참조하다 난 오류와 스택, 큐에 쌓인 호출</td><td>페이지 안 훅 (cross-origin 스택은 계측)</td><td>일부</td><td>어느 함수를 채워야 하나</td></tr>
+<tr><td>깨진 대상: DOM 경로, 핸들러를 붙인 스크립트, 이벤트 종류</td><td>페이지 안 훅</td><td>가능</td><td>대상이 사이트 기능인지 ATS UI인지</td></tr>
+<tr><td>빈자리 목록: 채울 스크립트가 차단된 컨테이너, 큐 호출이 가리키는 슬롯과 크기, <code>data-src</code>만 남은 콘텐츠, <code>&lt;noscript&gt;</code> 대체 내용</td><td>DOM + 차단 기록 + 큐 호출 기록</td><td>가능</td><td>무엇이 복구되어야 하나 (vanilla 대신)</td></tr>
+<tr><td>이미 적용한 템플릿·규칙과 그 결과(벽 신호 등)</td><td>도구 자신</td><td>가능</td><td>다음 단계 결정, 같은 실패 반복 방지</td></tr>
+<tr><td>patch 검증 결과: 기대 동작, 새 외부 도메인(egress diff)</td><td>숨긴 검증 페이지</td><td>어려움</td><td>재patch 입력, 누출 기각</td></tr>
+</tbody></table></div>
+<p class="note"><b>해설: 무엇을 넣어야 하나.</b> 오후 ablation 결과, 입력을 늘려도 복구율은 늘지 않았다(17건 중 6~7건). 늘어난 것은 "이 대상이 고칠 대상인가"에 대한 판정이었다. 기능 클릭 10건 중 6건이 광고 플레이어와 설문 위젯이었다.</p>
+<p class="note">그래서 우선할 입력은 두 가지다. 첫째, 대상 판정에 쓰는 것이다. 핸들러를 붙인 스크립트, 요소를 만든 스크립트, 빈자리 목록이 여기에 든다. 둘째, 무엇을 채워야 하는지 알려 주는 것이다. 오류 스택과 큐 호출이 여기에 든다.</p>
+<p class="note">코드 전문은 대상이 확정된 뒤 두 번째 시도에만 넣는다. LLM을 부르는 일 자체도 사다리(템플릿 → 무력화 → 범용 벽 제거)가 실패한 경우로 한정한다.</p>
+</div></section>
+
 
 <section class="band" id="unit"><div class="in">
 <h2>먼저: 왜 사이트 단위로 셌고, 이제 무엇으로 세나</h2>
@@ -145,6 +384,7 @@ nav.scroll a{flex:none}
 
 <section class="band alt" id="p5"><div class="in">
 <h2>5. 레이아웃 장애에 씌우는 가림막(facade)</h2>
+<div class="box warn"><p>이 절은 사전 방문의 사본을 쓰는 방식이라 실시간 도구에는 쓸 수 없다. 실시간 가림막은 <a href="#n3">N3</a>를 보라.</p></div>
 <div class="draft"><p><b>수정한 문장.</b> 레이아웃 장애를 일으키는 breakage(검색창 사라짐, 빈 영역, 이미지·미디어 깨짐 등 A 묶음 1,742건)에는, 같은 사이트를 차단 없이 열었을 때의 그 요소 모습을 미리 저장해 두었다가, 차단된 페이지의 같은 좌표에 같은 크기로 겹쳐 그린다. 이를 <b>가림막(facade)</b>이라 부른다. 가림막은 사전 방문의 스크린샷에서 요소 영역을 잘라 낸 이미지이고, 스크립트와 이벤트가 없다. 이미지 가림막을 끼운 요소 47개 중 33개(70.2%)가 vanilla와 같은 모습으로 보였다. 요소의 HTML을 복사해 끼운 경우는 10개(21.3%)에 그쳤다.</p></div>
 <p class="note"><b>해설: DOM을 조작하는 것인가.</b> 그렇다. 처리 순서는 세 단계다. (1) 사전 방문(우리 크롤 또는 사용자가 예전에 그 사이트를 방문했을 때)에서, 나중에 사라질 수 있는 요소의 위치(rect), DOM 경로, 그리고 그 영역의 스크린샷을 저장한다. (2) 차단된 페이지가 로드되고 1초 뒤, 그 요소가 없거나 비어 있으면 저장한 그림을 담은 <code>&lt;div&gt;</code>를 원래 좌표와 크기로 끼운다. DOM 경로의 첫 단계로 부모를 찾으면 그 안에, 못 찾으면 <code>position:absolute</code>로 페이지 위에 겹친다. (3) 나중에 진짜 요소가 생기거나 patch가 끝나면 가림막을 걷는다.</p>
 <p class="note"><b>해설: 원래 외관을 어떻게 맞추나.</b> dependency를 따라가서 재구성하는 방식이 아니다. 그 요소가 생기려면 어떤 스크립트가 어떤 순서로 돌아야 하는지를 따라가면 결국 ATS를 실행해야 하기 때문이다. 대신 결과물의 겉모습만 가져온다. 같은 방문 안의 정보로는 만들 수 없다는 것이 파일럿에서 확인됐다. 사라진 요소의 60.3%는 차단된 페이지의 DOM에 한 번도 나타난 적이 없고, 그중 67%는 vanilla에서도 로드 뒤 중앙값 5.1 s에야 스크립트가 만들기 때문이다. 그래서 사본은 반드시 사전 방문에서 와야 한다.</p>

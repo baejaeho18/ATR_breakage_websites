@@ -43,6 +43,55 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const HOOKS = fs.readFileSync(path.join(HERE, 'extension/hooks.js'), 'utf8');
 const STUBS = fs.readFileSync(path.join(HERE, 'lib/stubs.js'), 'utf8');
 const RTF = fs.readFileSync(path.join(HERE, 'lib/rtfacade.js'), 'utf8');
+// rtfs helpers. SH_LIST runs in the shadow page: visible, non-ad elements with a stable path
+// (from the nearest id). US_MISSING runs in the user's page: which of them are missing there
+// (top-level only, parent present). US_INSERT puts the shadow image in the user's page.
+const SIG_FN = `const sigOf = (e) => { const c = typeof e.className === 'string' ? e.className.trim().split(/\\s+/).filter(Boolean).sort().slice(0, 3).join('.') : ''; const t = (e.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 40); const im = e.tagName === 'IMG' ? (e.currentSrc || e.src || '').split('?')[0].split('/').pop() : ''; return e.tagName + '|' + c + '|' + t + '|' + im; };`;
+const SH_LIST = new Function('blockedHosts', `${SIG_FN}
+  const BH = new Set(blockedHosts || []); const V3 = !!blockedHosts;
+  const AD2 = /ncu|ad[-_]?(slot|unit|container|wrap|box|zone|place|vert)|advert|sponsor|promo|newsletter|popup|modal|subscribe|klaviyo|attentive|privy|optin|banner|overlay|dialog|toast|cookie|consent/i;
+  const host = (u) => { try { return new URL(u, location.href).hostname; } catch (e) { return ''; } };
+  const content = (e) => { if ((e.textContent || '').replace(/\\s+/g, '').length >= 20) return true; for (const m of e.querySelectorAll('img,iframe,video,picture source,canvas,svg')) { const u = m.currentSrc || m.src || m.getAttribute('srcset') || ''; if (m.tagName === 'CANVAS' || m.tagName.toLowerCase() === 'svg') return true; if (u && !BH.has(host(u))) return true; } return false; };
+  const floating = (e) => { for (let a = e, i = 0; a && a !== document.body && i < 8; a = a.parentElement, i++) { const c = getComputedStyle(a); if (c.position === 'fixed' || c.position === 'sticky' || (c.position === 'absolute' && +c.zIndex > 10)) return true; } return false; };
+  const AD = /adViewport|adWrap|adBox|adContainer|(^|[\\s#._-])(ad|ads|adv|advert\\w*|dfp|gpt|sponsor\\w*)([\\s._-]|$)|adsbygoogle|google_ads|aswift|taboola|outbrain|teads|criteo|onetrust|optanon|didomi|cookie|consent|cmp|gdpr/i;
+  const out = []; const els = []; const all = document.body ? document.body.getElementsByTagName('*') : [];
+  for (let i = 0; i < all.length && out.length < 3000; i++) {
+    const e = all[i]; if (/^(SCRIPT|STYLE|LINK|META|NOSCRIPT|BR)$/i.test(e.tagName) || e.namespaceURI !== 'http://www.w3.org/1999/xhtml') continue;
+    const id = (e.id || '') + ' ' + (typeof e.className === 'string' ? e.className : '') + ' ' + (e.getAttribute('src') || '');
+    if (AD.test(id) || (V3 && AD2.test(id))) continue;
+    const b = e.getBoundingClientRect(); if (b.width < 40 || b.height < 20) continue;
+    const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || +cs.opacity === 0 || cs.position === 'fixed') continue;
+    if (V3 && (b.width * b.height > 0.6 * innerWidth * innerHeight || floating(e) || !content(e))) continue;
+    e.setAttribute('data-atr-k', out.length); els.push(e);
+    const prev = []; for (let s = e.previousElementSibling; s && prev.length < 3; s = s.previousElementSibling) prev.push(sigOf(s));
+    let pe = e.parentElement; const par = []; while (pe && pe !== document.body && par.length < 3) { par.push(sigOf(pe)); pe = pe.parentElement; }
+    out.push({ k: out.length, sig: sigOf(e), prev, par, a: b.width * b.height, h: b.height, anc: [] });
+  }
+  // ancestors among listed elements (for top-level selection)
+  for (const it of out) { let pe = els[it.k].parentElement; while (pe && pe !== document.body) { const k = pe.getAttribute('data-atr-k'); if (k !== null) it.anc.push(+k); pe = pe.parentElement; } }
+  return out;`);
+const US_MISSING = new Function('list', `${SIG_FN}
+  const cnt = new Map(); const all = document.body ? document.body.getElementsByTagName('*') : [];
+  for (let i = 0; i < all.length; i++) { const e = all[i]; const b = e.getBoundingClientRect(); if (b.width < 10 || b.height < 10) continue; const s = sigOf(e); cnt.set(s, (cnt.get(s) || 0) + 1); }
+  const need = new Map(); for (const it of list) need.set(it.sig, (need.get(it.sig) || 0) + 1);
+  const missSig = new Set([...need].filter(([s, n]) => (cnt.get(s) || 0) < n).map(([s]) => s));
+  const miss = list.filter((it) => missSig.has(it.sig));
+  const mk = new Set(miss.map((m) => m.k));
+  const top = miss.filter((m) => !m.anc.some((a) => mk.has(a)));
+  const pick = top.slice().sort((x, y) => y.a - x.a).slice(0, 8);
+  return { n: top.length, pick };`);
+const US_INSERT = new Function('o', `${SIG_FN}
+  const { m, w, h, url } = o;
+  const find = (sig) => { const all = document.body.getElementsByTagName('*'); for (let i = 0; i < all.length; i++) { const e = all[i]; const b = e.getBoundingClientRect(); if (b.width >= 10 && b.height >= 10 && sigOf(e) === sig) return e; } return null; };
+  const d = document.createElement('div'); d.className = 'atr-rtfs';
+  let where = null, how = null;
+  for (const s of m.prev) { const e = find(s); if (e) { where = e; how = 'after'; break; } }
+  if (!where) for (const s of m.par) { const e = find(s); if (e) { where = e; how = 'in'; break; } }
+  if (!where) return false;
+  const pw = (how === 'in' ? where : where.parentElement || where).getBoundingClientRect().width || w; const sc = Math.min(1, pw / w);
+  d.style.cssText = 'display:block;width:' + Math.round(w * sc) + 'px;height:' + Math.round(h * sc) + 'px;max-width:100%;background:url("' + url + '") 0 0/100% 100% no-repeat';
+  if (how === 'after') where.after(d); else where.prepend(d);
+  return how;`);
 const DOMLOG = fs.readFileSync(path.join(HERE, 'lib/domlog.js'), 'utf8');
 const EXT_DIR = path.join(HERE, 'extension');
 
@@ -75,7 +124,7 @@ function parseArgs(argv) {
   o.probe = o.probe === undefined ? 8 : o.probe;
   o.sitesRules = o.sitesRules || '/home/user/atr_data/sites.jsonl';
   o.modes = (o.modes || o.mode || '').split(',').filter(Boolean);
-  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late', 'swap', 'patch', 'rtf'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late,swap,patch,rtf');
+  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late', 'swap', 'patch', 'rtf', 'rtfs'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late,swap,patch,rtf,rtfs');
   return o;
 }
 
@@ -144,6 +193,10 @@ async function scrollAround(page) {
 }
 
 const GIF = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
+function sizedGif(w, h) {
+  // 1x1 transparent GIF whose logical screen is w x h (naturalWidth/Height = w, h)
+  const b = Buffer.from(GIF); b.writeUInt16LE(Math.min(w, 4000), 6); b.writeUInt16LE(Math.min(h, 4000), 8); return b;
+}
 function noopBody(type) {
   if (type === 'script') return { status: 200, contentType: 'application/javascript', body: '' };
   if (type === 'stylesheet') return { status: 200, contentType: 'text/css', body: '' };
@@ -233,7 +286,9 @@ async function visitCdp(env, site, opt, engines, mode) {
         if (c && r.resourceType() === 'document') atsFrames.add(r.url());
         if (!c) return route.continue();
         const rt = r.resourceType();
-        const code = rt === 'script' || rt === 'stylesheet' || rt === 'document';
+        // SHADOW_BAIT: ad-block detectors fetch a known ad script as bait and inspect the body;
+        // give them the real (cookie-less) file. Bait images get their declared size.
+        const code = rt === 'script' || rt === 'stylesheet' || rt === 'document' || (!!process.env.SHADOW_BAIT && (rt === 'fetch' || rt === 'xhr' || rt === 'other') && /\.js(\?|$)/.test(r.url().split('#')[0]));
         const act = (mode === 'shadow' || mode === 'late' || mode === 'swap' || mode === 'patch') && code ? 'run' : 'fake';
         if (rec.blocked.length < 1500) rec.blocked.push({ url: r.url().slice(0, 500), type: rt, category: c.category, filter: c.filter, action: act });
         if (rt === 'websocket') return route.abort('blockedbyclient');
@@ -241,6 +296,7 @@ async function visitCdp(env, site, opt, engines, mode) {
           const h = { ...r.headers() }; delete h.referer; delete h.cookie;
           return route.continue({ headers: h });
         }
+        if (process.env.SHADOW_BAIT && rt === 'image') { const m = /(\d{2,4})x(\d{2,4})/.exec(r.url()); if (m) return route.fulfill({ status: 200, contentType: 'image/gif', body: sizedGif(+m[1], +m[2]) }); }
         return route.fulfill(fakeBody(rt, r.url()));
       }
       const d = fixedDecision(engines.fixed, r.url(), src, ty);
@@ -331,7 +387,11 @@ async function probe(v, opt, keys, linkKey) {
 async function runSite(env, s, opt, engines, mode, probeKeys) {
   const url = `https://${s.site}/`;
   const t0 = Date.now();
-  const v = mode === 'ext' ? await visitExt(env) : await visitCdp(env, s.site, opt, engines, mode);
+  const v = mode === 'ext' ? await visitExt(env) : await visitCdp(env, s.site, opt, engines, mode === 'rtfs' ? 'rtf' : mode);
+  // rtfs: a hidden shadow page of the same URL runs the ATS code (egress faked) in parallel;
+  // its rendering is the source of the stand-ins (no earlier visit)
+  const sv = mode === 'rtfs' ? await visitCdp(env, s.site, opt, engines, 'shadow') : null;
+  const svLoad = sv ? sv.page.goto(url, { waitUntil: 'load', timeout: 30000 }).then(() => Date.now() - t0).catch(() => null) : null;
   const out = { site: s.site, url, mode, v: VER, started: t0, nav: null, error: null };
   try {
     try {
@@ -389,13 +449,39 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
         for (const k of keys) if (sw.swap && sw.swap[k] && sw.swap[k].real && sw.swap[k].held) { sw.replay[k] = await ev((kk) => window.__atrReplay(kk), k, 3000); if (page.url() !== url0) { sw.replay[k].navigated = true; break; } }
       }
       out.swap = sw;
-    } else if (mode === 'rtf') {
+    } else if (mode === 'rtf' || mode === 'rtfs') {
       // real-time facade: at load+1 s, build stand-ins from this visit's own trace (blocked
       // requests, queued ATS calls, DOM links); no earlier visit
       await v.page.waitForTimeout(1000);
       const t1 = Date.now();
       out.rtf = await Promise.race([v.page.evaluate((b) => window.__atrRTF.run(b), v.rec.blocked.map((x) => x.url)), new Promise((r) => setTimeout(() => r({ timeout: true }), 5000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
       out.rtf.at_ms = Date.now() - t0; out.rtf.wall_ms = Date.now() - t1;
+      if (sv) {
+        // wait for the shadow page (cap: user load + 8 s), give its scripts 1 s, then diff
+        const sl = await Promise.race([svLoad, new Promise((r) => setTimeout(() => r(null), 7000))]);
+        await sv.page.waitForTimeout(1000);
+        const t2 = Date.now();
+        const rs = { shadow_load_ms: sl, inserted: [], tried: 0 };
+        try {
+          const list = await Promise.race([sv.page.evaluate(SH_LIST, process.env.RTFS_V3 ? [...new Set(v.rec.blocked.map((x) => { try { return new URL(x.url).hostname; } catch (e) { return ''; } }))] : null), new Promise((r) => setTimeout(() => r([]), 8000))]);
+          rs.shadow_els = list.length;
+          const miss = await v.page.evaluate(US_MISSING, list);
+          rs.missing = miss.n; rs.chosen = miss.pick.length;
+          for (const m of miss.pick) {
+            rs.tried++;
+            const r = await sv.page.evaluate((k) => { const e = document.querySelector('[data-atr-k="' + k + '"]'); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.left + scrollX, y: b.top + scrollY, w: b.width, h: b.height }; }, m.k).catch(() => null);
+            if (!r || r.w < 20 || r.h < 20) continue;
+            const cap = await Promise.race([sv.cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 60, captureBeyondViewport: true, clip: { x: r.x, y: r.y, width: Math.min(r.w, 1366), height: Math.min(r.h, 2500), scale: 1 } }), new Promise((res) => setTimeout(() => res(null), 4000))]).catch(() => null);
+            const buf = cap && cap.data ? Buffer.from(cap.data, 'base64') : null;
+            if (!buf) continue;
+            const ok = await v.page.evaluate(US_INSERT, { m, w: Math.min(r.w, 1366), h: Math.min(r.h, 2500), url: 'data:image/jpeg;base64,' + buf.toString('base64') }).catch(() => false);
+            if (ok) rs.inserted.push({ sig: m.sig.slice(0, 120), how: ok, w: Math.round(r.w), h: Math.round(r.h) });
+          }
+        } catch (e) { rs.err = String(e.message).slice(0, 150); }
+        rs.ms = Date.now() - t2; rs.at_ms = Date.now() - t0;
+        out.rtfs = rs;
+        sv.close();
+      }
       await v.page.waitForTimeout(Math.max(0, opt.settle - 1000 - (Date.now() - t1)));
     } else if (mode === 'patch') {
       await v.page.waitForTimeout(1000);
@@ -408,6 +494,13 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
       await v.page.waitForTimeout(Math.max(0, opt.settle - 1000));
     } else await v.page.waitForTimeout(opt.settle);
     await snap('settle');
+    if (process.env.ADJ) out.adj = await Promise.race([v.page.evaluate(() => ({
+      text: (document.body ? document.body.innerText : '').slice(0, 40000),
+      frames: [...document.querySelectorAll('iframe')].map((f) => { const b = f.getBoundingClientRect(); return { src: (f.src || '').slice(0, 200), w: Math.round(b.width), h: Math.round(b.height) }; }).slice(0, 60),
+      broken_imgs: [...document.images].filter((i) => i.complete && !i.naturalWidth && i.getAttribute('src')).map((i) => (i.currentSrc || i.src).slice(0, 200)).slice(0, 40),
+      overlays: [...document.querySelectorAll('body *')].filter((e) => { const c = getComputedStyle(e); if (c.position !== 'fixed' && c.position !== 'sticky') return false; const b = e.getBoundingClientRect(); return b.width * b.height > 0.2 * innerWidth * innerHeight; }).map((e) => (e.tagName + '#' + e.id + '.' + (typeof e.className === 'string' ? e.className : '')).slice(0, 120) + ' :: ' + (e.innerText || '').slice(0, 200)).slice(0, 10),
+      doc: { h: document.documentElement.scrollHeight, overflow: getComputedStyle(document.body || document.documentElement).overflow, html_cls: document.documentElement.className.slice(0, 200) },
+    })), new Promise((r) => setTimeout(() => r({ timeout: true }), 6000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
     if (opt.shots) {
       try { const d = path.join(opt.shots, mode); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, `${s.site}.jpg`), await v.page.screenshot(process.env.FULLSHOT ? { type: 'jpeg', quality: 80, fullPage: true, timeout: 15000 } : { type: 'jpeg', quality: 40, timeout: 8000 })); out.shot = true; } catch (e) { out.shot = false; }
     }
@@ -455,6 +548,7 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
     out.error = String(e.message).split('\n')[0].slice(0, 300);
   } finally {
     await v.close();
+    if (sv) await sv.close();
   }
   out.elapsed_ms = Date.now() - t0;
   return out;
