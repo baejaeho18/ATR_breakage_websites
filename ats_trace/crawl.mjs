@@ -37,12 +37,12 @@ import { ATS_GLOBALS } from './lib/ats_globals.mjs';
 import { loadBlockingEngine, classifyUrl, loadFixedEngine, fixedDecision, loadFixTargetEngine, fixTarget } from './lib/classify.mjs';
 
 const require = createRequire(import.meta.url);
-const { chromium } = require(require.resolve('playwright', { paths: [process.cwd(), '/opt/node-tools/node_modules'] }));
+const { chromium, request: pwRequest } = require(require.resolve('playwright', { paths: [process.cwd(), '/opt/node-tools/node_modules'] }));
 const VER = 4;
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const HOOKS = fs.readFileSync(path.join(HERE, 'extension/hooks.js'), 'utf8');
 const STUBS = fs.readFileSync(path.join(HERE, 'lib/stubs.js'), 'utf8');
-const RTF = fs.readFileSync(path.join(HERE, 'lib/rtfacade.js'), 'utf8');
+const RTF = fs.readFileSync(path.join(HERE, process.env.RTF_V4 ? 'lib/rtfacade4.js' : 'lib/rtfacade.js'), 'utf8');
 // rtfs helpers. SH_LIST runs in the shadow page: visible, non-ad elements with a stable path
 // (from the nearest id). US_MISSING runs in the user's page: which of them are missing there
 // (top-level only, parent present). US_INSERT puts the shadow image in the user's page.
@@ -454,8 +454,36 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
       // requests, queued ATS calls, DOM links); no earlier visit
       await v.page.waitForTimeout(1000);
       const t1 = Date.now();
-      out.rtf = await Promise.race([v.page.evaluate((b) => window.__atrRTF.run(b), v.rec.blocked.map((x) => x.url)), new Promise((r) => setTimeout(() => r({ timeout: true }), 5000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
+      out.rtf = await Promise.race([v.page.evaluate((b) => window.__atrRTF.run(b), process.env.RTF_V4 ? v.rec.blocked.map((x) => ({ url: x.url, category: x.category })) : v.rec.blocked.map((x) => x.url)), new Promise((r) => setTimeout(() => r({ timeout: true }), 5000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
       out.rtf.at_ms = Date.now() - t0; out.rtf.wall_ms = Date.now() - t1;
+      if (process.env.RTF_V4) {
+        // benign tags of a blocked tag manager: read its container without cookies, inject only
+        // the script / stylesheet URLs the filter list does not block (tracking tags stay blocked)
+        const g = { containers: 0, found: 0, injected: [], ms: 0 }; const tg = Date.now();
+        try {
+          const gtm = [...new Set(v.rec.blocked.filter((x) => /googletagmanager\.com\/gtm\.js|googletagmanager\.com\/gtag\/js/.test(x.url)).map((x) => x.url))].slice(0, 3);
+          const rq = gtm.length ? await pwRequest.newContext({ ignoreHTTPSErrors: true }) : null;
+          for (const u of gtm) {
+            const r = await rq.get(u, { timeout: 8000, headers: {} }).catch(() => null); if (!r || !r.ok()) continue; g.containers++;
+            const raw = await r.text();
+            // static Custom HTML tags only (templated ones need GTM macros); keep a tag only if
+            // every URL in it passes the filter list and it calls no tracker API
+            const TRK = /fbq|gtag\(|_gaq|\bga\(|ttq|_hsq|twq|snaptr|pintrk|_linkedin|uetq|clarity|hotjar|\bhj\(|dataLayer\.push|_paq|\bym\(|criteo|adroll|optimizely|document\.cookie|navigator\.sendBeacon|new Image\(|\.gif\?|pixel|track|analytics|conversion|remarketing|affiliate|utm_/i;
+            for (const m of raw.matchAll(/"vtp_html":"((?:[^"\\]|\\.)*)"/g)) {
+              let html = ''; try { html = JSON.parse('"' + m[1] + '"'); } catch (e) { continue; }
+              g.found++;
+              const urls = [...html.matchAll(/(?:https?:)?\/\/[\w.-]+\.[a-z]{2,}[^"'\s<>)]*/gi)].map((x) => (x[0].startsWith('//') ? 'https:' + x[0] : x[0]));
+              if (urls.some((uu) => classifyUrl(engines.block, uu, `https://${s.site}/`, 'script'))) { g.skip_blocked = (g.skip_blocked || 0) + 1; continue; }
+              if (TRK.test(html)) { g.skip_trk = (g.skip_trk || 0) + 1; continue; }
+              if (g.injected.length < 12) g.injected.push(html.slice(0, 20000));
+            }
+          }
+          if (rq) await rq.dispose();
+          if (g.injected.length) await v.page.evaluate((hs) => { for (const h of hs) { const tp = document.createElement('template'); tp.innerHTML = h.replace(/type=["']text\/gtmscript["']/g, ''); for (const n of [...tp.content.childNodes]) { if (n.tagName === 'SCRIPT') { const e = document.createElement('script'); for (const at of n.attributes) e.setAttribute(at.name, at.value); e.textContent = n.textContent; document.body.appendChild(e); } else if (n.nodeType === 1) document.body.appendChild(n); } } }, g.injected);
+          g.injected = g.injected.map((h) => h.slice(0, 160));
+        } catch (e) { g.err = String(e.message).slice(0, 150); }
+        g.ms = Date.now() - tg; out.rtf.gtm = g;
+      }
       if (sv) {
         // wait for the shadow page (cap: user load + 8 s), give its scripts 1 s, then diff
         const sl = await Promise.race([svLoad, new Promise((r) => setTimeout(() => r(null), 7000))]);
