@@ -1,0 +1,5 @@
+E4 facade timing (offline facade, 56 elements that looked intact, same 100-site pilot):
+facade shown: median 6,563 ms from visit start (= load + 1,167 ms; q 1,108-1,463 after load)
+vanilla real element shown: median 10,569 ms from navigation start
+facade minus vanilla: median -2,036 ms (q -11,932 / -2,036 / +1,926); facade earlier in 29/56 (51.8%)
+block load median 5,190 ms; vanilla load median 11,377 ms (same sites)

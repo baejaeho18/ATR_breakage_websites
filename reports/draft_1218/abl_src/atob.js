@@ -1,0 +1,1 @@
+(function(){var a=window.atob;window.atob=function(s){try{return a.call(window,s)}catch(e){try{return a.call(window,String(s).replace(/[^A-Za-z0-9+/=]/g,'').replace(/=+$/,'').padEnd(Math.ceil(String(s).replace(/[^A-Za-z0-9+/=]/g,'').replace(/=+$/,'').length/4)*4,'='))}catch(e2){return ''}}};})();

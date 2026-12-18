@@ -1,0 +1,4 @@
+(function(){var w=window;if(w.google&&w.google.ima)return;var N=function(){};var E=function(){};E.prototype={addEventListener:N,removeEventListener:N,requestAds:N,contentComplete:N,destroy:N,getSettings:function(){return{setVpaidMode:N,setLocale:N,setNumRedirects:N,setDisableCustomPlaybackForIOS10Plus:N,setPlayerType:N,setPlayerVersion:N,setAutoPlayAdBreaks:N}}};
+var ADC=function(){};ADC.prototype={initialize:N,destroy:N};
+w.google=w.google||{};w.google.ima={AdsLoader:E,AdDisplayContainer:ADC,AdsRequest:function(){},AdsRenderingSettings:function(){},ViewMode:{NORMAL:'normal',FULLSCREEN:'fullscreen'},
+ AdsManagerLoadedEvent:{Type:{ADS_MANAGER_LOADED:'adsManagerLoaded'}},AdErrorEvent:{Type:{AD_ERROR:'adError'}},AdEvent:{Type:{}},ImaSdkSettings:{VpaidMode:{}},settings:{setVpaidMode:N,setLocale:N,setDisableCustomPlaybackForIOS10Plus:N,setPlayerType:N,setPlayerVersion:N,setNumRedirects:N,setAutoPlayAdBreaks:N},VERSION:'stub'};})();

@@ -358,8 +358,12 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
       const ev = (fn, a, ms = 5000) => Promise.race([page.evaluate(fn, a), new Promise((r) => setTimeout(() => r({ timeout: true }), ms))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
       const sw = { keys };
       await page.waitForTimeout(1000);
+      // E3: full-page shots just before and ~300 ms after the facade, same visit (FULLSHOT=1)
+      const fshot = async (tag) => { if (!(process.env.FULLSHOT && opt.shots)) return; try { const d = path.join(opt.shots, tag); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, `${s.site}.jpg`), await page.screenshot({ type: 'jpeg', quality: 80, fullPage: true, timeout: 15000 })); } catch (e) { sw[tag + '_err'] = String(e.message).slice(0, 100); } };
+      await fshot('swap_pre');
       sw.facade = await ev(() => (window.__atrFacade ? window.__atrFacade() : null));
       sw.facade_ms = Date.now() - t0;
+      if (process.env.FULLSHOT) { await page.waitForTimeout(300); await fshot('swap_post'); sw.post_shot_ms = Date.now() - t0; }
       await ev(() => window.__atrHold && window.__atrHold(true));
       await page.waitForTimeout(1000);
       const url0 = page.url(); sw.click = {};
@@ -396,7 +400,7 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
     } else await v.page.waitForTimeout(opt.settle);
     await snap('settle');
     if (opt.shots) {
-      try { const d = path.join(opt.shots, mode); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, `${s.site}.jpg`), await v.page.screenshot({ type: 'jpeg', quality: 40, timeout: 8000 })); out.shot = true; } catch (e) { out.shot = false; }
+      try { const d = path.join(opt.shots, mode); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, `${s.site}.jpg`), await v.page.screenshot(process.env.FULLSHOT ? { type: 'jpeg', quality: 80, fullPage: true, timeout: 15000 } : { type: 'jpeg', quality: 40, timeout: 8000 })); out.shot = true; } catch (e) { out.shot = false; }
     }
     await scrollAround(v.page);
     await snap('scrolled');

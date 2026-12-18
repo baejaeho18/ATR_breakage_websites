@@ -1,0 +1,4 @@
+{
+"ign.com": "+ OneTrust stub (site _app reads OneTrust/__tcfapi)",
+"kompasiana.com": "+ full pbjs API stub (inline code calls pbjs.onEvent inside que)"
+}

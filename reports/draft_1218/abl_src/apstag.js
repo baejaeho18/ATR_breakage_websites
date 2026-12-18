@@ -1,0 +1,1 @@
+(function(){var w=window;if(!w.apstag||!w.apstag.fetchBids){w.apstag={_Q:[],init:function(){},fetchBids:function(o,cb){if(typeof cb==='function')setTimeout(function(){cb([])},0)},setDisplayBids:function(){},targetingKeys:function(){return[]}};}})();

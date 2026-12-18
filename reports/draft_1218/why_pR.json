@@ -1,0 +1,8 @@
+{
+"kompasiana.com": "fix own CSS injection bug (patch error: documentElement null at start)",
+"tennis365.com": "+ JSON.parse tolerant of empty body (fake responses)",
+"daily.co.jp": "+ full __gpp ping data (gppString read)",
+"ktab3ndna.com": "no new idea -> T4/T5",
+"gogriffs.com": "no new idea -> T4/T5",
+"sketchup.cgtips.org": "no new idea -> T4/T5"
+}

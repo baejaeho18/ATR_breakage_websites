@@ -1,0 +1,2 @@
+(function(){var w=window,N=function(){};if(!w.OneTrust){w.OneTrust={OnConsentChanged:N,IsAlertBoxClosed:function(){return true},ToggleInfoDisplay:N,Close:N,AllowAll:N,RejectAll:N,GetDomainData:function(){return{Groups:[]}},getGeolocationData:function(){return{country:''}},InitializeBanner:N,LoadBanner:N};w.OnetrustActiveGroups=w.OnetrustActiveGroups||',C0001,';
+ setTimeout(function(){try{if(typeof w.OptanonWrapper==='function')w.OptanonWrapper()}catch(e){}},0);}})();

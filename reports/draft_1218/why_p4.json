@@ -1,0 +1,9 @@
+{
+"tennis365.com": "+ tolerant atob (InvalidCharacterError in neutralized page only; fake response not base64)",
+"haberler.com": "reclassify: video.js player created by ad tag (membrana ym.js blocked; vanilla-only hosts are ad exchanges) -> ATS UI, no residue; no patch can pass without running ads",
+"i.ua": "reclassify: ad video player (adtcdn prebidlink) -> ATS UI",
+"stopcor.org": "reclassify: ad video player (membrana) -> ATS UI",
+"daily.co.jp": "reclassify: player created by eval inside ad stack, iframe errors -> ATS UI (likely)",
+"findmystreet.co.uk": "reclassify: Mopinion survey button (vanilla-only hosts *.mopinion.com) -> ATS UI",
+"ign.com": "reclassify: pogoPgWrap class is added by the ad framework (pg/ign.js) to #__next -> label artifact"
+}
