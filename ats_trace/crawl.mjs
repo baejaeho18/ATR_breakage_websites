@@ -65,6 +65,7 @@ function parseArgs(argv) {
     else if (a === '--lists') o.lists = argv[++i];
     else if (a === '--settle') o.settle = +argv[++i];
     else if (a === '--force') o.force = true;
+    else if (a === '--patches') o.patches = argv[++i]; // {site: [{id, inject: start|load, code, expect}]} for mode patch
     else if (a === '--targets') o.targets = argv[++i]; // {site: [element keys]} for the DOM life log (facade pilot)
     else if (a === '--headful') o.headful = true; // real (non-headless) browser; run under xvfb-run
     else throw new Error(`unknown arg ${a}`);
@@ -72,7 +73,7 @@ function parseArgs(argv) {
   o.probe = o.probe === undefined ? 8 : o.probe;
   o.sitesRules = o.sitesRules || '/home/user/atr_data/sites.jsonl';
   o.modes = (o.modes || o.mode || '').split(',').filter(Boolean);
-  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late', 'swap'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late,swap');
+  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late', 'swap', 'patch'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late,swap,patch');
   return o;
 }
 
@@ -165,6 +166,8 @@ async function visitCdp(env, site, opt, engines, mode) {
   await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${process.env.STUB_NAMES ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify(process.env.STUB_NAMES.split(',')) + ';' : ''}${mode === 'stub' && !process.env.NO_STUBS ? STUBS : ''}\n${HOOKS}`);
   const tk = opt.targetMap && opt.targetMap[site];
   if (tk && tk.length) await ctx.addInitScript(`window.__ATR_KEYS__ = ${JSON.stringify(tk)};\n${DOMLOG}`);
+  // patch mode: neutralized load (as shadow) plus candidate patches injected at document start
+  for (const p of (mode === 'patch' && opt.patchMap && opt.patchMap[site]) || []) if (p.inject === 'start') await ctx.addInitScript(`try{${p.code}\n}catch(e){(window.__atrPatchErr=window.__atrPatchErr||[]).push(${JSON.stringify(p.id)}+': '+e)}`);
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
   const rec = { net: [], scripts: [], exceptions: [], frames: [], lifecycle: [], blocked: [], console: [], fix_targets: [], fixed_allowed: [] };
@@ -197,7 +200,7 @@ async function visitCdp(env, site, opt, engines, mode) {
     await cdp.send('Profiler.startPreciseCoverage', { callCount: true, detailed: false, allowTriggeredUpdates: false });
   }
   const late = { on: false, scripts: [] };
-  if (mode === 'block' || mode === 'fixed' || mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap') {
+  if (mode === 'block' || mode === 'fixed' || mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap' || mode === 'patch') {
     await ctx.route('**/*', (route) => {
       const r = route.request();
       let fr = null; try { fr = r.frame(); } catch (e) { fr = null; }
@@ -218,12 +221,12 @@ async function visitCdp(env, site, opt, engines, mode) {
         rec.blocked.push({ url: r.url().slice(0, 500), type: r.resourceType(), category: c.category, filter: c.filter });
         return route.abort('blockedbyclient');
       }
-      if (mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap') {
+      if (mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap' || mode === 'patch') {
         const c = classifyUrl(engines.block, r.url(), src, ty);
         if (!c) return route.continue();
         const rt = r.resourceType();
         const code = rt === 'script' || rt === 'stylesheet' || rt === 'document';
-        const act = (mode === 'shadow' || mode === 'late' || mode === 'swap') && code ? 'run' : 'fake';
+        const act = (mode === 'shadow' || mode === 'late' || mode === 'swap' || mode === 'patch') && code ? 'run' : 'fake';
         if (rec.blocked.length < 1500) rec.blocked.push({ url: r.url().slice(0, 500), type: rt, category: c.category, filter: c.filter, action: act });
         if (rt === 'websocket') return route.abort('blockedbyclient');
         if (act === 'run') {
@@ -374,6 +377,15 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
         for (const k of keys) if (sw.swap && sw.swap[k] && sw.swap[k].real && sw.swap[k].held) { sw.replay[k] = await ev((kk) => window.__atrReplay(kk), k, 3000); if (page.url() !== url0) { sw.replay[k].navigated = true; break; } }
       }
       out.swap = sw;
+    } else if (mode === 'patch') {
+      await v.page.waitForTimeout(1000);
+      out.patch = { applied: [] };
+      for (const p of (opt.patchMap && opt.patchMap[s.site]) || []) {
+        if (p.inject !== 'load') { out.patch.applied.push({ id: p.id, at: 'start' }); continue; }
+        const r = await v.page.evaluate((c) => { try { (0, eval)(c); return { ok: true }; } catch (e) { return { ok: false, err: String(e).slice(0, 200) }; } }, p.code).catch((e) => ({ ok: false, err: String(e.message).slice(0, 200) }));
+        out.patch.applied.push({ id: p.id, at: 'load', ...r });
+      }
+      await v.page.waitForTimeout(Math.max(0, opt.settle - 1000));
     } else await v.page.waitForTimeout(opt.settle);
     await snap('settle');
     if (opt.shots) {
@@ -381,6 +393,17 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
     }
     await scrollAround(v.page);
     await snap('scrolled');
+    if (mode === 'patch' && out.patch) {
+      out.patch.start_errors = await v.page.evaluate(() => window.__atrPatchErr || []).catch(() => null);
+      out.patch.expect = [];
+      for (const p of (opt.patchMap && opt.patchMap[s.site]) || []) {
+        const ex = p.expect || {}; const r = { id: p.id };
+        if (ex.element_present) r.element_present = await v.page.evaluate((sel) => { try { const e = document.querySelector(sel); if (!e) return false; const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; } catch (err) { return 'bad selector'; } }, ex.element_present).catch(() => null);
+        if (ex.click_works) r.click = await Promise.race([v.page.evaluate((k) => window.__atsTrace.probeKey(k), ex.click_works), new Promise((res) => setTimeout(() => res({ timeout: true }), 3000))]).catch((e) => ({ err: String(e.message).slice(0, 100) }));
+        if (ex.no_error) r.error_seen = v.rec.exceptions.some((e) => (e.text || '').includes(ex.no_error)) || v.rec.console.some((e) => (e.text || '').includes(ex.no_error));
+        out.patch.expect.push(r);
+      }
+    }
     if (opt.targetMap && opt.targetMap[s.site]) out.domlog = await Promise.race([v.page.evaluate(() => window.__atrDom && window.__atrDom()), new Promise((r) => setTimeout(() => r({ timeout: true }), 5000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
     out.hooks = await collectHooks(v.page);
     if (opt.probe > 0 && out.nav && !out.nav.error) out.probe = await probe(v, opt, probeKeys && probeKeys.keys, probeKeys && probeKeys.link);
@@ -412,6 +435,7 @@ async function main() {
   const opt = parseArgs(process.argv.slice(2));
   if (opt.headful) HEADLESS = false;
   if (opt.targets) opt.targetMap = JSON.parse(fs.readFileSync(opt.targets, 'utf8'));
+  if (opt.patches) opt.patchMap = JSON.parse(fs.readFileSync(opt.patches, 'utf8'));
   const all = fs.readFileSync(opt.sites, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
   let sites = opt.only ? all.filter((s) => opt.only.has(s.site)) : all;
   sites = sites.slice(opt.offset, opt.offset + opt.limit);
