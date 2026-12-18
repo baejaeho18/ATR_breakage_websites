@@ -42,6 +42,7 @@ const VER = 4;
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const HOOKS = fs.readFileSync(path.join(HERE, 'extension/hooks.js'), 'utf8');
 const STUBS = fs.readFileSync(path.join(HERE, 'lib/stubs.js'), 'utf8');
+const RTF = fs.readFileSync(path.join(HERE, 'lib/rtfacade.js'), 'utf8');
 const DOMLOG = fs.readFileSync(path.join(HERE, 'lib/domlog.js'), 'utf8');
 const EXT_DIR = path.join(HERE, 'extension');
 
@@ -74,7 +75,7 @@ function parseArgs(argv) {
   o.probe = o.probe === undefined ? 8 : o.probe;
   o.sitesRules = o.sitesRules || '/home/user/atr_data/sites.jsonl';
   o.modes = (o.modes || o.mode || '').split(',').filter(Boolean);
-  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late', 'swap', 'patch'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late,swap,patch');
+  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late', 'swap', 'patch', 'rtf'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late,swap,patch,rtf');
   return o;
 }
 
@@ -164,7 +165,7 @@ function fakeBody(type, url = '') {
 
 async function visitCdp(env, site, opt, engines, mode) {
   const ctx = await env.browser.newContext(UA_VIEWPORT);
-  await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${process.env.STUB_NAMES ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify(process.env.STUB_NAMES.split(',')) + ';' : ''}${mode === 'stub' && !process.env.NO_STUBS ? STUBS : ''}\n${HOOKS}`);
+  await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${process.env.STUB_NAMES ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify(process.env.STUB_NAMES.split(',')) + ';' : ''}${mode === 'stub' && !process.env.NO_STUBS ? STUBS : ''}${mode === 'rtf' ? RTF : ''}\n${HOOKS}`);
   const tk = opt.targetMap && opt.targetMap[site];
   const sn = opt.snapMap && opt.snapMap[site];
   if (tk && tk.length) await ctx.addInitScript(`window.__ATR_KEYS__ = ${JSON.stringify(tk)};\nwindow.__ATR_SNAP__ = ${JSON.stringify(sn || null)};\n${DOMLOG}`);
@@ -203,7 +204,7 @@ async function visitCdp(env, site, opt, engines, mode) {
   }
   const late = { on: false, scripts: [] };
   const atsFrames = new Set(); // URLs of iframe documents classified as ATS
-  if (mode === 'block' || mode === 'fixed' || mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap' || (mode === 'patch' && !process.env.PATCH_VANILLA)) {
+  if (mode === 'block' || mode === 'rtf' || mode === 'fixed' || mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap' || (mode === 'patch' && !process.env.PATCH_VANILLA)) {
     await ctx.route('**/*', (route) => {
       const r = route.request();
       let fr = null; try { fr = r.frame(); } catch (e) { fr = null; }
@@ -218,7 +219,7 @@ async function visitCdp(env, site, opt, engines, mode) {
         if (r.resourceType() === 'script' && fr === page.mainFrame() && late.scripts.length < 60 && !late.scripts.includes(r.url())) late.scripts.push(r.url());
         return route.abort('blockedbyclient');
       }
-      if (mode === 'block') {
+      if (mode === 'block' || mode === 'rtf') {
         const c = classifyUrl(engines.block, r.url(), src, ty);
         if (!c) return route.continue();
         rec.blocked.push({ url: r.url().slice(0, 500), type: r.resourceType(), category: c.category, filter: c.filter });
@@ -388,6 +389,14 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
         for (const k of keys) if (sw.swap && sw.swap[k] && sw.swap[k].real && sw.swap[k].held) { sw.replay[k] = await ev((kk) => window.__atrReplay(kk), k, 3000); if (page.url() !== url0) { sw.replay[k].navigated = true; break; } }
       }
       out.swap = sw;
+    } else if (mode === 'rtf') {
+      // real-time facade: at load+1 s, build stand-ins from this visit's own trace (blocked
+      // requests, queued ATS calls, DOM links); no earlier visit
+      await v.page.waitForTimeout(1000);
+      const t1 = Date.now();
+      out.rtf = await Promise.race([v.page.evaluate((b) => window.__atrRTF.run(b), v.rec.blocked.map((x) => x.url)), new Promise((r) => setTimeout(() => r({ timeout: true }), 5000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
+      out.rtf.at_ms = Date.now() - t0; out.rtf.wall_ms = Date.now() - t1;
+      await v.page.waitForTimeout(Math.max(0, opt.settle - 1000 - (Date.now() - t1)));
     } else if (mode === 'patch') {
       await v.page.waitForTimeout(1000);
       out.patch = { applied: [] };
