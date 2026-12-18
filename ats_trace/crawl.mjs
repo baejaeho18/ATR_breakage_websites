@@ -409,8 +409,9 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
       if (lp) {
         const u0 = v.page.url(); const t1 = Date.now();
         const c = await v.page.evaluate((h) => window.__atsTrace.clickLink('', h), lp.expect.link_navigates).catch((e) => ({ error: String(e.message).slice(0, 100) }));
-        const navd = c && c.found ? await v.page.waitForURL((u) => u.href !== u0, { timeout: 5000 }).then(() => true).catch(() => false) : false;
+        const navd = c && c.found ? await v.page.waitForURL((u) => u.href !== u0, { timeout: 5000, waitUntil: 'commit' }).then(() => true).catch(() => false) : false;
         out.patch.link = { id: lp.id, found: !!(c && c.found), navigated: navd, ms: navd ? Date.now() - t1 : null };
+        if (!navd && lp.expect.js_after) out.patch.link.after = await v.page.evaluate((c2) => { try { return (0, eval)(c2); } catch (e) { return 'err: ' + String(e).slice(0, 100); } }, lp.expect.js_after).catch((e) => 'err: ' + String(e.message).slice(0, 100));
       }
     }
     if (opt.targetMap && opt.targetMap[s.site]) out.domlog = await Promise.race([v.page.evaluate(() => window.__atrDom && window.__atrDom()), new Promise((r) => setTimeout(() => r({ timeout: true }), 5000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));

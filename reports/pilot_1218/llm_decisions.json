@@ -1,0 +1,155 @@
+{
+ "stylenews.ru#F_func": {
+  "decision": "patch",
+  "action": "click_guard+stub",
+  "why": "link handler waits on a tracker callback; adfox global missing"
+ },
+ "katoikos.world#F_func": {
+  "decision": "patch",
+  "action": "click_guard",
+  "why": "same-site link does not navigate; ad loader onload chain"
+ },
+ "metal-hammer.de#F_func": {
+  "decision": "patch",
+  "action": "click_guard+cmp_stub",
+  "why": "site blocks its own scripts until __tcfapi answers"
+ },
+ "target.com.au#F_func": {
+  "decision": "patch",
+  "action": "click_guard",
+  "why": "link does not navigate; GTM onload chain"
+ },
+ "retrohahn.com#F_func": {
+  "decision": "patch",
+  "action": "click_guard",
+  "why": "link does not navigate (chat widget is third-party, not restored)"
+ },
+ "centrumriviera.pl#F_func": {
+  "decision": "patch",
+  "action": "click_guard",
+  "why": "link does not navigate; GTM/cookiebot"
+ },
+ "wdsu.com#F_func": {
+  "decision": "patch",
+  "kind": "cosmetic+ungate",
+  "action": "cosmetic+ungate",
+  "why": "lost target is the anti-adblock scroll pause on body (ad UI); patch = remove gate, collapse empty ad slots",
+  "round": 2
+ },
+ "livenewsnow.com#F_func": {
+  "decision": "patch",
+  "kind": "consent_stub+queue_stub",
+  "action": "consent_stub+queue_stub",
+  "why": "player init waits on taboola loader / __uspapi",
+  "round": 2
+ },
+ "foxnebraska.com#F_func": {
+  "decision": "patch",
+  "kind": "load_dependency",
+  "action": "load_dependency",
+  "why": "userway widget is loaded through the blocked ad loader chain; load the userway script directly",
+  "round": 2
+ },
+ "kcci.com#F_func": {
+  "decision": "patch",
+  "kind": "cosmetic+ungate",
+  "action": "cosmetic+ungate",
+  "why": "lost target is the anti-adblock scroll pause on body (ad UI); patch = remove gate, collapse empty ad slots",
+  "round": 2
+ },
+ "inquirer.com#F_func": {
+  "decision": "patch",
+  "kind": "error_suppress+ungate",
+  "action": "error_suppress+ungate",
+  "why": "ad-shield/html-load replaces page when its script fails; suppress its error path",
+  "round": 2
+ },
+ "kmbc.com#F_func": {
+  "decision": "patch",
+  "kind": "cosmetic+ungate",
+  "action": "cosmetic+ungate",
+  "why": "lost target is the anti-adblock scroll pause on body (ad UI); patch = remove gate, collapse empty ad slots",
+  "round": 2
+ },
+ "pocketnow.com#F_func": {
+  "decision": "patch",
+  "kind": "cosmetic",
+  "action": "cosmetic",
+  "why": "lost target is a recaptcha-owned body handler; patch = collapse empty ad slots left by adsninja",
+  "round": 2
+ },
+ "hotcars.com#F_func": {
+  "decision": "patch",
+  "kind": "cosmetic",
+  "action": "cosmetic",
+  "why": "lost target is a recaptcha-owned body handler; patch = collapse empty ad slots left by adsninja",
+  "round": 2
+ },
+ "marcaclaro.com#F_func": {
+  "decision": "patch",
+  "action": "universal_stub",
+  "why": "ReferenceError cntrUpTag stops menu.js"
+ },
+ "rbbtoday.com#F_func": {
+  "decision": "patch",
+  "kind": "functional_fallback",
+  "action": "functional_fallback",
+  "why": "search box (Google CSE) and Cxense related box lost; stub fbq/cX and build a fallback site search input",
+  "round": 2
+ },
+ "eitb.eus#F_func": {
+  "decision": "patch",
+  "action": "queue_exec_stub",
+  "why": "menu links push a navigation function into _gaq; ga.js is gone so it never runs"
+ },
+ "sante.journaldesfemmes.fr#F_func": {
+  "decision": "patch",
+  "kind": "error_suppress",
+  "action": "error_suppress",
+  "why": "GTM integrity watcher treats blocked script error as violation and stops newsletter/app init; suppress error events",
+  "round": 2
+ },
+ "katu.com#F_func": {
+  "decision": "patch",
+  "kind": "load_dependency",
+  "action": "load_dependency",
+  "why": "deeperdive widget is loaded by the blocked taboola loader; load deeperdive script directly",
+  "round": 2
+ },
+ "13wham.com#F_func": {
+  "decision": "patch",
+  "kind": "load_dependency",
+  "action": "load_dependency",
+  "why": "same as katu: load deeperdive askMeWidget directly",
+  "round": 2
+ },
+ "titantv.com#F_func": {
+  "decision": "patch",
+  "kind": "error_suppress+cosmetic",
+  "action": "error_suppress+cosmetic",
+  "why": "ad-shield/html-load blanks page on script error; suppress error events of blocked scripts, ungate, collapse ad slots",
+  "round": 2
+ },
+ "meteoblue.com#F_func": {
+  "decision": "patch",
+  "action": "queue_exec_stub",
+  "why": "page waits on googletag/pbjs queues"
+ },
+ "supersoluce.com#F_func": {
+  "decision": "patch",
+  "kind": "cosmetic+click_guard",
+  "action": "cosmetic+click_guard",
+  "why": "lost targets are ad close buttons; also dead link: collapse ad slots + guard links + ga stub",
+  "round": 2
+ },
+ "planetf1.com#G_gate": {
+  "decision": "patch",
+  "action": "dom_fix",
+  "why": "request-based ad block wall; remove wall and unlock scroll"
+ },
+ "dumpert.nl#G_gate": {
+  "decision": "patch",
+  "action": "dom_fix",
+  "why": "ad block wall; remove wall and unlock scroll"
+ }
+}
