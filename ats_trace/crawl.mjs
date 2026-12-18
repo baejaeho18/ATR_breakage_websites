@@ -200,7 +200,7 @@ async function visitCdp(env, site, opt, engines, mode) {
     await cdp.send('Profiler.startPreciseCoverage', { callCount: true, detailed: false, allowTriggeredUpdates: false });
   }
   const late = { on: false, scripts: [] };
-  if (mode === 'block' || mode === 'fixed' || mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap' || mode === 'patch') {
+  if (mode === 'block' || mode === 'fixed' || mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap' || (mode === 'patch' && !process.env.PATCH_VANILLA)) {
     await ctx.route('**/*', (route) => {
       const r = route.request();
       let fr = null; try { fr = r.frame(); } catch (e) { fr = null; }
@@ -400,8 +400,17 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
         const ex = p.expect || {}; const r = { id: p.id };
         if (ex.element_present) r.element_present = await v.page.evaluate((sel) => { try { const e = document.querySelector(sel); if (!e) return false; const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; } catch (err) { return 'bad selector'; } }, ex.element_present).catch(() => null);
         if (ex.click_works) r.click = await Promise.race([v.page.evaluate((k) => window.__atsTrace.probeKey(k), ex.click_works), new Promise((res) => setTimeout(() => res({ timeout: true }), 3000))]).catch((e) => ({ err: String(e.message).slice(0, 100) }));
+        if (ex.js) r.js = await v.page.evaluate((c) => { try { return (0, eval)(c); } catch (e) { return 'err: ' + String(e).slice(0, 100); } }, ex.js).catch((e) => 'err: ' + String(e.message).slice(0, 100));
         if (ex.no_error) r.error_seen = v.rec.exceptions.some((e) => (e.text || '').includes(ex.no_error)) || v.rec.console.some((e) => (e.text || '').includes(ex.no_error));
         out.patch.expect.push(r);
+      }
+      // link check last: it leaves the page
+      const lp = ((opt.patchMap && opt.patchMap[s.site]) || []).find((p) => p.expect && p.expect.link_navigates);
+      if (lp) {
+        const u0 = v.page.url(); const t1 = Date.now();
+        const c = await v.page.evaluate((h) => window.__atsTrace.clickLink('', h), lp.expect.link_navigates).catch((e) => ({ error: String(e.message).slice(0, 100) }));
+        const navd = c && c.found ? await v.page.waitForURL((u) => u.href !== u0, { timeout: 5000 }).then(() => true).catch(() => false) : false;
+        out.patch.link = { id: lp.id, found: !!(c && c.found), navigated: navd, ms: navd ? Date.now() - t1 : null };
       }
     }
     if (opt.targetMap && opt.targetMap[s.site]) out.domlog = await Promise.race([v.page.evaluate(() => window.__atrDom && window.__atrDom()), new Promise((r) => setTimeout(() => r({ timeout: true }), 5000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));

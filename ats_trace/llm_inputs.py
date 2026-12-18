@@ -198,12 +198,13 @@ with open(a.out, 'w') as out:
             u = d[4] if d[4] and str(d[4]).startswith('http') else d[2]
             consumers.append({'kind': d[0], 'target': d[1], 'by': d[2] or d[4],
                               'at': snippet(u, d[3], needle=d[1] if d[0] == 'global_read' else None)})
+        dead = []
         if sig == 'F_func':
+            # what the user clicked and what failed: known in the visit (the click and its outcome)
             for c in FC.get(site, [])[:6]:
-                consumers.append({'kind': 'dead_' + c['kind'], 'element': c.get('key'), 'how': c.get('how'),
-                                  'err': c.get('err'), 'handler': c.get('who'),
-                                  'at': None})
-        consumers = consumers[:8]
+                dead.append({'kind': 'dead_' + c['kind'], 'element': c.get('key'), 'href': c.get('href'), 'how': c.get('how'),
+                             'err': c.get('err'), 'handler': c.get('who'), 'at': None})
+        consumers = dead + consumers[:max(2, 8 - len(dead))]
         det = None
         if E:
             det = {'shadow_diff': E.get('shadow_det') or {}, 'block_rules': E.get('block_det') or {}}
