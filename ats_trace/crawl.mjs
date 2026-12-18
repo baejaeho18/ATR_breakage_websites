@@ -82,7 +82,9 @@ const COMMON_ARGS = [
 ];
 const UA_VIEWPORT = { viewport: { width: 1366, height: 900 }, locale: 'en-US', serviceWorkers: 'block', ignoreHTTPSErrors: true };
 
-const PROF_ROOT = '/tmp/claude-0/s/981676060249/scratchpad';
+// a second crawl running alongside must set CRAWL_PROF_ROOT: the cleanup below deletes every extprof-* in it
+const PROF_ROOT = process.env.CRAWL_PROF_ROOT || '/tmp/claude-0/s/981676060249/scratchpad';
+fs.mkdirSync(PROF_ROOT, { recursive: true });
 // profiles left behind by a killed crawl (container restart, ENOSPC): one crawl runs at a time
 for (const d of (fs.existsSync(PROF_ROOT) ? fs.readdirSync(PROF_ROOT) : [])) if (d.startsWith('extprof-')) fs.rmSync(`${PROF_ROOT}/${d}`, { recursive: true, force: true });
 
