@@ -288,7 +288,9 @@ function fakeBody(type, url = '') {
 }
 
 async function visitCdp(env, site, opt, engines, mode) {
-  const ctx = await env.browser.newContext(UA_VIEWPORT);
+  // P3 (LEAK_IN): continue a profile from an earlier visit's storage state (same user, second visit)
+  const stIn = process.env.LEAK_IN && path.join(process.env.LEAK_IN, mode, `${site}.json`);
+  const ctx = await env.browser.newContext(stIn && fs.existsSync(stIn) ? { ...UA_VIEWPORT, storageState: stIn } : UA_VIEWPORT);
   await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${process.env.STUB_NAMES ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify(process.env.STUB_NAMES.split(',')) + ';' : ''}${mode === 'stub' && !process.env.NO_STUBS ? STUBS : ''}${mode === 'rtf' ? RTF : ''}\n${HOOKS}`);
   const tk = opt.targetMap && opt.targetMap[site];
   const sn = opt.snapMap && opt.snapMap[site];
@@ -308,7 +310,16 @@ async function visitCdp(env, site, opt, engines, mode) {
       if (ft && rec.fix_targets.length < 300) rec.fix_targets.push({ id: e.requestId, url: e.request.url.slice(0, 500), type: e.type, rule: ft.slice(0, 300) });
     } catch (err) { /* ignore */ }
   });
-  cdp.on('Network.requestWillBeSent', (e) => rec.net.push({ ev: 'req', id: e.requestId, url: e.request.url.slice(0, 500), method: e.request.method, type: e.type, frame: e.frameId, loader: e.loaderId, ts: T(e.timestamp), wall: e.wallTime, initiator: trimInitiator(e.initiator), redirect_from: e.redirectResponse ? e.redirectResponse.url.slice(0, 300) : undefined, prio: e.request.initialPriority }));
+  // P3 (LEAK): what actually left the browser. ExtraInfo exists only for requests that went to the
+  // network (not for fulfilled / aborted ones) and carries the real Cookie and Referer headers.
+  const LEAK = !!process.env.LEAK;
+  if (LEAK) {
+    rec.xinfo = [];
+    cdp.on('Network.requestWillBeSentExtraInfo', (e) => { const h = e.headers || {}; rec.xinfo.push({ id: e.requestId, cookie: (h.cookie || h.Cookie || '').slice(0, 3000) || undefined, ref: (h.referer || h.Referer || '').slice(0, 500) || undefined, sent: (e.associatedCookies || []).filter((c) => !(c.blockedReasons || []).length).map((c) => c.cookie.name).slice(0, 60) }); });
+    rec.post = [];
+    cdp.on('Network.requestWillBeSent', (e) => { if (e.request.postData && rec.post.length < 3000) rec.post.push({ id: e.requestId, body: e.request.postData.slice(0, 4000) }); });
+  }
+  cdp.on('Network.requestWillBeSent', (e) => rec.net.push({ ev: 'req', id: e.requestId, url: e.request.url.slice(0, LEAK ? 3000 : 500), method: e.request.method, type: e.type, frame: e.frameId, loader: e.loaderId, ts: T(e.timestamp), wall: e.wallTime, initiator: trimInitiator(e.initiator), redirect_from: e.redirectResponse ? e.redirectResponse.url.slice(0, 300) : undefined, prio: e.request.initialPriority }));
   cdp.on('Network.responseReceived', (e) => rec.net.push({ ev: 'resp', id: e.requestId, ts: T(e.timestamp), status: e.response.status, mime: e.response.mimeType, cached: e.response.fromDiskCache || undefined }));
   cdp.on('Network.loadingFinished', (e) => rec.net.push({ ev: 'done', id: e.requestId, ts: T(e.timestamp), bytes: e.encodedDataLength }));
   cdp.on('Network.loadingFailed', (e) => rec.net.push({ ev: 'fail', id: e.requestId, ts: T(e.timestamp), error: e.errorText, blocked: e.blockedReason }));
@@ -659,6 +670,14 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
         }
       } catch (e) { out.src_error = String(e.message).slice(0, 150); }
       out.src_saved = n;
+    }
+    if (process.env.LEAK && v.ctx) {
+      // stored identifiers before the probe touches the page; storage state saved for the second visit
+      try {
+        out.leak_store = { cookies: (await v.ctx.cookies()).map((c) => ({ n: c.name.slice(0, 100), d: c.domain, v: c.value.slice(0, 300), exp: Math.round(c.expires), ho: c.httpOnly || undefined })).slice(0, 400) };
+        out.leak_store.ls = await v.page.evaluate(() => { const o = {}; try { for (let i = 0; i < localStorage.length && i < 200; i++) { const k = localStorage.key(i); o[k.slice(0, 100)] = (localStorage.getItem(k) || '').slice(0, 300); } } catch (e) { /* ignore */ } return o; }).catch(() => ({}));
+        if (process.env.LEAK_STATE) { const f = path.join(process.env.LEAK_STATE, mode, `${s.site}.json`); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(await v.ctx.storageState())); }
+      } catch (e) { out.leak_error = String(e.message).slice(0, 150); }
     }
     if (opt.probe > 0 && out.nav && !out.nav.error) out.probe = await probe(v, opt, probeKeys && probeKeys.keys, probeKeys && probeKeys.link);
     if (mode === 'ext') {
