@@ -1,0 +1,7716 @@
+[
+{
+"site": "1057thexrocks.com",
+"key": "button||sbn-ext-affordance|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+false,
+false,
+28,
+20
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+false,
+false,
+4,
+1
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "광고·추천 위젯 버튼"
+},
+{
+"site": "7sur7.be",
+"key": "body||theme--home|                                    ",
+"kind": "c element absent under stub",
+"who": "https://statics.7sur7.be/js/main-f6d4702fc5.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+1,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+1,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "973rivercountry.com",
+"key": "body||home|                              ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+7,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+4,
+true,
+false,
+4,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "973rivercountry.com",
+"key": "button||sbn-ext-affordance|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+false,
+false,
+25,
+19
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+false,
+false,
+4,
+1
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "광고·추천 위젯 버튼"
+},
+{
+"site": "ads.spotify.com",
+"key": "body|||        ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+4,
+true,
+false,
+1,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "aikatu.jp",
+"key": "div||swiper-container|      ",
+"kind": "d handler not attached under stub",
+"who": "https://aikatu.jp/",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+0,
+0
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+95,
+0
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "aikatu.jp",
+"key": "div||swiper-button-next|",
+"kind": "d handler not attached under stub",
+"who": "https://aikatu.jp/wp-content/themes/new-aikatu/js/swiper.min.js?ver=7.1.5",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+192,
+0
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+1,
+0
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "alean.ru",
+"key": "div|popmechanic-form-39474|popmechanic-reset|  ",
+"kind": "c element absent under stub",
+"who": "https://web-static.mindbox.ru/js/byendpoint/aleanru.js?_=5991743",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+44,
+4
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+44,
+4
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Mindbox 마케팅 팝업"
+},
+{
+"site": "alean.ru",
+"key": "div|popmechanic-container-39474|popmechanic-js-container|",
+"kind": "c element absent under stub",
+"who": "https://web-static.mindbox.ru/js/byendpoint/aleanru.js?_=5991743",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+4
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+4
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Mindbox 마케팅 팝업"
+},
+{
+"site": "alean.ru",
+"key": "div||popmechanic-controls|   ",
+"kind": "c element absent under stub",
+"who": "eval",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+0,
+2
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+0,
+2
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Mindbox 마케팅 팝업"
+},
+{
+"site": "allsoft.ru",
+"key": "body||popmechanic-desktop|                                  ",
+"kind": "z vanilla probe missing",
+"who": "",
+"eff": {
+"cdp": null,
+"block": null,
+"stub": null,
+"shadow": null
+},
+"lab": "Z 클릭 기록 없음",
+"what": ""
+},
+{
+"site": "androidpolice.com",
+"key": "body||w-website|                         ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+false,
+null,
+null,
+null,
+null,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "argeweb.nl",
+"key": "body||page-workonline|                    ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+28,
+3
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+26,
+3
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "asana.com",
+"key": "body||page--blankPageTemplate|         ",
+"kind": "c element absent under stub",
+"who": "https://j.6sc.co/6si.min.js",
+"eff": {
+"cdp": [
+true,
+6,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+6,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "asana.com",
+"key": "form|||",
+"kind": "d handler not attached under stub",
+"who": "https://j.6sc.co/6si.min.js",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+3,
+7
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+3,
+4
+]
+},
+"lab": "D ATS 스크립트가 사이트 요소에 핸들러를 붙임",
+"what": "j.6sc.co"
+},
+{
+"site": "asics.com.tr",
+"key": "button||vl-modal-close|✖",
+"kind": "c element absent under stub",
+"who": "eval",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+8,
+2
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+1
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+8,
+0
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "마케팅 모달"
+},
+{
+"site": "atresmedia.com",
+"key": "body||corporativo|   ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "aussiebum.com",
+"key": "body|ab_body|home|                                          ",
+"kind": "z vanilla probe missing",
+"who": "",
+"eff": {
+"cdp": null,
+"block": null,
+"stub": null,
+"shadow": null
+},
+"lab": "Z 클릭 기록 없음",
+"what": ""
+},
+{
+"site": "bever.nl",
+"key": "body|||       ",
+"kind": "c element absent under stub",
+"who": "https://www.bever.nl/etc.clientlibs/platform-asadventure/clientlibs/clientlib-application.18d6db5faf6a95d96811ff040a675c",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+31,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+15,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "bildderfrau.de",
+"key": "body||font-normal|                        ",
+"kind": "c element absent under stub",
+"who": "https://www.bildderfrau.de/cache-buster-1797352071/html/themes/bdf/dist/prod.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+5,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+5,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "bongino.com",
+"key": "body||d-flex|                                 ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+6,
+true,
+false,
+115,
+10
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+6,
+true,
+false,
+115,
+10
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "book.dmm.com",
+"key": "body|||  ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__ja.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+4,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "braun-hamburg.com",
+"key": "body|html-body|cms-home|             ",
+"kind": "c element absent under stub",
+"who": "https://www.braun-hamburg.com/de/",
+"eff": {
+"cdp": [
+true,
+3,
+true,
+false,
+431,
+6
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+3,
+true,
+false,
+433,
+6
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "bringatrailer.com",
+"key": "body||home|                               ",
+"kind": "c element absent under stub",
+"who": "https://bringatrailer.com/_static/??-eJy1k9FuwjAMRX9oaUDAwx6mfcqUJl4xOHEUJyD29XMHYmhD2mCd1AfHcU7udVy7z8ZzqpCqrWuIILYvmAZ",
+"eff": {
+"cdp": [
+true,
+5,
+true,
+false,
+536,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+5,
+true,
+false,
+70,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "capterra.com",
+"key": "body|__capterra__|v2|  ",
+"kind": "c element absent under stub",
+"who": "https://www.capterra.com/assets-bx-capterra/_next/static/immutable/chunks/0e9a22s3q0qr1.js",
+"eff": {
+"cdp": [
+true,
+12,
+true,
+false,
+5,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+12,
+true,
+false,
+5,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "carcareplus.jp",
+"key": "input|gsc-i-id1|gsc-input|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+6,
+true,
+false,
+5,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+6,
+true,
+false,
+5,
+1
+]
+},
+"lab": "C 차단 목록에 걸린 제3자 기능 UI (복구해야 함)",
+"what": "Google 맞춤 검색(사이트 검색창)"
+},
+{
+"site": "carcareplus.jp",
+"key": "td|gs_tti50|gsib_a|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+1
+]
+},
+"lab": "C 차단 목록에 걸린 제3자 기능 UI (복구해야 함)",
+"what": "Google 맞춤 검색(사이트 검색창)"
+},
+{
+"site": "cinemacafe.net",
+"key": "input|gsc-i-id1|gsc-input|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+6,
+true,
+false,
+2,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+6,
+true,
+false,
+16,
+1
+]
+},
+"lab": "C 차단 목록에 걸린 제3자 기능 UI (복구해야 함)",
+"what": "Google 맞춤 검색(사이트 검색창)"
+},
+{
+"site": "cinemacafe.net",
+"key": "td|gs_tti50|gsib_a|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+1
+]
+},
+"lab": "C 차단 목록에 걸린 제3자 기능 UI (복구해야 함)",
+"what": "Google 맞춤 검색(사이트 검색창)"
+},
+{
+"site": "clutchpoints.com",
+"key": "button||fc-dns-link|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+39,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+false,
+null,
+null,
+null,
+null,
+0
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Funding Choices CMP 링크"
+},
+{
+"site": "communityfibre.co.uk",
+"key": "button|amazon-connect-open-widget-button|acOpenButton-1-0-13",
+"kind": "z vanilla probe missing",
+"who": "",
+"eff": {
+"cdp": null,
+"block": null,
+"stub": null,
+"shadow": null
+},
+"lab": "Z 클릭 기록 없음",
+"what": ""
+},
+{
+"site": "crx7601.com",
+"key": "div|bn-wipe-close-button||  ",
+"kind": "c element absent under stub",
+"who": "<anonymous>",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+3,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+5,
+0
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "전면 광고 닫기"
+},
+{
+"site": "crx7601.com",
+"key": "div|bn_interstitial_close_icon||×",
+"kind": "c element absent under stub",
+"who": "<anonymous>",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+4,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+4,
+0
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "전면 광고 닫기"
+},
+{
+"site": "cyclestyle.net",
+"key": "input|gsc-i-id1|gsc-input|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+6,
+true,
+false,
+5,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+6,
+true,
+false,
+5,
+1
+]
+},
+"lab": "C 차단 목록에 걸린 제3자 기능 UI (복구해야 함)",
+"what": "Google 맞춤 검색(사이트 검색창)"
+},
+{
+"site": "dhl.de",
+"key": "body|||                  ",
+"kind": "d handler not attached under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+0
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "diamond.jp",
+"key": "body|||               ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+1
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+1
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "diariodenavarra.es",
+"key": "button|dn-services-next|dn-arrow| ",
+"kind": "c element absent under stub",
+"who": "<anonymous>",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+7,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+6,
+1
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "diariodenavarra.es",
+"key": "button|dn-services-prev|dn-arrow| ",
+"kind": "c element absent under stub",
+"who": "<anonymous>",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+5,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+3,
+2
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "diariodenavarra.es",
+"key": "div|dn-services-carousel|dn-slider|      ",
+"kind": "c element absent under stub",
+"who": "<anonymous>",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+2,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+2,
+2
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "dni.ru",
+"key": "div||grf-list__erir-btn|i",
+"kind": "c element absent under stub",
+"who": "eval",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+3,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+3,
+1
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "광고 표시(ERID)"
+},
+{
+"site": "dnipro-m.ua",
+"key": "body||body--main|                                           ",
+"kind": "z vanilla probe missing",
+"who": "",
+"eff": {
+"cdp": null,
+"block": null,
+"stub": null,
+"shadow": null
+},
+"lab": "Z 클릭 기록 없음",
+"what": ""
+},
+{
+"site": "dr.dk",
+"key": "div|drcc-overlay||",
+"kind": "c element absent under stub",
+"who": "<anonymous>",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+true,
+0,
+3
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+1
+],
+"shadow": [
+true,
+1,
+true,
+true,
+6,
+4
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "동의 오버레이"
+},
+{
+"site": "ec-store.net",
+"key": "li|rt_pc_auto_top_1_1|col| ",
+"kind": "c element absent under stub",
+"who": "https://rt.rtoaster.jp/r/?a=RTA-fb00-980bf168efa9&m=076505a0-fa1e-11f1-488f-a6892516f328&l=https%3A%2F%2Fwww.ec-store.ne",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+2,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+22,
+5
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Rtoaster 추천 위젯"
+},
+{
+"site": "ec-store.net",
+"key": "li|rt_pc_auto_top_1_2|col| ",
+"kind": "c element absent under stub",
+"who": "https://rt.rtoaster.jp/r/?a=RTA-fb00-980bf168efa9&m=076505a0-fa1e-11f1-488f-a6892516f328&l=https%3A%2F%2Fwww.ec-store.ne",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+1,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+1,
+1
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Rtoaster 추천 위젯"
+},
+{
+"site": "ec-store.net",
+"key": "li|rt_pc_auto_top_1_3|col| ",
+"kind": "c element absent under stub",
+"who": "https://rt.rtoaster.jp/r/?a=RTA-fb00-980bf168efa9&m=076505a0-fa1e-11f1-488f-a6892516f328&l=https%3A%2F%2Fwww.ec-store.ne",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+64,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+1,
+0
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Rtoaster 추천 위젯"
+},
+{
+"site": "elderscrollsonline.com",
+"key": "body||sizer-initialized|                          ",
+"kind": "c element absent under stub",
+"who": "https://esossljs-a.akamaihd.net/e899bac2/eso/kepler/core.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+55,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+false,
+null,
+null,
+null,
+null,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "endesaclientes.com",
+"key": "body|c-connect-c25f04c655|c-connect|                        ",
+"kind": "z vanilla probe missing",
+"who": "",
+"eff": {
+"cdp": null,
+"block": null,
+"stub": null,
+"shadow": null
+},
+"lab": "Z 클릭 기록 없음",
+"what": ""
+},
+{
+"site": "enikos.gr",
+"key": "div||onesignal-bell-launcher-button|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+24,
+12
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+4,
+true,
+false,
+37,
+3
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "OneSignal 푸시 구독 종"
+},
+{
+"site": "envivo.tvazteca.com",
+"key": "body|||  ",
+"kind": "c element absent under stub",
+"who": "https://player.cdn.mdstrm.com/lightning_player/v1.0.132/msp_6223_8a581cd043f12b66a0dd.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+true,
+290,
+15
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+1
+],
+"shadow": [
+true,
+4,
+true,
+true,
+374,
+5
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "equifax.ca",
+"key": "body||chrome|             ",
+"kind": "c element absent under stub",
+"who": "https://www.equifax.ca/combo?browserId=chrome&minifierType=js&languageId=en_US&t=1797386503110&/o/frontend-js-aui-web/au",
+"eff": {
+"cdp": [
+true,
+9,
+true,
+false,
+4,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+9,
+true,
+false,
+4,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "eska.pl",
+"key": "form||es-nl|  ",
+"kind": "c element absent under stub",
+"who": "https://libs.ipresso.pl/jsapi/latest/ipresso-form.esm.js",
+"eff": {
+"cdp": [
+true,
+1,
+false,
+false,
+146,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+false,
+false,
+1,
+0
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "iPresso 뉴스레터 폼"
+},
+{
+"site": "eska.pl",
+"key": "input||es-nl__email|",
+"kind": "c element absent under stub",
+"who": "https://libs.ipresso.pl/jsapi/latest/ipresso-form.esm.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+1,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+1,
+1
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "iPresso 뉴스레터 폼"
+},
+{
+"site": "ethias.be",
+"key": "body||page|     ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "euronics.it",
+"key": "body||fpls-js|                       ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+5,
+true,
+false,
+44,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+5,
+true,
+false,
+44,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "fastnedcharging.com",
+"key": "body|||           ",
+"kind": "c element absent under stub",
+"who": "https://www.fastnedcharging.com/assets/js/main.js?v=3sHZrZbkXJ66PuKWWgpIg2ouhAqsb7Rd5w4eO0A2Vfw",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+2539,
+3
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+2626,
+3
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "fastssh.com",
+"key": "button||fc-list-item-button|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+11,
+35
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+14,
+41
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Funding Choices CMP"
+},
+{
+"site": "fckrasnodar.ru",
+"key": "div||main-nav| ",
+"kind": "d handler not attached under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+1
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+1
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "fckrasnodar.ru",
+"key": "i||prev|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+false,
+false,
+195,
+2
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+false,
+false,
+185,
+2
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "fckrasnodar.ru",
+"key": "li|||",
+"kind": "f vanilla effect = requests only (no DOM change)",
+"who": "",
+"eff": {
+"cdp": [
+true,
+0,
+false,
+false,
+0,
+1
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+179,
+1
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "flazio.com",
+"key": "body||opsNoSocial|      ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+5,
+true,
+false,
+499,
+20
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+8,
+true,
+false,
+226,
+17
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "footballleagueworld.co.uk",
+"key": "body||w-website|                            ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+false,
+null,
+null,
+null,
+null,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "formulapassion.it",
+"key": "div||brid-touch-overlay|",
+"kind": "c element absent under stub",
+"who": "https://services.brid.tv/player/build/brid.min.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+0
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+0
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Brid 광고 플레이어"
+},
+{
+"site": "gables.com",
+"key": "body|||          ",
+"kind": "c element absent under stub",
+"who": "https://tags.tiqcdn.com/utag/adtaxi/gables.com/prod/utag.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+7,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+3
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "gamebusiness.jp",
+"key": "input|gsc-i-id1|gsc-input|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+6,
+true,
+false,
+4,
+2
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+6,
+true,
+false,
+4,
+2
+]
+},
+"lab": "C 차단 목록에 걸린 제3자 기능 UI (복구해야 함)",
+"what": "Google 맞춤 검색(사이트 검색창)"
+},
+{
+"site": "gamemod.blog.fc2.com",
+"key": "a||page-button|TOP ▲",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+0
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "gamespark.jp",
+"key": "input|gsc-i-id1|gsc-input|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+6,
+true,
+false,
+7,
+2
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+6,
+true,
+false,
+7,
+2
+]
+},
+"lab": "C 차단 목록에 걸린 제3자 기능 UI (복구해야 함)",
+"what": "Google 맞춤 검색(사이트 검색창)"
+},
+{
+"site": "gifyagusi.pl",
+"key": "div||google-anno-skip|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+0,
+false,
+false,
+44,
+17
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+0,
+false,
+false,
+41,
+7
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Google 광고 주석"
+},
+{
+"site": "gmanetwork.com",
+"key": "body|||                       ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+"eff": {
+"cdp": [
+true,
+8,
+true,
+false,
+109,
+6
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+7,
+true,
+false,
+130,
+6
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "grammarly.com",
+"key": "body|||                 ",
+"kind": "c element absent under stub",
+"who": "https://j.6sc.co/6si.min.js",
+"eff": {
+"cdp": [
+true,
+8,
+true,
+false,
+0,
+2
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+8,
+true,
+false,
+0,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "greentechmedia.com",
+"key": "body|top-of-page|show-cart-toggle|                          ",
+"kind": "z vanilla probe missing",
+"who": "",
+"eff": {
+"cdp": null,
+"block": null,
+"stub": null,
+"shadow": null
+},
+"lab": "Z 클릭 기록 없음",
+"what": ""
+},
+{
+"site": "gsvs.org",
+"key": "a||bg-primary|Skip to main content",
+"kind": "d handler not attached under stub",
+"who": "https://js.hs-analytics.net/analytics/1797672600000/50135810.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+1
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+1
+]
+},
+"lab": "D ATS 스크립트가 사이트 요소에 핸들러를 붙임",
+"what": "js.hs-analytics.net"
+},
+{
+"site": "harveynorman.co.nz",
+"key": "body||index-index|       ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+87,
+7
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+3,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "haseakio.hatenablog.com",
+"key": "body||page-index|                     ",
+"kind": "c element absent under stub",
+"who": "https://cdn.blog.st-hatena.com/js/hatenablog.js?version=9423340c3831f5b01689bf5b1bc5e0",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "hclips.com",
+"key": "body|||                      ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+0,
+false,
+false,
+487,
+22
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+0,
+false,
+false,
+56,
+16
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "helpsupport.blog.fc2.com",
+"key": "a||page-button|TOP ▲",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+0
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "hokkaido-np.co.jp",
+"key": "input|searchsubmit|search_button|",
+"kind": "d handler not attached under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+1,
+1
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+0,
+1
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "hotcars.com",
+"key": "body||w-website|                            ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+0,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+false,
+null,
+null,
+null,
+null,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "ici.tou.tv",
+"key": "body||ott|        ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+6,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+9,
+3
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "imore.com",
+"key": "body||limit-width|                        ",
+"kind": "c element absent under stub",
+"who": "eval",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "iskon.hr",
+"key": "dialog|V4E1Ve3x||   ",
+"kind": "c element absent under stub",
+"who": "<anonymous>",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+0
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "itmedia.co.jp",
+"key": "body|masterType-top||                                       ",
+"kind": "c element absent under stub",
+"who": "eval",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+0,
+5
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "kauppalehti.fi",
+"key": "body|||                  ",
+"kind": "c element absent under stub",
+"who": "https://www.kauppalehti.fi/static/static/js/lib-react.12ee66ca90.js",
+"eff": {
+"cdp": [
+true,
+12,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+12,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "kitamura.jp",
+"key": "body||ua_chrome|                                      ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+11,
+6
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+5,
+5
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "km77.com",
+"key": "body|||      ",
+"kind": "c element absent under stub",
+"who": "eval",
+"eff": {
+"cdp": [
+true,
+5,
+false,
+false,
+26,
+3
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+5,
+false,
+false,
+26,
+5
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "kompasiana.com",
+"key": "button||fc-dns-link|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+11,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+false,
+null,
+null,
+null,
+null,
+0
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Funding Choices CMP 링크"
+},
+{
+"site": "ladbible.com",
+"key": "article||card_card__DQQQr|",
+"kind": "d handler not attached under stub",
+"who": "eval",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+1
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+1
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "lamire.jp",
+"key": "body|||                               ",
+"kind": "c element absent under stub",
+"who": "https://lamire.jp/wp-content/plugins/wp-user-avatar/assets/js/frontend.min.js?ver=4.18.3",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+29,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+57,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "lasexta.com",
+"key": "body||L6-Home|",
+"kind": "d handler not attached under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+0
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "leggo.it",
+"key": "body||home|                                     ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+82,
+17
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+75,
+15
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "lenovo.com",
+"key": "body|lenovo-helix-ftv-target|page|         ",
+"kind": "c element absent under stub",
+"who": "https://ap-ss.static.pub/s/2026/12/16/files.20261216023238530aee5c4a01e84419099c27cf04f8708ae.js",
+"eff": {
+"cdp": [
+true,
+11,
+true,
+false,
+162,
+17
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+4,
+true,
+false,
+158,
+14
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "lib.hatenablog.com",
+"key": "body||page-index|                   ",
+"kind": "c element absent under stub",
+"who": "https://cdn.blog.st-hatena.com/js/hatenablog.js?version=9423340c3831f5b01689bf5b1bc5e0",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+6,
+11
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+6,
+6
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "lifetime.life",
+"key": "body|page-ltnext-aa0ea60c7c|page-ltnext|                    ",
+"kind": "z vanilla probe missing",
+"who": "",
+"eff": {
+"cdp": null,
+"block": null,
+"stub": null,
+"shadow": null
+},
+"lab": "Z 클릭 기록 없음",
+"what": ""
+},
+{
+"site": "lightrun.com",
+"key": "body||home|                            ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+1240,
+3
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+1240,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "lihatgambar.my.id",
+"key": "form|uploadForm||                   ",
+"kind": "c element absent under stub",
+"who": "https://lihatgambar.my.id/assets/js/ux-engine.js?v=1.3",
+"eff": {
+"cdp": [
+true,
+6,
+true,
+false,
+3,
+2
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+7,
+true,
+false,
+3,
+3
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "lihatgambar.my.id",
+"key": "button|lg_seasonal_btn|lg-seasonal-trigger|",
+"kind": "c element absent under stub",
+"who": "https://lihatgambar.my.id/assets/js/seasonal.js?v=1797510396",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+2,
+4
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+3,
+true,
+false,
+2,
+7
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "lihatgambar.my.id",
+"key": "button|toggleAdvancedBtn|advanced-toggle-btn|  ",
+"kind": "c element absent under stub",
+"who": "https://lihatgambar.my.id/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+4,
+5
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+3,
+true,
+false,
+4,
+3
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "lihatgambar.my.id",
+"key": "div|dropArea|dropzone-area|    ",
+"kind": "c element absent under stub",
+"who": "https://lihatgambar.my.id/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js",
+"eff": {
+"cdp": [
+true,
+3,
+true,
+false,
+1,
+3
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+3,
+true,
+false,
+1,
+4
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "lihatgambar.my.id",
+"key": "body|||                        ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+0,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+4,
+true,
+false,
+0,
+3
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "lonestarconference.org",
+"key": "select||c-events__filter-select|",
+"kind": "d handler not attached under stub",
+"who": "https://dbukjj6eu5tsf.cloudfront.net/assets.sidearmsports.com/responsive/js/bundle.1791396267174.js?bust=0",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+30,
+5
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+0,
+false,
+false,
+0,
+0
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "mediuutiset.fi",
+"key": "body|||                  ",
+"kind": "c element absent under stub",
+"who": "https://www.kauppalehti.fi/static/static/js/lib-react.12ee66ca90.js",
+"eff": {
+"cdp": [
+true,
+12,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+12,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "muscleandfitness.com",
+"key": "body||home|                                                 ",
+"kind": "z vanilla probe missing",
+"who": "",
+"eff": {
+"cdp": null,
+"block": null,
+"stub": null,
+"shadow": null
+},
+"lab": "Z 클릭 기록 없음",
+"what": ""
+},
+{
+"site": "mycar-life.com",
+"key": "input|gsc-i-id1|gsc-input|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+6,
+true,
+false,
+4,
+2
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+6,
+true,
+false,
+4,
+2
+]
+},
+"lab": "C 차단 목록에 걸린 제3자 기능 UI (복구해야 함)",
+"what": "Google 맞춤 검색(사이트 검색창)"
+},
+{
+"site": "natgeo.nikkeibp.co.jp",
+"key": "body||top|              ",
+"kind": "d handler not attached under stub",
+"who": "<anonymous>",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+0
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "nebius.com",
+"key": "body||g-root|                  ",
+"kind": "c element absent under stub",
+"who": "https://nebius.com/_next/static/chunks/framework-b00805b546442cc5.js",
+"eff": {
+"cdp": [
+true,
+12,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+12,
+true,
+false,
+0,
+2
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "ngv.vic.gov.au",
+"key": "body||home|                              ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+1,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+1,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "nkz.cz",
+"key": "a|||Newsletter",
+"kind": "c element absent under stub",
+"who": "<anonymous>",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+3,
+3
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+30,
+3
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "novy.tv",
+"key": "body||home|                              ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+87,
+11
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+85,
+10
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "nurparatodos.com.ar",
+"key": "a||google-anno|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+1,
+6
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+1,
+4
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Google 광고 주석"
+},
+{
+"site": "observatornews.ro",
+"key": "div||onesignal-bell-launcher-button|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+45,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+4,
+true,
+false,
+43,
+1
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "OneSignal 푸시 구독 종"
+},
+{
+"site": "onmeda.de",
+"key": "body||show-navbar|           ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+203,
+3
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+45,
+3
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "ortograf.pl",
+"key": "button||avp-button|",
+"kind": "c element absent under stub",
+"who": "https://player.avplayer.com/script/8.3/v/ui.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+68,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+62,
+6
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "AVPlayer 광고 플레이어"
+},
+{
+"site": "ortograf.pl",
+"key": "avp-content||avp-content|",
+"kind": "c element absent under stub",
+"who": "https://player.avplayer.com/script/8.3/v/ui.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+24,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+27,
+8
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "AVPlayer 광고 플레이어"
+},
+{
+"site": "ortograf.pl",
+"key": "div||avp-main|",
+"kind": "c element absent under stub",
+"who": "https://player.avplayer.com/script/8.3/v/avcplayer.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+6,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+9,
+1
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "AVPlayer 광고 플레이어"
+},
+{
+"site": "ortograf.pl",
+"key": "avp-player-ui||avp-player-ui|",
+"kind": "c element absent under stub",
+"who": "https://player.avplayer.com/script/8.3/v/ui.js",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+6,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+6,
+0
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "AVPlayer 광고 플레이어"
+},
+{
+"site": "paroles2chansons.lemonde.fr",
+"key": "body||font-sans|                                  ",
+"kind": "c element absent under stub",
+"who": "https://paroles2chansons.lemonde.fr/build/assets/app-xmIwZfFv.js",
+"eff": {
+"cdp": [
+true,
+6,
+true,
+false,
+2,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+6,
+true,
+false,
+1,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "pbs.org",
+"key": "body||| ",
+"kind": "c element absent under stub",
+"who": "<anonymous>",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+8,
+8
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+8,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "pearos.xyz",
+"key": "video|ez-video-outstream_html5_api|vjs-tech| ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+false,
+false,
+3,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+false,
+false,
+3,
+0
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Ezoic 광고 동영상"
+},
+{
+"site": "petsbest.com",
+"key": "body|||       ",
+"kind": "c element absent under stub",
+"who": "https://widget.reviews.io/carousel-inline-iframeless/dist.js?_t=2026111920",
+"eff": {
+"cdp": [
+true,
+8,
+true,
+false,
+26,
+5
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+8,
+true,
+false,
+58,
+8
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "play.dictionary.com",
+"key": "body||theme-wp|          ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+6
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "pngtosvg.com",
+"key": "video|ez-video-outstream_html5_api|vjs-tech| ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+false,
+false,
+21,
+20
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+false,
+false,
+0,
+135
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Ezoic 광고 동영상"
+},
+{
+"site": "pngtosvg.com",
+"key": "video|ez-video-ez-4998_html5_api|vjs-tech|",
+"kind": "c element absent under stub",
+"who": "https://go.ezodn.com/beardeddragon/iguana.js?cb=7039e8a6bd",
+"eff": {
+"cdp": [
+true,
+3,
+true,
+false,
+40,
+6
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+3,
+true,
+false,
+0,
+70
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Ezoic 광고 동영상"
+},
+{
+"site": "pngtosvg.com",
+"key": "div||vjs-poster|",
+"kind": "c element absent under stub",
+"who": "https://go.ezodn.com/beardeddragon/iguana.js?cb=7039e8a6bd",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+29,
+2
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+4,
+true,
+false,
+2,
+100
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Ezoic 광고 동영상"
+},
+{
+"site": "pngtosvg.com",
+"key": "button||vjs-big-play-button|",
+"kind": "c element absent under stub",
+"who": "https://go.ezodn.com/beardeddragon/iguana.js?cb=7039e8a6bd",
+"eff": {
+"cdp": [
+true,
+5,
+true,
+false,
+36,
+2
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+5,
+true,
+false,
+1,
+29
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Ezoic 광고 동영상"
+},
+{
+"site": "pngtosvg.com",
+"key": "div|ez-video-ez-4998|video-js|",
+"kind": "c element absent under stub",
+"who": "https://go.ezodn.com/beardeddragon/iguana.js?cb=7039e8a6bd",
+"eff": {
+"cdp": [
+true,
+7,
+true,
+false,
+13,
+3
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+0,
+3
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Ezoic 광고 동영상"
+},
+{
+"site": "pocketnow.com",
+"key": "body||w-website|                          ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+false,
+null,
+null,
+null,
+null,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "prego.ua",
+"key": "body||index|                                   ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+2,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+2,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "proxyscrape.com",
+"key": "body|||    ",
+"kind": "c element absent under stub",
+"who": "https://proxyscrape.com/new-assets/_next/static/chunks/fd9d1056-6265dc8703067780.js",
+"eff": {
+"cdp": [
+true,
+13,
+true,
+false,
+43,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+13,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "proxyscrape.com",
+"key": "button|product-tab-residential|MuiBox-root|Residential",
+"kind": "d handler not attached under stub",
+"who": "https://js-eu1.hs-analytics.net/analytics/1797578400000/144908781.js",
+"eff": {
+"cdp": [
+true,
+1,
+false,
+false,
+48,
+2
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+1,
+false,
+false,
+60,
+2
+]
+},
+"lab": "D ATS 스크립트가 사이트 요소에 핸들러를 붙임",
+"what": "js-eu1.hs-analytics.net"
+},
+{
+"site": "radio-canada.ca",
+"key": "body|||                          ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+5,
+true,
+false,
+16,
+2
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+4,
+true,
+false,
+16,
+3
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "rakuten.ca",
+"key": "body|||                                ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+76,
+18
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+64,
+19
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "renault.ua",
+"key": "body||Product_renault|                                      ",
+"kind": "z vanilla probe missing",
+"who": "",
+"eff": {
+"cdp": null,
+"block": null,
+"stub": null,
+"shadow": null
+},
+"lab": "Z 클릭 기록 없음",
+"what": ""
+},
+{
+"site": "retroradio.hu",
+"key": "button||radio-player-button|",
+"kind": "d handler not attached under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+16,
+3
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+1
+],
+"shadow": [
+true,
+1,
+true,
+false,
+36,
+18
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "retroradio.hu",
+"key": "span||js-radio-player-button|Élő Adás",
+"kind": "d handler not attached under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+16,
+0
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+66,
+7
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "retroradio.hu",
+"key": "div||slick-list|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+6,
+true,
+false,
+30,
+39
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+6,
+true,
+false,
+189,
+1
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "ringcentral.com",
+"key": "body||antialiased|  ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+1,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "scan.netsecurity.ne.jp",
+"key": "input|gsc-i-id1|gsc-input|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+6,
+true,
+false,
+3,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+6,
+true,
+false,
+57,
+1
+]
+},
+"lab": "C 차단 목록에 걸린 제3자 기능 UI (복구해야 함)",
+"what": "Google 맞춤 검색(사이트 검색창)"
+},
+{
+"site": "seat.nl",
+"key": "body||aem-site|              ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+12,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+12,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "seat.nl",
+"key": "button||INDshortcutBtn|",
+"kind": "c element absent under stub",
+"who": "https://cdn.equalweb.com/core/5.1.13/accessibility.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+3,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+2,
+2
+]
+},
+"lab": "C 차단 목록에 걸린 제3자 기능 UI (복구해야 함)",
+"what": "접근성 도구(EqualWeb)"
+},
+{
+"site": "shonenjumpplus.com",
+"key": "body|page-jumpPlus-top||                            ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+32,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+4,
+true,
+false,
+0,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "shonenjumpplus.com",
+"key": "button||slick-prev|Previous",
+"kind": "c element absent under stub",
+"who": "<anonymous>",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+209,
+5
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+210,
+3
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "shonenjumpplus.com",
+"key": "ul||slick-dots|",
+"kind": "c element absent under stub",
+"who": "<anonymous>",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+1,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+1,
+0
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "shonenjumpplus.com",
+"key": "div||slick-list|",
+"kind": "c element absent under stub",
+"who": "<anonymous>",
+"eff": {
+"cdp": [
+true,
+6,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+6,
+true,
+false,
+0,
+0
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "shop.kyivstar.ua",
+"key": "body||body_|        ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+1,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+4,
+true,
+false,
+1,
+3
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "simpmusic.org",
+"key": "body||min-h-screen| ",
+"kind": "c element absent under stub",
+"who": "https://www.simpmusic.org/_next/static/chunks/3eni8xg5krvbv.js",
+"eff": {
+"cdp": [
+true,
+13,
+true,
+false,
+6,
+9
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+13,
+true,
+false,
+0,
+7
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "simpmusic.org",
+"key": "video|ez-video-outstream_html5_api|vjs-tech| ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+false,
+false,
+5,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+false,
+false,
+0,
+0
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Ezoic 광고 동영상"
+},
+{
+"site": "simpsonsworld.com",
+"key": "body||typeramp-inspire|                                     ",
+"kind": "z vanilla probe missing",
+"who": "",
+"eff": {
+"cdp": null,
+"block": null,
+"stub": null,
+"shadow": null
+},
+"lab": "Z 클릭 기록 없음",
+"what": ""
+},
+{
+"site": "snowandrock.com",
+"key": "body|||       ",
+"kind": "c element absent under stub",
+"who": "https://www.snowandrock.com/etc.clientlibs/platform-asadventure/clientlibs/clientlib-application.18d6db5faf6a95d96811ff0",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "sony.jp",
+"key": "body|||                        ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+67,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+4,
+true,
+false,
+67,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "sportsrec.com",
+"key": "body||skybox-auto-collapse|            ",
+"kind": "c element absent under stub",
+"who": "https://j.6sc.co/6si.min.js",
+"eff": {
+"cdp": [
+true,
+3,
+true,
+false,
+39,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+3,
+true,
+false,
+24,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "starwarscelebration.com",
+"key": "body|||           ",
+"kind": "c element absent under stub",
+"who": "https://www.starwarscelebration.com/etc/designs/rx/sitebuilder/clientlib-base.min.ACSHASH38f84fec5c53021c98b96912b404a0c",
+"eff": {
+"cdp": [
+true,
+3,
+true,
+false,
+7,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+3,
+true,
+false,
+3,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "starwarscelebration.com",
+"key": "html||js|",
+"kind": "g ran, no error, less effect under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+0,
+false,
+false,
+1160,
+64
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+0,
+false,
+false,
+15,
+42
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "str.toyokeizai.net",
+"key": "body|||                 ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+1,
+2
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "subaru.com",
+"key": "body|empty-aab66fdd1f|empty|                         ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+92,
+4
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+100,
+7
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "suwen.com.tr",
+"key": "body||antialiased| ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__tr.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+4,
+true,
+false,
+0,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "swatches.interiordefine.com",
+"key": "body||promo-bar--top|                   ",
+"kind": "c element absent under stub",
+"who": "https://swatches.interiordefine.com/",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+34,
+12
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+34,
+11
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "swatches.interiordefine.com",
+"key": "input|email|required-entry|",
+"kind": "d handler not attached under stub",
+"who": "https://s.pinimg.com/ct/lib/main.616d7d37.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+3,
+6
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+3,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+3,
+9
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "swatches.interiordefine.com",
+"key": "button||skipToMain|Skip to main",
+"kind": "d handler not attached under stub",
+"who": "https://js.hs-analytics.net/analytics/1797621600000/23765919.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+5
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+11,
+4
+]
+},
+"lab": "D ATS 스크립트가 사이트 요소에 핸들러를 붙임",
+"what": "js.hs-analytics.net"
+},
+{
+"site": "techrepublic.com",
+"key": "body||skybox-auto-collapse|                  ",
+"kind": "c element absent under stub",
+"who": "https://j.6sc.co/6si.min.js",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+1,
+3
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+1,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "teleculinaria.pt",
+"key": "body||home|                            ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+68,
+2
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+4,
+true,
+false,
+8,
+2
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "telia.no",
+"key": "body|||                          ",
+"kind": "c element absent under stub",
+"who": "https://www.telia.no/static/dist/frontend/mainclient.js?h=0741464-35e810be22f600ecb06cec978f67db7e",
+"eff": {
+"cdp": [
+true,
+12,
+true,
+false,
+2,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+12,
+true,
+false,
+2,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "telia.no",
+"key": "div||humany-trigger|",
+"kind": "c element absent under stub",
+"who": "https://wds.ace.teliacompany.com/wds/24.0.2.patch.1/visitor/js/modules/ace-6098.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+4,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+5,
+3
+]
+},
+"lab": "C 차단 목록에 걸린 제3자 기능 UI (복구해야 함)",
+"what": "고객지원 채팅"
+},
+{
+"site": "thesportster.com",
+"key": "body||w-website|                            ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+false,
+null,
+null,
+null,
+null,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "thesundevils.com",
+"key": "button||satisfi_chat-button|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+3,
+true,
+false,
+12,
+8
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+3,
+true,
+false,
+12,
+8
+]
+},
+"lab": "C 차단 목록에 걸린 제3자 기능 UI (복구해야 함)",
+"what": "고객지원 채팅"
+},
+{
+"site": "threenow.co.nz",
+"key": "body||ember-application|                   ",
+"kind": "c element absent under stub",
+"who": "https://www.threenow.co.nz/assets/vendor-9deee91a839d3ee77a06d4000635fd47.js",
+"eff": {
+"cdp": [
+true,
+10,
+true,
+false,
+1524,
+106
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+10,
+true,
+false,
+1524,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "tobis.de",
+"key": "body||tarteaucitron-modal-open|                             ",
+"kind": "z vanilla probe missing",
+"who": "",
+"eff": {
+"cdp": null,
+"block": null,
+"stub": null,
+"shadow": null
+},
+"lab": "Z 클릭 기록 없음",
+"what": ""
+},
+{
+"site": "topspeed.com",
+"key": "body||w-website|                            ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+0,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+false,
+null,
+null,
+null,
+null,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "topspeed.sk",
+"key": "div||google-anno-skip|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+0,
+false,
+false,
+4,
+12
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+0,
+false,
+false,
+0,
+2
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Google 광고 주석"
+},
+{
+"site": "torotimes.com",
+"key": "body||| ",
+"kind": "c element absent under stub",
+"who": "https://static.chartbeat.com/js/chartbeat.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+20,
+10
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+3,
+true,
+false,
+46,
+25
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "tou.tv",
+"key": "body||ott|        ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+6,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+10,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "tredz.co.uk",
+"key": "body|||                 ",
+"kind": "c element absent under stub",
+"who": "https://static.tredz.co.uk/5.2.0/vue/dist/dotnet/client/assets/index.app-48396b57.js",
+"eff": {
+"cdp": [
+true,
+3,
+false,
+false,
+12,
+16
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+3,
+false,
+false,
+16,
+30
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "trygghansa.se",
+"key": "body|||                     ",
+"kind": "d handler not attached under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+0,
+0
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "tunovelaligera.com",
+"key": "body||home|                                ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+3,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+false,
+null,
+null,
+null,
+null,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "valuable.hatenablog.com",
+"key": "body||page-index|                     ",
+"kind": "c element absent under stub",
+"who": "https://cdn.blog.st-hatena.com/js/hatenablog.js?version=9423340c3831f5b01689bf5b1bc5e0",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+4,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+0,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "vbox7.com",
+"key": "div||onesignal-bell-launcher-button|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+30,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+4,
+true,
+false,
+30,
+1
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "OneSignal 푸시 구독 종"
+},
+{
+"site": "viciados.net",
+"key": "body||home|                                 ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+1,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+false,
+null,
+null,
+null,
+null,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "viz.com",
+"key": "body|||      ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+5,
+true,
+false,
+36,
+8
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+5,
+true,
+false,
+48,
+8
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "wbnq.com",
+"key": "body||home|                              ",
+"kind": "c element absent under stub",
+"who": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+"eff": {
+"cdp": [
+true,
+4,
+true,
+false,
+4,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+false,
+null,
+null,
+null,
+null,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "wbnq.com",
+"key": "button||sbn-ext-affordance|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+false,
+false,
+25,
+20
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+false,
+false,
+0,
+1
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "광고·추천 위젯 버튼"
+},
+{
+"site": "wcpo.com",
+"key": "div|MAD_HOMEPAGE_HEADER|sal--container|",
+"kind": "d handler not attached under stub",
+"who": "https://videoads.ewscloud.com/agency/retention/wallpaper/js/scripps_wallpaper_driver_v3.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+7,
+3
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+0,
+false,
+false,
+3,
+15
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "web2.0calc.com",
+"key": "a||google-anno|",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+211,
+39
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+0,
+0
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "Google 광고 주석"
+},
+{
+"site": "wickedthemusical.com",
+"key": "body||home|                                      ",
+"kind": "c element absent under stub",
+"who": "https://wickedthemusical.com/wp-content/themes/wicked/dist/main.7edb2a1f3fec883963a0.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+2,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+2,
+3
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "wikium.ru",
+"key": "body|||                        ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+0,
+1
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+0,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "word-grabber.com",
+"key": "div|adngin-adhesive-0-adhesive-close|close-adhesive|",
+"kind": "c element absent under stub",
+"who": "https://adengine.snigelweb.com/word-grabber.com/21357-1797246900985/adngin.js",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+1,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+1,
+0
+]
+},
+"lab": "B ATS 제품 자체의 UI (사라지는 게 맞음)",
+"what": "고정 광고 닫기"
+},
+{
+"site": "xatakamovil.com",
+"key": "body||prod|                                                 ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+8,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+8,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "xiaomitools.com",
+"key": "div||st-btn|   ",
+"kind": "d handler not attached under stub",
+"who": "https://platform-api.sharethis.com/js/sharethis.js?ver=1.3.0",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+13,
+1
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+13,
+2
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "yellow.co.nz",
+"key": "body||is-desktop|                        ",
+"kind": "c element absent under stub",
+"who": "https://i1.ypcdn.com/ypnz/vendor/index.bundle.js?f8cc1529f7",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+6,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+true,
+2,
+true,
+false,
+6,
+1
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "yiv.com",
+"key": "div|game-7665|thumb|",
+"kind": "d handler not attached under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+1,
+2
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+1,
+3
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "yiv.com",
+"key": "div|game-7663|thumb|",
+"kind": "d handler not attached under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+1,
+3
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+1,
+2
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "yiv.com",
+"key": "div|game-7662|thumb|",
+"kind": "d handler not attached under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+1,
+true,
+false,
+1,
+2
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+1,
+true,
+false,
+1,
+3
+]
+},
+"lab": "E 사이트 자체 UI가 안 그려지거나 핸들러가 안 붙음 (진짜 L1b)",
+"what": ""
+},
+{
+"site": "yiv.com",
+"key": "html|||",
+"kind": "b handler owned by a blocked ATS script",
+"who": "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/slotcar_library.js",
+"eff": {
+"cdp": [
+true,
+9,
+true,
+false,
+108,
+2
+],
+"block": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"stub": [
+true,
+0,
+false,
+false,
+0,
+0
+],
+"shadow": [
+true,
+9,
+true,
+false,
+108,
+4
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+},
+{
+"site": "zdopravy.cz",
+"key": "body||home|                               ",
+"kind": "c element absent under stub",
+"who": "",
+"eff": {
+"cdp": [
+true,
+2,
+true,
+false,
+0,
+0
+],
+"block": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"stub": [
+false,
+null,
+null,
+null,
+null,
+0
+],
+"shadow": [
+false,
+null,
+null,
+null,
+null,
+0
+]
+},
+"lab": "A 측정 착시: body/html 키에 ATS가 바꾼 class가 들어감",
+"what": ""
+}
+]
