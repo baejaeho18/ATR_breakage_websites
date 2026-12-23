@@ -335,7 +335,9 @@
     }
     return out;
   };
-  const elKey = (el) => { const d = describe(el); const tx = [...el.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent.trim()).join(' ').slice(0, 60); return `${d.tag}|${d.eid || ''}|${(d.cls || '').split(/\s+/)[0] || ''}|${tx}`; };
+  // body/html: one per document; blocking scripts changes their class and direct text nodes, and the old key
+  // (one space per empty text node) then failed to find the same body. Key them by tag; drop empty text nodes.
+  const elKey = (el) => { const d = describe(el); if (d.tag === 'body' || d.tag === 'html') return `${d.tag}|||`; const tx = [...el.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent.trim()).filter(Boolean).join(' ').slice(0, 60); return `${d.tag}|${d.eid || ''}|${(d.cls || '').trim().split(/\s+/)[0] || ''}|${tx}`; };
   trace.keyOf = (i) => { const el = interactives[i] && interactives[i][0].deref(); return el ? elKey(el) : null; };
   // probe the element with this key (as found in another visit); it may have no handlers here
   trace.probeKey = function (key) {

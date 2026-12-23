@@ -11,9 +11,13 @@
   const now = () => Math.round(performance.now() - T0);
   const TAGS = new Set([...KEYS].map((k) => k.split('|')[0]));
   const keyOf = (el) => {
-    const tx = [...el.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent.trim()).join(' ').slice(0, 60);
-    const cls = typeof el.className === 'string' && el.className ? el.className.slice(0, 80) : '';
-    return `${el.tagName.toLowerCase()}|${el.id ? String(el.id).slice(0, 80) : ''}|${cls.split(/\s+/)[0] || ''}|${tx}`;
+    const tag = el.tagName.toLowerCase();
+    // body/html: one per document; their class and direct text nodes change when scripts are blocked
+    // (the old key put one space per empty text node, so a blocked script made "the same body" unfindable)
+    if (tag === 'body' || tag === 'html') return `${tag}|||`;
+    const tx = [...el.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent.trim()).filter(Boolean).join(' ').slice(0, 60);
+    const cls = typeof el.className === 'string' && el.className ? el.className.trim().slice(0, 80) : '';
+    return `${tag}|${el.id ? String(el.id).slice(0, 80) : ''}|${cls.split(/\s+/)[0] || ''}|${tx}`;
   };
   const log = {}; // key -> entry
   const refs = new Map(); // key -> WeakRef(element)
