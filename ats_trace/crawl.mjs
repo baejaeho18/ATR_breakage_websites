@@ -557,6 +557,30 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
     }
     if (opt.targetMap && opt.targetMap[s.site]) out.domlog = await Promise.race([v.page.evaluate(() => window.__atrDom && window.__atrDom()), new Promise((r) => setTimeout(() => r({ timeout: true }), 5000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
     out.hooks = await collectHooks(v.page);
+    // SAVE_SRC=dir (cdp mode): keep the pre-execution inputs for the breakage predictor: the main
+    // document's HTML as served and the source of every non-ATS script (deduplicated by hash)
+    if (process.env.SAVE_SRC && mode === 'cdp') {
+      const D = process.env.SAVE_SRC; const t0 = Date.now(); let n = 0;
+      try {
+        const doc = v.rec.net.find((x) => x.ev === 'req' && x.type === 'Document');
+        if (doc) {
+          const b = await v.cdp.send('Network.getResponseBody', { requestId: doc.id }).catch(() => null);
+          if (b) { fs.mkdirSync(path.join(D, 'html'), { recursive: true }); fs.writeFileSync(path.join(D, 'html', `${s.site}.html.gz`), zlib.gzipSync(b.base64Encoded ? Buffer.from(b.body, 'base64') : b.body)); }
+        }
+        const seen = new Set();
+        for (const sc of v.rec.scripts) {
+          if (Date.now() - t0 > 8000 || n >= 200) break;
+          if (!sc.hash || seen.has(sc.hash) || sc.len > 3e6) continue; seen.add(sc.hash);
+          if (sc.url && sc.url.startsWith('http') && classifyUrl(engines.block, sc.url, `https://${s.site}/`, 'script')) continue;
+          const f = path.join(D, 'src', sc.hash.slice(0, 2), `${sc.hash}.js.gz`);
+          if (fs.existsSync(f)) { n += 1; continue; }
+          const r = await v.cdp.send('Debugger.getScriptSource', { scriptId: sc.id }).catch(() => null);
+          if (!r || typeof r.scriptSource !== 'string') continue;
+          fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, zlib.gzipSync(r.scriptSource)); n += 1;
+        }
+      } catch (e) { out.src_error = String(e.message).slice(0, 150); }
+      out.src_saved = n;
+    }
     if (opt.probe > 0 && out.nav && !out.nav.error) out.probe = await probe(v, opt, probeKeys && probeKeys.keys, probeKeys && probeKeys.link);
     if (mode === 'ext') {
       out.webrequest = await env.sw.evaluate(() => self.__atsNet.splice(0));
