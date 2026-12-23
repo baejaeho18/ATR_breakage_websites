@@ -41,15 +41,30 @@ for e in E:
     burls = {x['url'] for x in BL}; bhosts = {host(u) for u in burls}; bregs = {reg(h) for h in bhosts if h}
     cat = {}
     for x in BL: cat.setdefault(host(x['url']), x.get('category'))
-    init = {}
+    # parents of a request: initiator url + every script url on the initiator stack + whoever made its frame
+    made = {f['frame']: ([x.get('url') for x in f.get('made_by') or []], f.get('parent')) for f in c.get('frames') or []}
+    par = collections.defaultdict(set); docs = collections.defaultdict(list)
     for r in c.get('net') or []:
-        if r.get('ev') == 'req': init.setdefault(r['url'], (r.get('initiator') or {}).get('url') or '')
+        if r.get('ev') != 'req': continue
+        ini = r.get('initiator') or {}
+        ps = {ini.get('url')} | {x.get('url') for x in ini.get('stack') or []}
+        fr, n = r.get('frame'), 0
+        while fr in made and n < 6:
+            ps |= set(made[fr][0]); fr = made[fr][1]; n += 1
+        par[r['url']] |= {x for x in ps if x and x.startswith('http') and x != r['url']}
+        if r.get('type') == 'Document': docs[host(r['url'])].append(r['url'])
+    def anc(u):
+        seen, todo = set(), [u]
+        while todo and len(seen) < 200:
+            x = todo.pop()
+            for p_ in par.get(x, ()):
+                if p_ not in seen: seen.add(p_); todo.append(p_)
+        return seen
     def trace(u):
         h = host(u)
         if u in burls or h in bhosts: return 'cause_direct', cat.get(h) == 'ads' or None
-        i = init.get(u, '')
-        if i and (i in burls or host(i) in bhosts): return 'cause_indirect', cat.get(host(i)) == 'ads' or None
-        if h and reg(h) in bregs: return 'cause_indirect', None
+        hit = [x for x in anc(u) if x in burls or host(x) in bhosts]
+        if hit: return 'cause_indirect', cat.get(host(hit[0])) == 'ads' or None
         return 'no_cause', None
     for k, d in lab.items():
         det = d.get('detail') if isinstance(d, dict) else None
@@ -66,10 +81,10 @@ for e in E:
             if lost:
                 vs = []
                 for h in lost:
-                    if h in bhosts: vs.append('cause_direct'); ats = ats or cat.get(h) == 'ads'
-                    elif any(host(u) == h and (init.get(u, '') in burls or host(init.get(u, '')) in bhosts) for u in init): vs.append('cause_indirect')
-                    elif reg(h) in bregs: vs.append('cause_indirect')
-                    else: vs.append('no_cause')
+                    if h in bhosts: vs.append('cause_direct'); ats = ats or cat.get(h) == 'ads'; continue
+                    t = [trace(u) for u in docs.get(h, [])]
+                    vs.append('cause_indirect' if any(x[0] != 'no_cause' for x in t) else 'no_cause')
+                    ats = ats or any(x[1] for x in t)
                 v = 'cause_direct' if 'cause_direct' in vs else 'cause_indirect' if 'cause_indirect' in vs else 'no_cause'; why = lost[0]
             else: why = 'no host recorded'
         elif k == 'V_fonts':
@@ -79,7 +94,9 @@ for e in E:
             why = ','.join((det or {}).get('fam') or [])[:60]
         elif k == 'M_media':
             m = [u for u in burls if MEDIA.search(u)]
-            v = 'cause_direct' if m else 'no_cause'; why = host(m[0]) if m else 'no media/ad-SDK request blocked'
+            mi = [u for u in par if MEDIA.search(u) and trace(u)[0] == 'cause_indirect'] if not m else []
+            v = 'cause_direct' if m else 'cause_indirect' if mi else 'no_cause'
+            why = host(m[0]) if m else host(mi[0]) if mi else 'no media/ad-SDK request blocked or loaded by blocked code'
             ats = bool(m) and any(re.search(r'ima|ads|vast|teads|aniview|vidazoo|connatix|primis|ex\.co', u, re.I) for u in m)
         elif k == 'N_nav':
             doc = c.get('url') or ''; fin = (c.get('nav') or {}).get('final_url') or ''
