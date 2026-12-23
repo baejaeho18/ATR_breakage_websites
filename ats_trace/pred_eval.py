@@ -15,6 +15,8 @@ import json, collections, random, argparse
 ap = argparse.ArgumentParser()
 ap.add_argument('--units', default='/home/user/atr_data/pred_units.jsonl')
 ap.add_argument('--out', required=True)
+ap.add_argument('--dump', help='write {site: [services predicted safe]} for --dump-model (out-of-fold)')
+ap.add_argument('--dump-model', default='F1+F2 t=0.01')
 a = ap.parse_args()
 U = [json.loads(l) for l in open(a.units)]
 sites = sorted({u['site'] for u in U}); random.Random(11).shuffle(sites)
@@ -35,6 +37,7 @@ for t in (0.005, 0.01, 0.02, 0.05): MODELS[f'F1+F2 t={t}'] = make_f12(t)
 res = {k: collections.Counter() for k in MODELS}
 site_out = {k: collections.Counter() for k in MODELS}
 req_block = {k: [0, 0] for k in MODELS}
+DUMP = collections.defaultdict(list)
 for k_ in range(5):
     train = [u for u in U if fold[u['site']] != k_ and u['label'] != 'unknown']
     test = [u for u in U if fold[u['site']] == k_]
@@ -45,6 +48,7 @@ for k_ in range(5):
         bysite = collections.defaultdict(list)
         for u in test:
             safe = m(u, prior); bysite[u['site']].append((u, safe))
+            if safe and name == a.dump_model: DUMP[u['site']].append(u['svc'])
             req_block[name][0] += u['n'] * safe; req_block[name][1] += u['n']
             if u['label'] == 'unknown': continue
             harm = u['label'].startswith('harm')
@@ -69,4 +73,5 @@ for name in MODELS:
 L += ['', '- 사이트 단위 5겹 교차검증. 서비스 사전(F2)은 학습 폴드에서만 계산.',
       '- "보호됨" = 그 사이트의 harm 서비스를 하나도 safe(차단)로 예측하지 않음. 정답이 culprit 증거가 있는 사례에 한정되므로, 실제 보호율은 이보다 낮을 수 있다.',
       '- F3(1p 정적 스캔)은 원문 수집 후 추가.']
+if a.dump: json.dump(DUMP, open(a.dump, 'w'))
 open(a.out, 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))

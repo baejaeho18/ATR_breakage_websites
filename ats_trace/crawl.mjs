@@ -36,6 +36,77 @@ import { PAGE_STATE } from './lib/pagestate.mjs';
 import { ATS_GLOBALS } from './lib/ats_globals.mjs';
 import { loadBlockingEngine, classifyUrl, loadFixedEngine, fixedDecision, loadFixTargetEngine, fixTarget } from './lib/classify.mjs';
 
+// ---- P5 pre-execution application ----
+// PRE_MAP: {site: [registrable domains predicted safe to block]} (pred_eval.py --dump)
+const PRE = (() => {
+  let m = null;
+  return { block: (site) => { if (!m) m = process.env.PRE_MAP ? JSON.parse(fs.readFileSync(process.env.PRE_MAP, 'utf8')) : {}; return new Set(m[site] || []); } };
+})();
+function regDomain(u) {
+  let h = ''; try { h = new URL(u).hostname; } catch (e) { return ''; }
+  const p = h.split('.');
+  return (p.length > 2 && p[p.length - 1].length === 2 && ['co', 'com', 'ne', 'or', 'ac', 'go'].includes(p[p.length - 2])) ? p.slice(-3).join('.') : p.slice(-2).join('.');
+}
+// EasyList element-hiding rules (generic + this site's), applied as a stylesheet at document start
+// so ad slots never render empty. Extended syntax (#?#, :-abp-, :has-text, ...) is skipped.
+let COSMETIC = null;
+function cosmetic() {
+  if (COSMETIC) return COSMETIC;
+  const gen = []; const bySite = new Map(); const exc = new Map();
+  for (const f of ['easylist_easylist.txt']) {
+    for (const l of fs.readFileSync(path.join(process.env.ATS_LISTS_DIR || '/home/user/atr_data/lists', f), 'utf8').split(/\r?\n/)) {
+      if (!l || l[0] === '!' || l.includes('#?#') || l.includes('#$#') || /:-abp-|:has-text|:contains|:matches-|:upward|:remove|:style|:xpath|:min-text/.test(l)) continue;
+      let i = l.indexOf('#@#');
+      if (i >= 0) { for (const d of l.slice(0, i).split(',')) if (d) { if (!exc.has(d)) exc.set(d, new Set()); exc.get(d).add(l.slice(i + 3)); } continue; }
+      i = l.indexOf('##'); if (i < 0) continue;
+      const doms = l.slice(0, i); const sel = l.slice(i + 2);
+      if (!doms) gen.push(sel);
+      else for (const d of doms.split(',')) if (d && d[0] !== '~') { if (!bySite.has(d)) bySite.set(d, []); bySite.get(d).push(sel); }
+    }
+  }
+  COSMETIC = { gen, bySite, exc };
+  return COSMETIC;
+}
+function collapseScript(site) {
+  const c = cosmetic();
+  const host = site.split('.'); const sels = [...c.gen]; const ex = new Set();
+  for (let k = 0; k < host.length - 1; k++) { const d = host.slice(k).join('.'); for (const x of c.bySite.get(d) || []) sels.push(x); for (const x of c.exc.get(d) || []) ex.add(x); }
+  const css = sels.filter((x) => !ex.has(x)).map((x) => `${x}{display:none!important}`).join('\n');
+  return `(()=>{const s=document.createElement('style');s.id='__atr_collapse';s.textContent=${JSON.stringify(css)};
+const put=()=>{const r=document.documentElement;if(!r)return false;(document.head||r).appendChild(s);return true;};
+if(!put()){const o=new MutationObserver(()=>{if(put())o.disconnect();});o.observe(document,{childList:true,subtree:true});}
+window.__atrCollapseN=${sels.length};})();`;
+}
+// Visible ad slots left empty at settle (the "neutralized but it shows" cost), plus collapse risk:
+// non-ad text hidden by the collapse stylesheet.
+const SLOT_MEASURE = () => {
+  const AD = /(^|[\s#_-])(ad|ads|adv|advert\w*|adslot|ad-slot|adunit|ad-unit|dfp|gpt|sponsor\w*|banner)([\s_-]|$)|google_ads|adsbygoogle|div-gpt-ad|taboola|outbrain|teads|adfox|criteo/i;
+  const vw = innerWidth, vh = innerHeight; const out = { n: 0, area: 0, n_fold: 0, area_fold: 0, filled: 0, list: [] };
+  const seen = new Set();
+  for (const e of document.querySelectorAll('div,ins,aside,section,iframe,span')) {
+    const tag = (e.id || '') + ' ' + (typeof e.className === 'string' ? e.className : '') + ' ' + e.tagName.toLowerCase();
+    if (!AD.test(tag)) continue;
+    let p = e.parentElement, inner = false; while (p) { if (seen.has(p)) { inner = true; break; } p = p.parentElement; } if (inner) continue;
+    const b = e.getBoundingClientRect(); if (b.width < 40 || b.height < 40) continue;
+    const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+    seen.add(e);
+    const media = [...e.querySelectorAll('img,iframe,video,canvas,svg,object,embed')].some((m) => { const r = m.getBoundingClientRect(); return r.width * r.height >= 0.25 * b.width * b.height && getComputedStyle(m).visibility !== 'hidden'; });
+    const text = (e.innerText || '').replace(/\s+/g, '').replace(/^(advertisement|anzeige|publicité|publicidad|pubblicità|реклама|광고|广告|広告|ad|ads)$/i, '').length;
+    if (media || text > 20) { out.filled += 1; continue; }
+    const top = b.top + scrollY, a = b.width * b.height;
+    out.n += 1; out.area += a; if (top < vh) { out.n_fold += 1; out.area_fold += Math.max(0, Math.min(b.bottom, vh) - Math.max(b.top, 0)) * Math.min(b.width, vw); }
+    if (out.list.length < 12) out.list.push({ k: tag.slice(0, 80), w: Math.round(b.width), h: Math.round(b.height), y: Math.round(top) });
+  }
+  out.vp = vw * vh;
+  const st = document.getElementById('__atr_collapse');
+  if (st && st.sheet) {
+    let hid = 0, txt = 0; const ex = [];
+    for (const r of st.sheet.cssRules) { let els; try { els = document.querySelectorAll(r.selectorText); } catch (er) { continue; } for (const el of els) { hid += 1; const t = (el.textContent || '').replace(/\s+/g, ' ').trim(); if (t.length > 200 && !AD.test((el.id || '') + ' ' + (typeof el.className === 'string' ? el.className : ''))) { txt += 1; if (ex.length < 5) ex.push({ sel: r.selectorText.slice(0, 80), t: t.slice(0, 80) }); } } if (hid > 3000) break; }
+    out.collapse = { rules: st.sheet.cssRules.length, hidden: hid, hidden_text_blocks: txt, ex };
+  }
+  return out;
+};
+
 const require = createRequire(import.meta.url);
 const { chromium, request: pwRequest } = require(require.resolve('playwright', { paths: [process.cwd(), '/opt/node-tools/node_modules'] }));
 const VER = 4;
@@ -124,7 +195,7 @@ function parseArgs(argv) {
   o.probe = o.probe === undefined ? 8 : o.probe;
   o.sitesRules = o.sitesRules || '/home/user/atr_data/sites.jsonl';
   o.modes = (o.modes || o.mode || '').split(',').filter(Boolean);
-  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late', 'swap', 'patch', 'rtf', 'rtfs'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late,swap,patch,rtf,rtfs');
+  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late', 'swap', 'patch', 'rtf', 'rtfs', 'pre', 'pre0'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late,swap,patch,rtf,rtfs');
   return o;
 }
 
@@ -224,6 +295,7 @@ async function visitCdp(env, site, opt, engines, mode) {
   if (tk && tk.length) await ctx.addInitScript(`window.__ATR_KEYS__ = ${JSON.stringify(tk)};\nwindow.__ATR_SNAP__ = ${JSON.stringify(sn || null)};\n${DOMLOG}`);
   // patch mode: neutralized load (as shadow) plus candidate patches injected at document start
   for (const p of (mode === 'patch' && opt.patchMap && opt.patchMap[site]) || []) if (p.inject === 'start') await ctx.addInitScript(`try{${p.code}\n}catch(e){(window.__atrPatchErr=window.__atrPatchErr||[]).push(${JSON.stringify(p.id)}+': '+e)}`);
+  if (mode === 'pre') await ctx.addInitScript(collapseScript(site));
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
   const rec = { net: [], scripts: [], exceptions: [], frames: [], lifecycle: [], blocked: [], console: [], fix_targets: [], fixed_allowed: [] };
@@ -257,7 +329,7 @@ async function visitCdp(env, site, opt, engines, mode) {
   }
   const late = { on: false, scripts: [] };
   const atsFrames = new Set(); // URLs of iframe documents classified as ATS
-  if (mode === 'block' || mode === 'rtf' || mode === 'fixed' || mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap' || (mode === 'patch' && !process.env.PATCH_VANILLA)) {
+  if (mode === 'block' || mode === 'rtf' || mode === 'fixed' || mode === 'shadow' || mode === 'pre' || mode === 'pre0' || mode === 'stub' || mode === 'late' || mode === 'swap' || (mode === 'patch' && !process.env.PATCH_VANILLA)) {
     await ctx.route('**/*', (route) => {
       const r = route.request();
       let fr = null; try { fr = r.frame(); } catch (e) { fr = null; }
@@ -278,8 +350,14 @@ async function visitCdp(env, site, opt, engines, mode) {
         rec.blocked.push({ url: r.url().slice(0, 500), type: r.resourceType(), category: c.category, filter: c.filter });
         return route.abort('blockedbyclient');
       }
-      if (mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap' || mode === 'patch') {
+      if (mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap' || mode === 'patch' || mode === 'pre' || mode === 'pre0') {
         let c = classifyUrl(engines.block, r.url(), src, ty);
+        // pre / pre0 (P5): decision made before execution from the predictor map: services predicted
+        // safe are blocked outright; every other ATS request gets the shadow treatment below
+        if (c && (mode === 'pre' || mode === 'pre0') && PRE.block(site).has(regDomain(r.url()))) {
+          if (rec.blocked.length < 1500) rec.blocked.push({ url: r.url().slice(0, 500), type: r.resourceType(), category: c.category, filter: c.filter, action: 'block' });
+          return route.abort('blockedbyclient');
+        }
         // frame lineage (2026-12-18): a request made inside an ATS iframe counts as ATS even if no rule
         // matches it ($third-party rules do not fire when the tracker frame is the source)
         if (!c && process.env.FRAME_LINEAGE) { for (let f = fr; f && f !== page.mainFrame(); f = f.parentFrame()) { const fu = f.url(); if (atsFrames.has(fu) || (fu.startsWith('http') && classifyUrl(engines.block, fu, `https://${site}/`, 'sub_frame'))) { c = { category: 'ats_frame', filter: '(frame lineage)' }; break; } } }
@@ -289,7 +367,7 @@ async function visitCdp(env, site, opt, engines, mode) {
         // SHADOW_BAIT: ad-block detectors fetch a known ad script as bait and inspect the body;
         // give them the real (cookie-less) file. Bait images get their declared size.
         const code = rt === 'script' || rt === 'stylesheet' || rt === 'document' || (!!process.env.SHADOW_BAIT && (rt === 'fetch' || rt === 'xhr' || rt === 'other') && /\.js(\?|$)/.test(r.url().split('#')[0]));
-        const act = (mode === 'shadow' || mode === 'late' || mode === 'swap' || mode === 'patch') && code ? 'run' : 'fake';
+        const act = (mode === 'shadow' || mode === 'late' || mode === 'swap' || mode === 'patch' || mode === 'pre' || mode === 'pre0') && code ? 'run' : 'fake';
         if (rec.blocked.length < 1500) rec.blocked.push({ url: r.url().slice(0, 500), type: rt, category: c.category, filter: c.filter, action: act });
         if (rt === 'websocket') return route.abort('blockedbyclient');
         if (act === 'run') {
@@ -522,6 +600,7 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
       await v.page.waitForTimeout(Math.max(0, opt.settle - 1000));
     } else await v.page.waitForTimeout(opt.settle);
     await snap('settle');
+    if (process.env.SLOTS) out.slots = await Promise.race([v.page.evaluate(SLOT_MEASURE), new Promise((r) => setTimeout(() => r({ timeout: true }), 5000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
     if (process.env.ADJ) out.adj = await Promise.race([v.page.evaluate(() => ({
       text: (document.body ? document.body.innerText : '').slice(0, 40000),
       frames: [...document.querySelectorAll('iframe')].map((f) => { const b = f.getBoundingClientRect(); return { src: (f.src || '').slice(0, 200), w: Math.round(b.width), h: Math.round(b.height) }; }).slice(0, 60),
