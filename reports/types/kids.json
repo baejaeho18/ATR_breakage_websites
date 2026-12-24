@@ -1,0 +1,2581 @@
+[
+{
+"site": "22thepoint.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 1,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "31mag.nl",
+"sg": {
+"block": [],
+"kids": [],
+"shadow": []
+},
+"n_kids": 2,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 4,
+"kids": 4,
+"shadow": 4
+}
+},
+{
+"site": "abc3340.com",
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"kids": [
+"G_gate",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 1,
+"kids": 1,
+"shadow": 3
+}
+},
+{
+"site": "abeautifuldominion.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": true,
+"exc": {
+"block": 1,
+"kids": 1,
+"shadow": 1
+}
+},
+{
+"site": "ads.tekhnodom.ru",
+"sg": {
+"block": [
+"V_blank",
+"V_layout"
+],
+"kids": [
+"V_blank",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "ads2.bid",
+"sg": {
+"block": [
+"V_layout"
+],
+"kids": [
+"V_layout"
+],
+"shadow": [
+"V_fonts"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "bookoffonline.co.jp",
+"sg": {
+"block": [
+"C_content"
+],
+"kids": [
+"M_images"
+],
+"shadow": [
+"M_images"
+]
+},
+"n_kids": 6,
+"kids_loaded": 6,
+"t4": true,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 4,
+"shadow": 0
+}
+},
+{
+"site": "chattanoogacw.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "clickorlando.com",
+"sg": {
+"block": [],
+"kids": [],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "cricket365.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+]
+},
+"n_kids": 2,
+"kids_loaded": 2,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 1
+}
+},
+{
+"site": "cw35.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "cwalbany.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 1,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "cwbaltimore.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 1,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "cwcentralpa.com",
+"sg": {
+"block": [
+"V_layout"
+],
+"kids": [
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 1,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "cwcincinnati.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 1,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "cwcolumbus.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "cwomaha.tv",
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"kids": [
+"G_gate",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "ds.163.com",
+"sg": {
+"block": [
+"M_media",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"M_media",
+"V_blank",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 1,
+"kids": 1,
+"shadow": 0
+}
+},
+{
+"site": "eldo.lu",
+"sg": {
+"block": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "enoteca.co.jp",
+"sg": {
+"block": [
+"C_content"
+],
+"kids": [
+"C_content"
+],
+"shadow": []
+},
+"n_kids": 6,
+"kids_loaded": 6,
+"t4": true,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 3,
+"shadow": 2
+}
+},
+{
+"site": "fortune.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "fox11online.com",
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"kids": [
+"G_gate",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 1,
+"kids": 1,
+"shadow": 2
+}
+},
+{
+"site": "fox28savannah.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 1,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 2
+}
+},
+{
+"site": "fox38corpuschristi.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 1,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "fox42kptm.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 1
+}
+},
+{
+"site": "fox47.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 3,
+"kids": 3,
+"shadow": 5
+}
+},
+{
+"site": "foxbaltimore.com",
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"kids": [
+"G_gate",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 1,
+"kids": 1,
+"shadow": 2
+}
+},
+{
+"site": "foxkansas.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 1,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 2
+}
+},
+{
+"site": "foxla.com",
+"sg": {
+"block": [],
+"kids": [],
+"shadow": []
+},
+"n_kids": 1,
+"kids_loaded": 0,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 1,
+"kids": 1,
+"shadow": 2
+}
+},
+{
+"site": "foxrichmond.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "gamemod.blog.fc2.com",
+"sg": {
+"block": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": true,
+"exc": {
+"block": 3,
+"kids": 3,
+"shadow": 0
+}
+},
+{
+"site": "gingerfulhair.com",
+"sg": {
+"block": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"C_content",
+"V_blank",
+"V_layout"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": true,
+"exc": {
+"block": 8,
+"kids": 9,
+"shadow": 11
+}
+},
+{
+"site": "girisheducation.in",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_blank"
+],
+"shadow": []
+},
+"n_kids": 1,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 0
+}
+},
+{
+"site": "gmapgis.com",
+"sg": {
+"block": [
+"V_blank"
+],
+"kids": [
+"V_blank"
+],
+"shadow": []
+},
+"n_kids": 2,
+"kids_loaded": 1,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 2,
+"kids": 3,
+"shadow": 4
+}
+},
+{
+"site": "golf365.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content",
+"G_gate",
+"V_layout"
+]
+},
+"n_kids": 2,
+"kids_loaded": 2,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 1
+}
+},
+{
+"site": "golfroyale.io",
+"sg": {
+"block": [
+"V_layout"
+],
+"kids": [],
+"shadow": [
+"V_layout"
+]
+},
+"n_kids": 3,
+"kids_loaded": 2,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 0
+}
+},
+{
+"site": "health.confused.com",
+"sg": {
+"block": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 1,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": true,
+"exc": {
+"block": 1,
+"kids": 1,
+"shadow": 0
+}
+},
+{
+"site": "helpsupport.blog.fc2.com",
+"sg": {
+"block": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": true,
+"exc": {
+"block": 3,
+"kids": 3,
+"shadow": 0
+}
+},
+{
+"site": "hotelfountaingate.com.au",
+"sg": {
+"block": [],
+"kids": [],
+"shadow": []
+},
+"n_kids": 9,
+"kids_loaded": 7,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "howdy.id",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 3,
+"kids_loaded": 2,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 0
+}
+},
+{
+"site": "indigenousoap.com",
+"sg": {
+"block": [],
+"kids": [],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 4,
+"kids": 4,
+"shadow": 7
+}
+},
+{
+"site": "indokontraktor.com",
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"kids": [
+"G_gate",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 4,
+"kids_loaded": 2,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 1
+}
+},
+{
+"site": "kdsm17.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 1,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "kedronparkhotel.com.au",
+"sg": {
+"block": [],
+"kids": [],
+"shadow": []
+},
+"n_kids": 9,
+"kids_loaded": 7,
+"t4": true,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 0
+}
+},
+{
+"site": "kinsfarmmarket.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_blank"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "kledgeb.blogspot.com",
+"sg": {
+"block": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 1,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "kmlviewer.nsspot.net",
+"sg": {
+"block": [],
+"kids": [],
+"shadow": []
+},
+"n_kids": 3,
+"kids_loaded": 2,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 0
+}
+},
+{
+"site": "kmph.com",
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"kids": [
+"G_gate",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 2,
+"kids": 1,
+"shadow": 2
+}
+},
+{
+"site": "kmyu.tv",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "kocb.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "kpsssorucevapba.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate"
+],
+"kids": [
+"C_content",
+"G_gate"
+],
+"shadow": []
+},
+"n_kids": 4,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 0
+}
+},
+{
+"site": "ktvl.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "kunptv.com",
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"kids": [
+"G_gate",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 1,
+"kids": 2,
+"shadow": 5
+}
+},
+{
+"site": "lnk.lt",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"M_media"
+],
+"kids": [
+"C_content",
+"G_gate",
+"M_media"
+],
+"shadow": [
+"M_media"
+]
+},
+"n_kids": 1,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 2,
+"shadow": 2
+}
+},
+{
+"site": "loverugbyleague.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+]
+},
+"n_kids": 2,
+"kids_loaded": 2,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 1
+}
+},
+{
+"site": "m.renrenche.com",
+"sg": {
+"block": [
+"V_blank",
+"V_layout"
+],
+"kids": [
+"V_blank",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 3,
+"kids": 3,
+"shadow": 1
+}
+},
+{
+"site": "my.goabode.com",
+"sg": {
+"block": [
+"G_gate",
+"L_placeholder",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"G_gate",
+"L_placeholder",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"V_blank",
+"V_layout"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 1
+}
+},
+{
+"site": "mycbs4.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 1
+}
+},
+{
+"site": "mytv30web.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 1,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "mytvbaltimore.com",
+"sg": {
+"block": [
+"V_layout"
+],
+"kids": [
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 1,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "mytvbuffalo.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 1,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "mytvcharleston.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "mytvdayton.com",
+"sg": {
+"block": [
+"V_layout"
+],
+"kids": [
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "mytvwichita.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "mytvz.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 1,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "nap-camp.com",
+"sg": {
+"block": [],
+"kids": [],
+"shadow": []
+},
+"n_kids": 2,
+"kids_loaded": 2,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 3
+}
+},
+{
+"site": "nbc24.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "nevadasportsnet.com",
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"kids": [
+"G_gate",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 2,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 4
+}
+},
+{
+"site": "onetz.de",
+"sg": {
+"block": [
+"V_layout"
+],
+"kids": [
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 71,
+"kids": 71,
+"shadow": 2
+}
+},
+{
+"site": "pixel.facebook.com",
+"sg": {
+"block": [],
+"kids": [
+"N_nav"
+],
+"shadow": [
+"N_nav"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "planetf1.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+]
+},
+"n_kids": 2,
+"kids_loaded": 2,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 1
+}
+},
+{
+"site": "planetfootball.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+]
+},
+"n_kids": 2,
+"kids_loaded": 2,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 1
+}
+},
+{
+"site": "prizehometickets.com.au",
+"sg": {
+"block": [],
+"kids": [],
+"shadow": []
+},
+"n_kids": 6,
+"kids_loaded": 6,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 2,
+"shadow": 0
+}
+},
+{
+"site": "raleighcw.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "rbbtoday.com",
+"sg": {
+"block": [],
+"kids": [],
+"shadow": []
+},
+"n_kids": 5,
+"kids_loaded": 4,
+"t4": true,
+"nonwall": true,
+"exc": {
+"block": 1,
+"kids": 1,
+"shadow": 3
+}
+},
+{
+"site": "retroradio.hu",
+"sg": {
+"block": [
+"C_content"
+],
+"kids": [
+"C_content"
+],
+"shadow": []
+},
+"n_kids": 1,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": true,
+"exc": {
+"block": 3,
+"kids": 3,
+"shadow": 3
+}
+},
+{
+"site": "roaringapps.com",
+"sg": {
+"block": [
+"V_blank",
+"V_layout"
+],
+"kids": [
+"V_blank",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 3,
+"kids_loaded": 2,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 2,
+"kids": 2,
+"shadow": 0
+}
+},
+{
+"site": "rootzaffiliates.com",
+"sg": {
+"block": [
+"V_layout"
+],
+"kids": [
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "school.yangcongxueyuan.com",
+"sg": {
+"block": [
+"V_blank",
+"V_layout"
+],
+"kids": [
+"V_blank",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 2,
+"kids": 2,
+"shadow": 0
+}
+},
+{
+"site": "sharpen-free-design-generator.netlify.app",
+"sg": {
+"block": [
+"L_placeholder",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"L_placeholder",
+"V_blank",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 1,
+"kids": 1,
+"shadow": 0
+}
+},
+{
+"site": "siouxlandnews.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "southernoregoncw.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "sunnybankhotel.com.au",
+"sg": {
+"block": [],
+"kids": [],
+"shadow": []
+},
+"n_kids": 9,
+"kids_loaded": 7,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "taboolanews.com",
+"sg": {
+"block": [],
+"kids": [],
+"shadow": []
+},
+"n_kids": 1,
+"kids_loaded": 1,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 1
+}
+},
+{
+"site": "taughtie.campusfrance.org",
+"sg": {
+"block": [
+"C_content",
+"V_blank"
+],
+"kids": [
+"C_content",
+"V_blank"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "tauron.pl",
+"sg": {
+"block": [
+"G_gate",
+"L_placeholder",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"G_gate",
+"L_placeholder",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"V_layout"
+]
+},
+"n_kids": 2,
+"kids_loaded": 2,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "telemundoaustin.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 1,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 2
+}
+},
+{
+"site": "tempgmailer.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"L_placeholder"
+]
+},
+"n_kids": 4,
+"kids_loaded": 3,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 0
+}
+},
+{
+"site": "tennis365.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+]
+},
+"n_kids": 2,
+"kids_loaded": 2,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 1
+}
+},
+{
+"site": "theappstore.org",
+"sg": {
+"block": [
+"C_content",
+"G_gate"
+],
+"kids": [
+"C_content",
+"G_gate"
+],
+"shadow": [
+"G_gate"
+]
+},
+"n_kids": 4,
+"kids_loaded": 2,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 0
+}
+},
+{
+"site": "thecw38.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 1,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "thecwtc.com",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 1,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 2
+}
+},
+{
+"site": "thesandshotel.com.au",
+"sg": {
+"block": [
+"V_layout"
+],
+"kids": [
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 9,
+"kids_loaded": 7,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "tii.la",
+"sg": {
+"block": [
+"V_layout"
+],
+"kids": [
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "uclabruins.com",
+"sg": {
+"block": [
+"C_content",
+"L_placeholder"
+],
+"kids": [],
+"shadow": [
+"C_content",
+"L_placeholder"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": false,
+"nonwall": true,
+"exc": {
+"block": 4,
+"kids": 4,
+"shadow": 4
+}
+},
+{
+"site": "updown.fun",
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"kids": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 0
+}
+},
+{
+"site": "upnorthlive.com",
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"kids": [
+"G_gate",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 1,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 1,
+"kids": 1,
+"shadow": 3
+}
+},
+{
+"site": "utv44.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "wabm68.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+},
+{
+"site": "wago.io",
+"sg": {
+"block": [
+"C_content",
+"G_gate"
+],
+"kids": [
+"C_content",
+"G_gate"
+],
+"shadow": []
+},
+"n_kids": 3,
+"kids_loaded": 3,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 0
+}
+},
+{
+"site": "wcti12.com",
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"kids": [
+"G_gate",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 1,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 1,
+"kids": 1,
+"shadow": 2
+}
+},
+{
+"site": "weartv.com",
+"sg": {
+"block": [
+"V_layout"
+],
+"kids": [
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 1,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 1,
+"kids": 1,
+"shadow": 3
+}
+},
+{
+"site": "webcam-binnenvaart.nl",
+"sg": {
+"block": [
+"C_content",
+"M_media",
+"V_layout"
+],
+"kids": [
+"C_content",
+"M_media",
+"V_layout"
+],
+"shadow": [
+"V_layout"
+]
+},
+"n_kids": 2,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 1,
+"shadow": 0
+}
+},
+{
+"site": "wjla.com",
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"kids": [
+"G_gate",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 1,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 1,
+"kids": 1,
+"shadow": 3
+}
+},
+{
+"site": "wlos.com",
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"kids": [
+"G_gate",
+"V_layout"
+],
+"shadow": []
+},
+"n_kids": 1,
+"kids_loaded": 1,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 4,
+"kids": 5,
+"shadow": 6
+}
+},
+{
+"site": "wpgh53.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 1
+}
+},
+{
+"site": "wtwc40.com",
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"kids": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+]
+},
+"n_kids": 0,
+"kids_loaded": 0,
+"t4": true,
+"nonwall": false,
+"exc": {
+"block": 0,
+"kids": 0,
+"shadow": 2
+}
+}
+]

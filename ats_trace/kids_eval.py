@@ -38,7 +38,6 @@ for s in B['sites']:
     if any(V[m] is None for m in MODES): skip['모드 누락'] += 1; continue
     sg = {m: sigs(U1, U2, V[m]) for m in MODES}
     if any(v is None for v in sg.values()): skip['상태 기록 없음'] += 1; continue
-    got = {bare(r['url']) for r in V['kids'].get('net') or [] if r.get('ev') == 'resp' and (r.get('status') or 0) < 400}
     req = {r['id']: bare(r['url']) for r in V['kids'].get('net') or [] if r.get('ev') == 'req'}
     okr = {req.get(r['id']) for r in V['kids'].get('net') or [] if r.get('ev') == 'resp' and (r.get('status') or 0) < 400}
     kk = K.get(s, []); R.append({'site': s, 'sg': {m: sorted(v) for m, v in sg.items()}, 'n_kids': len(kk), 'kids_loaded': sum(1 for k in kk if bare(k['url']) in okr),
