@@ -34,7 +34,8 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { PAGE_STATE } from './lib/pagestate.mjs';
 import { ATS_GLOBALS } from './lib/ats_globals.mjs';
-import { loadBlockingEngine, classifyUrl, loadFixedEngine, fixedDecision, loadFixTargetEngine, fixTarget } from './lib/classify.mjs';
+import { loadBlockingEngine, classifyUrl, loadFixedEngine, fixedDecision, loadFixTargetEngine, fixTarget, loadCosmeticEngine, etld1 } from './lib/classify.mjs';
+import { extractFeaturesFromDOM, DOMMonitor } from '@ghostery/adblocker-content';
 
 // ---- P5 pre-execution application ----
 // PRE_MAP: {site: [registrable domains predicted safe to block]} (pred_eval.py --dump)
@@ -195,7 +196,7 @@ function parseArgs(argv) {
   o.probe = o.probe === undefined ? 8 : o.probe;
   o.sitesRules = o.sitesRules || '/home/user/atr_data/sites.jsonl';
   o.modes = (o.modes || o.mode || '').split(',').filter(Boolean);
-  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late', 'swap', 'patch', 'rtf', 'rtfs', 'pre', 'pre0'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late,swap,patch,rtf,rtfs');
+  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late', 'swap', 'patch', 'rtf', 'rtfs', 'pre', 'pre0', 'block8', 'fixed8'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late,swap,patch,rtf,rtfs');
   return o;
 }
 
@@ -298,9 +299,42 @@ async function visitCdp(env, site, opt, engines, mode) {
   // patch mode: neutralized load (as shadow) plus candidate patches injected at document start
   for (const p of (mode === 'patch' && opt.patchMap && opt.patchMap[site]) || []) if (p.inject === 'start') await ctx.addInitScript(`try{${p.code}\n}catch(e){(window.__atrPatchErr=window.__atrPatchErr||[]).push(${JSON.stringify(p.id)}+': '+e)}`);
   if (mode === 'pre') await ctx.addInitScript(collapseScript(site));
+  // LISTS8: element hiding + scriptlets of the 8 lists, in block (no exceptions) and fixed (as published)
+  const cosEng = engines.cosmetic ? engines.cosmetic[mode] : null;
+  const cosRec = cosEng ? { base_css: 0, scriptlets: 0, extended_skipped: 0, dom_rounds: 0, dom_css: 0 } : null;
+  if (cosEng) {
+    const dom = etld1(`https://${site}/`) || site;
+    const c = cosEng.getCosmeticsFilters({ url: `https://${site}/`, hostname: site, domain: dom, getBaseRules: true, getInjectionRules: true, getExtendedRules: true, getRulesFromHostname: true, getRulesFromDOM: false });
+    cosRec.base_css = (c.styles || '').length; cosRec.scriptlets = (c.scripts || []).length; cosRec.extended_skipped = (c.extended || []).length;
+    // at document start in the page world, top document and same-site frames only (what a content script does)
+    await ctx.addInitScript(`(()=>{if(!(location.hostname===${JSON.stringify(dom)}||location.hostname.endsWith(${JSON.stringify('.' + dom)})))return;
+${(c.scripts || []).map((x) => `try{${x}\n}catch(e){}`).join('\n')}
+const s=document.createElement('style');s.id='__atr_cos';s.textContent=${JSON.stringify(c.styles || '')};
+const put=()=>{const r=document.documentElement;if(!r)return false;(document.head||r).appendChild(s);return true;};
+if(!put()){const o=new MutationObserver(()=>{if(put())o.disconnect();});o.observe(document,{childList:true,subtree:true});}})();`);
+  }
   const page = await ctx.newPage();
+  if (cosEng) {
+    // generic hiding rules keyed by the classes / ids / hrefs present in the DOM: poll like a content
+    // script's MutationObserver would (every 500 ms for the whole visit)
+    const dom = etld1(`https://${site}/`) || site; let started = false;
+    const mon = new DOMMonitor((u) => {
+      if (u.type !== 'features') return;
+      const r = cosEng.getCosmeticsFilters({ url: page.url(), hostname: site, domain: dom, ...u, getBaseRules: false, getInjectionRules: false, getExtendedRules: false, getRulesFromHostname: false, getRulesFromDOM: true });
+      if (r.styles) { cosRec.dom_css += r.styles.length; page.mainFrame().addStyleTag({ content: r.styles }).catch(() => {}); }
+    });
+    page.on('framenavigated', async (f) => {
+      if (f !== page.mainFrame() || started || !f.url().startsWith('http')) return;
+      started = true;
+      for (let i = 0; i < 120 && !page.isClosed(); i++) {
+        try { mon.handleNewFeatures(await page.mainFrame().$$eval(':root', extractFeaturesFromDOM)); cosRec.dom_rounds += 1; } catch (e) { /* navigating */ }
+        await new Promise((r) => setTimeout(r, 500));
+      }
+    });
+  }
   const cdp = await ctx.newCDPSession(page);
   const rec = { net: [], scripts: [], exceptions: [], frames: [], lifecycle: [], blocked: [], console: [], fix_targets: [], fixed_allowed: [] };
+  if (cosRec) rec.cosmetic = cosRec;
   const ctxFrame = new Map();
   cdp.on('Runtime.executionContextCreated', (e) => { const f = e.context.auxData && e.context.auxData.frameId; if (f) ctxFrame.set(e.context.id, f); });
   const T = (ts) => ts; // CDP monotonic seconds; converted using wallTime of first request below
@@ -358,7 +392,8 @@ async function visitCdp(env, site, opt, engines, mode) {
       if (mode === 'block' || mode === 'rtf') {
         const c = classifyUrl(engines.block, r.url(), src, ty);
         if (!c) return route.continue();
-        rec.blocked.push({ url: r.url().slice(0, 500), type: r.resourceType(), category: c.category, filter: c.filter });
+        rec.blocked.push({ url: r.url().slice(0, 500), type: r.resourceType(), category: c.category, filter: c.filter, ...(c.redirect ? { action: 'redirect' } : {}) });
+        if (c.redirect) return route.fulfill(c.redirect.contentType.endsWith(';base64') ? { body: Buffer.from(c.redirect.body, 'base64'), contentType: c.redirect.contentType.slice(0, -7) } : { body: c.redirect.body, contentType: c.redirect.contentType });
         return route.abort('blockedbyclient');
       }
       if (mode === 'shadow' || mode === 'stub' || mode === 'late' || mode === 'swap' || mode === 'patch' || mode === 'pre' || mode === 'pre0') {
@@ -473,7 +508,10 @@ async function probe(v, opt, keys, linkKey) {
   return out;
 }
 
-async function runSite(env, s, opt, engines, mode, probeKeys) {
+// modes block8 / fixed8: block / fixed with the 8 target lists (request rules + element hiding +
+// scriptlets) instead of EasyList + EasyPrivacy request rules; same code path, other engines
+async function runSite(env, s, opt, engines, modeName, probeKeys) {
+  const m8 = /8$/.test(modeName); const mode = m8 ? modeName.slice(0, -1) : modeName; if (m8) engines = engines.e8;
   const url = `https://${s.site}/`;
   const t0 = Date.now();
   const v = mode === 'ext' ? await visitExt(env) : await visitCdp(env, s.site, opt, engines, mode === 'rtfs' ? 'rtf' : mode);
@@ -481,7 +519,7 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
   // its rendering is the source of the stand-ins (no earlier visit)
   const sv = mode === 'rtfs' ? await visitCdp(env, s.site, opt, engines, 'shadow') : null;
   const svLoad = sv ? sv.page.goto(url, { waitUntil: 'load', timeout: 30000 }).then(() => Date.now() - t0).catch(() => null) : null;
-  const out = { site: s.site, url, mode, v: VER, started: t0, nav: null, error: null };
+  const out = { site: s.site, url, mode: modeName, v: VER, started: t0, nav: null, error: null };
   try {
     try {
       const resp = await v.page.goto(url, { waitUntil: 'load', timeout: 30000 });
@@ -620,7 +658,7 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
       doc: { h: document.documentElement.scrollHeight, overflow: getComputedStyle(document.body || document.documentElement).overflow, html_cls: document.documentElement.className.slice(0, 200) },
     })), new Promise((r) => setTimeout(() => r({ timeout: true }), 6000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
     if (opt.shots) {
-      try { const d = path.join(opt.shots, mode); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, `${s.site}.jpg`), await v.page.screenshot(process.env.FULLSHOT ? { type: 'jpeg', quality: 80, fullPage: true, timeout: 15000 } : { type: 'jpeg', quality: 40, timeout: 8000 })); out.shot = true; } catch (e) { out.shot = false; }
+      try { const d = path.join(opt.shots, modeName); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, `${s.site}.jpg`), await v.page.screenshot(process.env.FULLSHOT ? { type: 'jpeg', quality: 80, fullPage: true, timeout: 15000 } : { type: 'jpeg', quality: 40, timeout: 8000 })); out.shot = true; } catch (e) { out.shot = false; }
     }
     await scrollAround(v.page);
     await snap('scrolled');
@@ -671,6 +709,7 @@ async function runSite(env, s, opt, engines, mode, probeKeys) {
       } catch (e) { out.src_error = String(e.message).slice(0, 150); }
       out.src_saved = n;
     }
+    if (v.rec && v.rec.cosmetic) out.cosmetic = v.rec.cosmetic;
     if (process.env.LEAK && v.ctx) {
       // stored identifiers before the probe touches the page; storage state saved for the second visit
       try {
@@ -722,6 +761,11 @@ async function main() {
     fixed: opt.modes.includes('fixed') ? loadFixedEngine(opt.lists, opt.sitesRules) : null,
     target: loadFixTargetEngine(opt.sitesRules),
   };
+  if (opt.modes.some((m) => /8$/.test(m))) {
+    const d8 = process.env.LISTS8 || '/home/user/atr_data/lists8';
+    engines.e8 = { block: loadBlockingEngine(opt.lists, d8), fixed: opt.modes.includes('fixed8') ? loadFixedEngine(opt.lists, opt.sitesRules, d8) : null, target: engines.target,
+      cosmetic: process.env.NO_COSMETIC ? null : { ...(opt.modes.includes('block8') ? { block: loadCosmeticEngine(d8, false) } : {}), ...(opt.modes.includes('fixed8') ? { fixed: loadCosmeticEngine(d8, true) } : {}) } };
+  }
   console.error(`[${opt.modes.join(',')}] ${todo.length}/${sites.length} sites to visit, ${opt.workers} workers`);
   let done = 0;
   const started = Date.now();

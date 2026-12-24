@@ -12,24 +12,45 @@ function blockingText(file) {
     .join('\n');
 }
 
-export function loadBlockingEngine(listsDir) {
+// d=<dir> (crawler modes block8 / fixed8, LISTS8=<dir>): the 8 target lists (P0) instead of EasyList + EasyPrivacy. Categories keep the
+// engine-per-category shape; the order of L8 is the match priority.
+const L8 = { tracking: ['easyprivacy', 'peterlowe', 'ubo_privacy', 'adguard_tracking'], ads: ['easylist'], antiadblock: ['antiadblock'], social: ['fanboy_social'], annoyance: ['fanboy_annoyance'] };
+const l8 = (dir, names, keepExc) => names.map((n) => (keepExc ? fs.readFileSync(path.join(dir, `${n}.txt`), 'utf8') : blockingText(path.join(dir, `${n}.txt`)))).join('\n');
+function withResources(e, dir) {
+  const r = path.join(dir, 'resources.json');
+  if (fs.existsSync(r)) { const t = fs.readFileSync(r, 'utf8'); e.updateResources(t, String(t.length)); }
+  return e;
+}
+// Cosmetic part of the 8 lists (element hiding + scriptlets). block: exceptions (#@#) removed, like
+// the request rules; fixed: the lists as published.
+export function loadCosmeticEngine(dir, keepExc) {
+  const txt = Object.values(L8).flat().map((n) => fs.readFileSync(path.join(dir, `${n}.txt`), 'utf8')).join('\n')
+    .split(/\r?\n/).filter((l) => keepExc || !/#@[?$%]?#/.test(l)).join('\n');
+  return withResources(FiltersEngine.parse(txt, { loadNetworkFilters: false, loadCosmeticFilters: true }), dir);
+}
+
+export function loadBlockingEngine(listsDir, d = null) {
+  if (d) {
+    return Object.fromEntries(Object.entries(L8).map(([c, names]) => [c, withResources(FiltersEngine.parse(l8(d, names, false), { loadCosmeticFilters: false, debug: true }), d)]));
+  }
   return {
     ads: FiltersEngine.parse(blockingText(path.join(listsDir, 'easylist_easylist.txt')), { loadCosmeticFilters: false, debug: true }),
     tracking: FiltersEngine.parse(blockingText(path.join(listsDir, 'easylist_easyprivacy.txt')), { loadCosmeticFilters: false, debug: true }),
   };
 }
 
-const cache = new Map();
+const caches = new WeakMap();
 // -> {category, filter} or null
 export function classifyUrl(engine, url, sourceUrl, type = 'script') {
   if (!/^https?:/.test(url)) return null;
   const key = `${type}|${sourceUrl ? etld1(sourceUrl) : ''}|${url}`;
+  let cache = caches.get(engine); if (!cache) { cache = new Map(); caches.set(engine, cache); }
   if (cache.has(key)) return cache.get(key);
   let out = null;
   const req = Request.fromRawDetails({ url, sourceUrl, type });
-  for (const cat of ['tracking', 'ads']) {
+  for (const cat of Object.keys(engine)) {
     const m = engine[cat].match(req);
-    if (m.match) { out = { category: cat, filter: m.filter ? m.filter.toString() : null }; break; }
+    if (m.match) { out = { category: cat, filter: m.filter ? m.filter.toString() : null }; if (m.redirect) out.redirect = m.redirect; break; }
   }
   if (cache.size > 200000) cache.clear();
   cache.set(key, out);
@@ -53,10 +74,13 @@ function fixRules(sitesFile) {
 // "fixed": what a current blocker does for this site. Full lists (blocking + their own
 // exceptions) plus every site's fix rules (all but 11 are $domain-scoped, so they do not
 // leak to other sites). -> {action: 'allow'|'block'|'redirect', category, filter}
-export function loadFixedEngine(listsDir, sitesFile) {
+export function loadFixedEngine(listsDir, sitesFile, d = null) {
   const full = (f) => fs.readFileSync(path.join(listsDir, f), 'utf8');
   const extra = fixRules(sitesFile).join('\n');
   const opts = { loadCosmeticFilters: false, debug: true };
+  if (d) {
+    return Object.fromEntries(Object.entries(L8).map(([c, names]) => [c, withResources(FiltersEngine.parse(`${l8(d, names, true)}\n${extra}`, opts), d)]));
+  }
   return {
     ads: FiltersEngine.parse(`${full('easylist_easylist.txt')}\n${extra}`, opts),
     tracking: FiltersEngine.parse(`${full('easylist_easyprivacy.txt')}\n${extra}`, opts),
@@ -67,7 +91,7 @@ export function fixedDecision(engine, url, sourceUrl, type = 'script') {
   if (!/^https?:/.test(url)) return { action: 'allow' };
   const req = Request.fromRawDetails({ url, sourceUrl, type });
   let allowedBy = null;
-  for (const cat of ['tracking', 'ads']) {
+  for (const cat of Object.keys(engine)) {
     const m = engine[cat].match(req);
     const isRedirect = m.filter && typeof m.filter.isRedirect === 'function' && m.filter.isRedirect();
     if (m.match && (m.redirect || isRedirect)) return { action: 'redirect', category: cat, filter: m.filter ? m.filter.toString() : null };
