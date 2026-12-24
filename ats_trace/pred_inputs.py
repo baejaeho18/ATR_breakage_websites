@@ -42,7 +42,7 @@ def feat():
         for k, r in DOMc.items(): f['dom_' + k] = len(r.findall(low))
         inl = ' '.join(re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', html, flags=re.S | re.I)); f['inl_len'] = len(inl)
         js = []
-        for run in ('runs_v4_rep1', 'runs_v4'):
+        for run in ('runs_v4_rep1', 'runs_v4', 'runs_v4_neg'):
             try: v = json.load(gzip.open(f'{A}/{run}/cdp/{s}.json.gz')); break
             except Exception: v = None
         tot = 0
@@ -86,10 +86,14 @@ def ev():
     U = collections.defaultdict(list)
     for l in open(f'{A}/pred_units.jsonl'): u = json.loads(l); U[u['site']].append(u)
     svc_n = collections.Counter(u['svc'] for s in F for u in U.get(s, [])); TOP = [k for k, v in svc_n.most_common(150)]
+    NEG = {json.loads(l)['site'] for l in open(f'{A}/sites_neg2000.jsonl')}; rnd = set()
     rows = []
     for s, f in F.items():
         if 'real' in lc[s]: y = 1
-        elif lc[s] & {'unjudged', 'unclear'} or 'pending' in st[s] or not st[s]: continue
+        elif lc[s] & {'unjudged', 'unclear'} or 'pending' in st[s]: continue
+        elif not st[s]:
+            if s not in NEG: continue
+            y = 0; rnd.add(s)
         else: y = 0
         kind = None
         if y: kind = 'wall' if (s in gate or (s in FJ and FJ[s]['manual'] == 'real' and FJ[s]['reason'] in wall_r)) else 'other'
@@ -111,7 +115,7 @@ def ev():
     o = ['# 실행 전 입력으로 깨짐을 얼마나 맞히나 (빠른 측정)\n',
          f'단위는 사이트다. 원문(서버가 준 HTML + vanilla 방문의 비ATS 스크립트)을 저장해 둔 사이트 중 확정 라벨이 있는 {len(rows):,}개를 썼다: '
          f'차단 시 깨짐 {pc(npos, len(rows))} (경고창·벽 {nw}, 그 외 {no}), 안 깨짐 {pc(len(rows) - npos, len(rows))}. '
-         '안 깨짐 사이트는 모두 v1 신호가 한 번은 켜졌던 사이트라서 무작위 사이트보다 구별이 어렵다. 5겹 교차검증, 예측은 모두 학습에 안 쓴 겹에서 나온 값이다.\n',
+         f'안 깨짐 사이트는 두 종류다: 신호가 한 번은 켜졌지만 잡음으로 판정된 사이트 {len(rows) - npos - len(rnd):,}개와, v1 신호가 한 번도 켜지지 않은 사이트에서 무작위로 뽑은 {len(rnd):,}개. 5겹 교차검증, 예측은 모두 학습에 안 쓴 겹에서 나온 값이다.\n',
          '## 입력을 하나씩 더할 때\n',
          '| 입력 | 특징 수 | AUC | 평균 정밀도 | 재현율 50%일 때 정밀도 | 재현율 80%일 때 정밀도 | 깨짐 10%만 놓칠 때 안 깨짐 사이트를 걸러내는 비율 |', '|---|---|---|---|---|---|---|']
     skf = StratifiedKFold(5, shuffle=True, random_state=11); P = {}
@@ -128,10 +132,14 @@ def ev():
     o.append(f'\n- 기준: 무작위로 찍으면 정밀도 {100*npos/len(rows):.1f}%, AUC 0.5.')
     p = P['I3 + 1p·인라인 정적 분석']
     o += ['', '## 깨짐 종류별 (전체 입력 I3)\n', '| 종류 | 사이트 | AUC (안 깨짐과 구별) | 상위 예측 20% 안에 든 비율 |', '|---|---|---|---|']
+    isr = np.array([r[0] in rnd for r in rows]); o_neg = ['', '## 안 깨짐 사이트 종류별 (전체 입력 I3)\n', '| 안 깨짐 사이트 | 사이트 | AUC (깨짐과 구별) |', '|---|---|---|']
+    for nm, m in (('신호가 켜졌지만 잡음으로 판정', (y == 1) | ((y == 0) & ~isr)), ('신호가 켜진 적 없음 (무작위)', (y == 1) | isr)):
+        o_neg.append(f'| {nm} | {int((m & (y == 0)).sum()):,} | {roc_auc_score(y[m], p[m]):.3f} |')
     thr = np.sort(p)[::-1][int(0.2 * len(p))]
     for k in ('wall', 'other'):
         m = np.array([kk == k or yy == 0 for kk, yy in zip(kinds, y)]); mk = np.array([kk == k for kk in kinds])
         o.append(f"| {'경고창·벽' if k == 'wall' else '그 외 (안 뜸·콘텐츠 손실)'} | {mk.sum()} | {roc_auc_score(y[m], p[m]):.3f} | {pc(int((p[mk] >= thr).sum()), int(mk.sum()))} |")
+    o += o_neg
     # single rules
     o += ['', '## 단일 규칙 (학습 없음)\n', '| 규칙 | 걸린 사이트 | 그중 깨짐 (정밀도) | 깨짐 중 걸림 (재현율) | 경고창·벽 중 걸림 |', '|---|---|---|---|---|']
     W = np.array([k == 'wall' for k in kinds])
@@ -150,7 +158,7 @@ def ev():
     o += ['', '## 가장 많이 쓰인 특징 (전체 입력)\n'] + [f'- {k} ({100*v:.1f}%)' for v, k in top]
     o += ['', '## 한계\n', '- 사이트 단위 "깨지나"만 예측했다. 자원 단위 수준(API·callback / load 체크 / timeout / 응답 형식)과 content 종류 구별은 자원 단위 확정 라벨이 없어 아직 못 쟀다.',
           '- 정적 분석은 정규식 수준이다(문자열·패턴 유무). 번들·난독화된 코드는 놓친다.', '- 비ATS 스크립트 원문에는 실행 중에 동적으로 실린 것도 섞여 있다. 엄밀한 "실행 전" 입력보다 약간 유리하다.',
-          '- 안 깨짐 표본이 v1 신호가 켜졌던 사이트뿐이다. 무작위 사이트(원문 수집 대기 중)를 넣으면 수치가 달라진다.']
+          '- 무작위 안 깨짐 사이트는 block 방문에서 v1 신호가 없었다는 것만 확인됐다. v2 신호와 수동 판정은 거치지 않았다.']
     os.makedirs('../reports/pred', exist_ok=True); open('../reports/pred/inputs.md', 'w').write('\n'.join(o) + '\n'); print('\n'.join(o))
 
 if __name__ == '__main__': (feat if sys.argv[1] == 'feat' else ev)()
