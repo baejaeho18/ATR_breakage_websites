@@ -90,7 +90,7 @@ rows = [('깨진 사이트: 라벨된 깨짐이 모두 사라짐', 'label_restor
         ('빈 광고 자리가 첫 화면에 보이는 사이트', 'slot_fold', f),
         ('첫 화면 중 빈 광고 자리 면적 비율 (중앙값, 있는 사이트만)', 'slot_fold_share', lambda xs: med([100 * x for x in xs if x > 0], 1) + '%'),
         ('접기가 긴 비광고 텍스트를 숨긴 사이트', 'hidden_text', f),
-        ('ATS 요청: 차단 (사이트당 합계 비율)', 'act_block', None), ('ATS 요청: 쿠키 없이 실행', 'act_run', None), ('ATS 요청: 로컬 가짜 응답', 'act_fake', None),
+        ('ATS 요청: 차단 (사이트당 합계 비율)', 'act_block', None), ('ATS 요청: 코드 실행 (실제로 받아 옴)', 'act_run', None), ('ATS 요청: 로컬 가짜 응답', 'act_fake', None),
         ('FCP 중앙값 (ms)', 'fcp', med), ('load 중앙값 (ms)', 'load', med), ('CLS 중앙값', 'cls', lambda xs: med(xs, 3))]
 for lab, k, fn in rows:
     if fn is None:
