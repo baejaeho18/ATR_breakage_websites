@@ -1,0 +1,6298 @@
+[
+{
+"i": 0,
+"site": "k945.com",
+"sigs": [
+"V_layout"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 1,
+"site": "odia.ig.com.br",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 2,
+"site": "hentaihaven.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 3,
+"site": "rossmann.com.tr",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 4,
+"site": "xxpics.org",
+"sigs": [
+"M_embeds",
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 5,
+"site": "hentaigasm.com",
+"sigs": [
+"M_embeds",
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 6,
+"site": "yankeecandle.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 7,
+"site": "blogmura.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 8,
+"site": "waiting.info",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 9,
+"site": "cocokara-next.com",
+"sigs": [
+"M_embeds",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 10,
+"site": "eticket.gsc.com.my",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 11,
+"site": "outlook.live.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "transient"
+},
+{
+"i": 12,
+"site": "kitizawa.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 13,
+"site": "musinsa.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 14,
+"site": "sante.journaldesfemmes.fr",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 15,
+"site": "principiaathletics.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 16,
+"site": "cwcentralpa.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 17,
+"site": "all.accor.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_all"
+},
+{
+"i": 18,
+"site": "ecoursefree.com",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 19,
+"site": "cwbaltimore.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 20,
+"site": "teresapoliticallearn.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 21,
+"site": "genshinlab.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad_video"
+},
+{
+"i": 22,
+"site": "km77.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 23,
+"site": "wisn.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "unclear",
+"reason": "dim_overlay_under_block"
+},
+{
+"i": 24,
+"site": "cbs2iowa.com",
+"sigs": [
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 25,
+"site": "fptplay.vn",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "transient"
+},
+{
+"i": 26,
+"site": "superesportes.com.br",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 27,
+"site": "hentai4f.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 28,
+"site": "powerpyx.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad_video"
+},
+{
+"i": 29,
+"site": "ally.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "variation"
+},
+{
+"i": 30,
+"site": "campograndenews.com.br",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 31,
+"site": "9to5google.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 32,
+"site": "defesanet.com.br",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 33,
+"site": "correotemporal.org",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "transient"
+},
+{
+"i": 34,
+"site": "book.impress.co.jp",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 35,
+"site": "alidns.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "variation"
+},
+{
+"i": 36,
+"site": "radiomitre.cienradios.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 37,
+"site": "helpsupport.blog.fc2.com",
+"sigs": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"manual": "real",
+"reason": "page_blank"
+},
+{
+"i": 38,
+"site": "vrcmods.com",
+"sigs": [
+"V_blank",
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 39,
+"site": "trumbulltimes.com",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 40,
+"site": "supersoluce.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 41,
+"site": "cnnbrasil.com.br",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 42,
+"site": "danseisama.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 43,
+"site": "youkaiwatch2345.blog.fc2.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 44,
+"site": "redbolivision.tv.bo",
+"sigs": [
+"V_blank",
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 45,
+"site": "gameissue05.blogspot.com",
+"sigs": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 46,
+"site": "gall.nl",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 47,
+"site": "touhoudougamatome.blog.fc2.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 48,
+"site": "deblocker.merkulov.design",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 49,
+"site": "logworker.net",
+"sigs": [
+"M_embeds",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 50,
+"site": "oxfordlearnersdictionaries.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 51,
+"site": "thebatavian.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 52,
+"site": "easyhindityping.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 53,
+"site": "grabify.link",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 54,
+"site": "taughtie.campusfrance.org",
+"sigs": [
+"C_content",
+"V_blank"
+],
+"manual": "real",
+"reason": "app_data_fail"
+},
+{
+"i": 55,
+"site": "honkailab.com",
+"sigs": [
+"M_media",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad_video"
+},
+{
+"i": 56,
+"site": "dropps.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 57,
+"site": "fbol.top",
+"sigs": [
+"V_blank"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 58,
+"site": "pig69.vip",
+"sigs": [
+"M_embeds",
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 59,
+"site": "foxcarolina.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 60,
+"site": "lenta.ru",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 61,
+"site": "kijoden.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 62,
+"site": "thehour.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 63,
+"site": "irishmirror.ie",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 64,
+"site": "hboav.com",
+"sigs": [
+"M_media",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 65,
+"site": "elmarjaa.com",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 66,
+"site": "glasgowlive.co.uk",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 67,
+"site": "managertoday.com.tw",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 68,
+"site": "playstation.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 69,
+"site": "filmizip.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 70,
+"site": "mytvwichita.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 71,
+"site": "chron.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 72,
+"site": "web2.0calc.com",
+"sigs": [
+"C_content",
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 73,
+"site": "kpho.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 74,
+"site": "kleinanzeigen.de",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_all"
+},
+{
+"i": 75,
+"site": "healthy.kaiserpermanente.org",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 76,
+"site": "bestforpuzzles.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 77,
+"site": "generacionretro.net",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 78,
+"site": "thelibertydaily.com",
+"sigs": [
+"M_media",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad_video"
+},
+{
+"i": 79,
+"site": "news.tv-aichi.co.jp",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 80,
+"site": "seagate.com",
+"sigs": [
+"C_content",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 81,
+"site": "kfoxtv.com",
+"sigs": [
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 82,
+"site": "hub.docker.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 83,
+"site": "myonlineradio.sk",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 84,
+"site": "headlightrevolution.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 85,
+"site": "keyakizaka46matomemory.net",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 86,
+"site": "dailyherald.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 87,
+"site": "dailysteals.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 88,
+"site": "tvnet.lv",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "cmp_all"
+},
+{
+"i": 89,
+"site": "masa-web.jp",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 90,
+"site": "wvtm13.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 91,
+"site": "yadi.sk",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 92,
+"site": "agoda.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "unclear",
+"reason": "popup_only_under_block"
+},
+{
+"i": 93,
+"site": "onetz.de",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "page_blank"
+},
+{
+"i": 94,
+"site": "docer.pl",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 95,
+"site": "sport.es",
+"sigs": [
+"M_embeds"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 96,
+"site": "kabum.com.br",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 97,
+"site": "jamaicaobserver.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 98,
+"site": "dzen.ru",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "variation"
+},
+{
+"i": 99,
+"site": "ingame.de",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "consent_wall_under_block"
+},
+{
+"i": 100,
+"site": "manisteenews.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 101,
+"site": "bulldogs.com.au",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 102,
+"site": "brutalmania.io",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 103,
+"site": "thgss.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 104,
+"site": "exotictgirl.blogspot.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 105,
+"site": "webcam-binnenvaart.nl",
+"sigs": [
+"C_content",
+"M_media"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 106,
+"site": "chapintv.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 107,
+"site": "ijubes.com",
+"sigs": [
+"M_embeds",
+"V_blank",
+"V_layout"
+],
+"manual": "noise",
+"reason": "parked"
+},
+{
+"i": 108,
+"site": "ads.tekhnodom.ru",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "app_fails"
+},
+{
+"i": 109,
+"site": "ibbs.pro",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 110,
+"site": "4horlover.com",
+"sigs": [
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 111,
+"site": "hclips.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 112,
+"site": "gmapgis.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "page_blank"
+},
+{
+"i": 113,
+"site": "shudder.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 114,
+"site": "berkley-fishing.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 115,
+"site": "clickorlando.com",
+"sigs": [
+"M_media"
+],
+"manual": "real",
+"reason": "video_unavailable"
+},
+{
+"i": 116,
+"site": "zkillboard.com",
+"sigs": [
+"M_images",
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 117,
+"site": "ske48matome.net",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 118,
+"site": "ds.163.com",
+"sigs": [
+"M_media",
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "page_blank"
+},
+{
+"i": 119,
+"site": "walesonline.co.uk",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 120,
+"site": "tauron.pl",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "info_banner_lost"
+},
+{
+"i": 121,
+"site": "tempmail.ninja",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 122,
+"site": "freepik-downloader.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 123,
+"site": "tf1.fr",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 124,
+"site": "moviefone.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 125,
+"site": "oromoyo.ai",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 126,
+"site": "hodinkee.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 127,
+"site": "emailnator.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 128,
+"site": "ktvl.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 129,
+"site": "captown.capcom.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 130,
+"site": "irishradiolive.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 131,
+"site": "medeberiya1.com",
+"sigs": [
+"V_blank"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 132,
+"site": "poapan.xyz",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 133,
+"site": "hutchgo.com.sg",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 134,
+"site": "webdunia.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 135,
+"site": "wmtw.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 136,
+"site": "fisslermagaza.com.tr",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 137,
+"site": "gundamlog.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 138,
+"site": "ark-unity.com",
+"sigs": [
+"M_embeds",
+"M_media"
+],
+"manual": "real",
+"reason": "adblock_notice"
+},
+{
+"i": 139,
+"site": "shorttrick.in",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 140,
+"site": "corneey.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 141,
+"site": "colombiaonline.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 142,
+"site": "rbbtoday.com",
+"sigs": [
+"C_content",
+"V_pixels"
+],
+"manual": "real",
+"reason": "content_block_missing"
+},
+{
+"i": 143,
+"site": "wsmv.com",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 144,
+"site": "live.griiip.com",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 145,
+"site": "txstatebobcats.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 146,
+"site": "wfsb.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 147,
+"site": "31mag.nl",
+"sigs": [
+"C_content",
+"V_pixels"
+],
+"manual": "real",
+"reason": "adblock_notice"
+},
+{
+"i": 148,
+"site": "ourmidland.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 149,
+"site": "cutnet.net",
+"sigs": [
+"M_embeds",
+"V_blank",
+"V_layout"
+],
+"manual": "noise",
+"reason": "parked"
+},
+{
+"i": 150,
+"site": "anacondastores.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 151,
+"site": "influencersgonewild.com",
+"sigs": [
+"M_embeds",
+"M_media",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 152,
+"site": "reverse-dictionary.virock.org",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 153,
+"site": "newcastleknights.com.au",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 154,
+"site": "cbs6albany.com",
+"sigs": [
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 155,
+"site": "selfcare.unifi.com.my",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 156,
+"site": "corrieredellosport.it",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 157,
+"site": "radiosarajevo.ba",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 158,
+"site": "mettablog.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 159,
+"site": "acienciasgalilei.com",
+"sigs": [
+"V_blank",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "parked"
+},
+{
+"i": 160,
+"site": "bostonglobe.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 161,
+"site": "expansion.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 162,
+"site": "pik.bg",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 163,
+"site": "baddiehub.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 164,
+"site": "cwalbany.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 165,
+"site": "trentonian.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 166,
+"site": "serienjunkies.de",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "consent_wall_under_block"
+},
+{
+"i": 167,
+"site": "lefigaro.fr",
+"sigs": [
+"M_embeds",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 168,
+"site": "axeptio.eu",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 169,
+"site": "nbclosangeles.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 170,
+"site": "centurylink.net",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 171,
+"site": "ariase.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 172,
+"site": "amazon.es",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "transient"
+},
+{
+"i": 173,
+"site": "rbc.ru",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 174,
+"site": "webcams-vlissingen.nl",
+"sigs": [
+"M_media",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 175,
+"site": "myradioenvivo.ar",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 176,
+"site": "ge-map-overlays.appspot.com",
+"sigs": [
+"M_images"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 177,
+"site": "anime-jav.com",
+"sigs": [
+"M_embeds",
+"M_media",
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 178,
+"site": "sherdog.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 179,
+"site": "masmovilpanama.com",
+"sigs": [
+"M_media"
+],
+"manual": "unclear",
+"reason": "promo_widget"
+},
+{
+"i": 180,
+"site": "infinityblogger.in",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 181,
+"site": "cw18milwaukee.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 182,
+"site": "ntvspor.net",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 183,
+"site": "lodgecastiron.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 184,
+"site": "tvguide.com",
+"sigs": [
+"M_media",
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 185,
+"site": "pixel.facebook.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "image_lost"
+},
+{
+"i": 186,
+"site": "vtv.com.hn",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 187,
+"site": "tampabay.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 188,
+"site": "xeroshoes.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 189,
+"site": "thelaundress.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 190,
+"site": "yomury.blog.jp",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 191,
+"site": "foxrochester.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 192,
+"site": "showcrime.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 193,
+"site": "kezj.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 194,
+"site": "newsammo.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 195,
+"site": "goed.at",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "noise",
+"reason": "variation"
+},
+{
+"i": 196,
+"site": "cwtv.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "variation"
+},
+{
+"i": 197,
+"site": "babycenter.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "cmp_all"
+},
+{
+"i": 198,
+"site": "javtele.org",
+"sigs": [
+"M_embeds",
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 199,
+"site": "mytvbaltimore.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 200,
+"site": "doceru.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 201,
+"site": "mediateka.pl",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "cmp_all"
+},
+{
+"i": 202,
+"site": "gouit.blogspot.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 203,
+"site": "dictionary.cambridge.org",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 204,
+"site": "baltimoresun.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 205,
+"site": "mohanlalmovieshub.blogspot.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 206,
+"site": "javtele.net",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 207,
+"site": "desktophut.com",
+"sigs": [
+"M_embeds",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 208,
+"site": "pomponik.pl",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "cmp_all"
+},
+{
+"i": 209,
+"site": "techacrobat.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 210,
+"site": "khqa.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 211,
+"site": "kmyu.tv",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 212,
+"site": "thequint.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 213,
+"site": "questtime.net",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 214,
+"site": "fox28savannah.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 215,
+"site": "threenow.co.nz",
+"sigs": [
+"V_blank",
+"V_layout"
+],
+"manual": "unclear",
+"reason": "content_rows_missing_t1"
+},
+{
+"i": 216,
+"site": "shentai-anime.com",
+"sigs": [
+"C_content",
+"M_media",
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 217,
+"site": "chattanoogacw.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 218,
+"site": "ads2.bid",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "css_lost"
+},
+{
+"i": 219,
+"site": "vk.sportsbull.jp",
+"sigs": [
+"M_media"
+],
+"manual": "unclear",
+"reason": "hero_slot_black"
+},
+{
+"i": 220,
+"site": "kinopoisk.ru",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 221,
+"site": "denverpost.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 222,
+"site": "certificateland.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 223,
+"site": "bitchute.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 224,
+"site": "shemale6.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 225,
+"site": "grafixfather.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 226,
+"site": "youramateurporn.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 227,
+"site": "rootzaffiliates.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "css_lost"
+},
+{
+"i": 228,
+"site": "mytvrichmond.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 229,
+"site": "cosmopolitan.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 230,
+"site": "nkz.cz",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 231,
+"site": "kxkx.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 232,
+"site": "disk.yandex.ru",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 233,
+"site": "vectorizer.kiwi",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 234,
+"site": "expressvpn.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 235,
+"site": "xdarom.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 236,
+"site": "photos.toofab.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 237,
+"site": "popads.net",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "adblock_notice"
+},
+{
+"i": 238,
+"site": "spektrum.de",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 239,
+"site": "jornadaperfecta.com",
+"sigs": [
+"V_blank",
+"V_layout"
+],
+"manual": "real",
+"reason": "consent_wall_under_block"
+},
+{
+"i": 240,
+"site": "giftcards.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "blocked_all"
+},
+{
+"i": 241,
+"site": "gamemod.blog.fc2.com",
+"sigs": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"manual": "real",
+"reason": "page_blank"
+},
+{
+"i": 242,
+"site": "starwarscelebration.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 243,
+"site": "vitacost.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 244,
+"site": "medicare.gov",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 245,
+"site": "satisfactory-calculator.com",
+"sigs": [
+"M_embeds",
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 246,
+"site": "monte-carlo-lab.pages.dev",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 247,
+"site": "seznam.cz",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 248,
+"site": "tsubasa.im",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 249,
+"site": "hentaiseason.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 250,
+"site": "fotopixel.es",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 251,
+"site": "dayton247now.com",
+"sigs": [
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 252,
+"site": "elconfidencial.com",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 253,
+"site": "jagobd.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 254,
+"site": "sinarharian.com.my",
+"sigs": [
+"C_content",
+"M_embeds",
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 255,
+"site": "johnalwayssame.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "parked"
+},
+{
+"i": 256,
+"site": "video.yandex.ru",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "variation"
+},
+{
+"i": 257,
+"site": "simsdom.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 258,
+"site": "newschannel9.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 259,
+"site": "porn-pig.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 260,
+"site": "wxredian.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 261,
+"site": "nap-camp.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "images_lost"
+},
+{
+"i": 262,
+"site": "square-enix-games.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 263,
+"site": "petzl.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 264,
+"site": "erotaredogaonly.xyz",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 265,
+"site": "capitalgazette.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 266,
+"site": "9to5mac.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 267,
+"site": "speedporn.net",
+"sigs": [
+"M_images",
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 268,
+"site": "partners.webmasterplan.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 269,
+"site": "t13.cl",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 270,
+"site": "notificationsounds.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 271,
+"site": "kctv5.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 272,
+"site": "kia.ca",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 273,
+"site": "cinemassacre.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 274,
+"site": "edinburghlive.co.uk",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 275,
+"site": "idowa.de",
+"sigs": [
+"V_blank",
+"V_layout"
+],
+"manual": "real",
+"reason": "consent_wall_under_block"
+},
+{
+"i": 276,
+"site": "techypopat.in",
+"sigs": [
+"M_embeds",
+"V_blank",
+"V_layout"
+],
+"manual": "noise",
+"reason": "parked"
+},
+{
+"i": 277,
+"site": "md5hashing.net",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 278,
+"site": "power1029noco.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 279,
+"site": "dlpanda.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 280,
+"site": "uicflames.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "variation"
+},
+{
+"i": 281,
+"site": "sheltonherald.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 282,
+"site": "kmlviewer.nsspot.net",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "map_embed_lost"
+},
+{
+"i": 283,
+"site": "983thesnake.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 284,
+"site": "gator995.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 285,
+"site": "cboxera.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 286,
+"site": "aibusiness.com",
+"sigs": [
+"M_embeds",
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 287,
+"site": "virginmedia.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 288,
+"site": "dni.ru",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 289,
+"site": "health.confused.com",
+"sigs": [
+"C_content",
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "page_blank"
+},
+{
+"i": 290,
+"site": "c9n.com.py",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 291,
+"site": "aconvert.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 292,
+"site": "pngtosvg.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 293,
+"site": "wpgh53.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 294,
+"site": "elmundo.es",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 295,
+"site": "school.yangcongxueyuan.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "page_blank"
+},
+{
+"i": 296,
+"site": "exactpay.online",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 297,
+"site": "writerscafe.org",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 298,
+"site": "accountkiller.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 299,
+"site": "thenews.im",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 300,
+"site": "pornhub.net",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 301,
+"site": "ikitesurf.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 302,
+"site": "pudelek.pl",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_all"
+},
+{
+"i": 303,
+"site": "stirr.com",
+"sigs": [
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 304,
+"site": "klartext-ne.de",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 305,
+"site": "lifetime.life",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 306,
+"site": "nettavisen.no",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 307,
+"site": "gala.fr",
+"sigs": [
+"M_embeds",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 308,
+"site": "nxbrew.net",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 309,
+"site": "hutchgo.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 310,
+"site": "support.bose.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 311,
+"site": "xn--eckveb0l002pve5b.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 312,
+"site": "mytvbuffalo.com",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 313,
+"site": "wxii12.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 314,
+"site": "grammarly.com",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 315,
+"site": "freesolana.top",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 316,
+"site": "nbcsports.com",
+"sigs": [
+"M_media",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 317,
+"site": "lamusica.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 318,
+"site": "local12.com",
+"sigs": [
+"M_media"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 319,
+"site": "jeremyparticipantanything.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 320,
+"site": "statesman.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 321,
+"site": "kedronparkhotel.com.au",
+"sigs": [
+"C_content",
+"V_pixels"
+],
+"manual": "real",
+"reason": "info_banner_lost"
+},
+{
+"i": 322,
+"site": "pornhub.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 323,
+"site": "boxofficeturkiye.com",
+"sigs": [
+"M_embeds",
+"V_blank"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 324,
+"site": "lib.hatenablog.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 325,
+"site": "mimaletadepeliculas.blogspot.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 326,
+"site": "milfordmirror.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 327,
+"site": "bigescapegames.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 328,
+"site": "kocb.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 329,
+"site": "myrdctv.com",
+"sigs": [
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 330,
+"site": "theretrofitsource.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 331,
+"site": "omutulove.blog.fc2.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 332,
+"site": "m.au.ign.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 333,
+"site": "fuelfinder.dk",
+"sigs": [
+"C_content",
+"M_embeds",
+"V_blank",
+"V_layout"
+],
+"manual": "unclear",
+"reason": "blank_t1_only"
+},
+{
+"i": 334,
+"site": "wapt.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 335,
+"site": "tekniknot.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 336,
+"site": "thecourseforum.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 337,
+"site": "hqtv.biz",
+"sigs": [
+"M_embeds",
+"V_blank",
+"V_layout"
+],
+"manual": "noise",
+"reason": "parked"
+},
+{
+"i": 338,
+"site": "ukussa.net",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 339,
+"site": "jazbaat.in",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 340,
+"site": "lejournaldelamaison.fr",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 341,
+"site": "kdsm17.com",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 342,
+"site": "metamani.blog15.fc2.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 343,
+"site": "wiltonbulletin.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 344,
+"site": "voyeurhit.tube",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 345,
+"site": "uclabruins.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "images_lost"
+},
+{
+"i": 346,
+"site": "proxyorb.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 347,
+"site": "nsfw247.to",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 348,
+"site": "seattlerefined.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 349,
+"site": "txxx.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 350,
+"site": "journaldequebec.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 351,
+"site": "tf1info.fr",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 352,
+"site": "bihann.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 353,
+"site": "niganpro.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 354,
+"site": "kptv.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 355,
+"site": "junonline.jp",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 356,
+"site": "pfionline.com",
+"sigs": [
+"C_content",
+"M_embeds",
+"V_layout"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 357,
+"site": "ptzgovorit.ru",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 358,
+"site": "muscleandfitness.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 359,
+"site": "oyunlarskor.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 360,
+"site": "tz.de",
+"sigs": [
+"M_images",
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "consent_wall_under_block"
+},
+{
+"i": 361,
+"site": "peekvids.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 362,
+"site": "wpbf.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 363,
+"site": "gingerfulhair.com",
+"sigs": [
+"C_content",
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "page_blank"
+},
+{
+"i": 364,
+"site": "turkishairforce.org",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 365,
+"site": "100percentfedup.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 366,
+"site": "freepikdownloader.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 367,
+"site": "tonuriaz.info",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 368,
+"site": "xcamcovid.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 369,
+"site": "thenationaldesk.com",
+"sigs": [
+"M_media"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 370,
+"site": "asana.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "variation"
+},
+{
+"i": 371,
+"site": "telemundoaustin.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 372,
+"site": "resemom.jp",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 373,
+"site": "froxy.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 374,
+"site": "pcoptimizedsettings.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 375,
+"site": "hotelfountaingate.com.au",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "info_banner_lost"
+},
+{
+"i": 376,
+"site": "subway.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "transient"
+},
+{
+"i": 377,
+"site": "tvnow.de",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 378,
+"site": "pornone.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 379,
+"site": "crx7601.com",
+"sigs": [
+"M_embeds",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 380,
+"site": "hutchgo.com.tw",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 381,
+"site": "watchfaces.be",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 382,
+"site": "fastnedcharging.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 383,
+"site": "braun.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 384,
+"site": "casper.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 385,
+"site": "amazon.co.uk",
+"sigs": [
+"M_images",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "transient"
+},
+{
+"i": 386,
+"site": "cn-av.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 387,
+"site": "shidurlive.com",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 388,
+"site": "hukumonline.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "variation"
+},
+{
+"i": 389,
+"site": "aimasummd.blog.fc2.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 390,
+"site": "zakzak.co.jp",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 391,
+"site": "ultimate-catch.eu",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 392,
+"site": "roaringapps.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "page_blank"
+},
+{
+"i": 393,
+"site": "masstransitmag.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 394,
+"site": "xxlmag.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 395,
+"site": "dailypress.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 396,
+"site": "siouxlandnews.com",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 397,
+"site": "programmiedovetrovarli.it",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 398,
+"site": "newstak.in",
+"sigs": [
+"C_content",
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 399,
+"site": "hdzog.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 400,
+"site": "vizita.si",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 401,
+"site": "claimsatoshi.xyz",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 402,
+"site": "csurams.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "variation"
+},
+{
+"i": 403,
+"site": "ads.google.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "variation"
+},
+{
+"i": 404,
+"site": "oberhessische-zeitung.de",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "consent_wall_under_block"
+},
+{
+"i": 405,
+"site": "egotastic.com",
+"sigs": [
+"M_embeds",
+"M_images",
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 406,
+"site": "leakgallery.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 407,
+"site": "pornhub.org",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 408,
+"site": "jyoseisama.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 409,
+"site": "tempatwisata.pro",
+"sigs": [
+"M_images",
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 410,
+"site": "eshentai.tv",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 411,
+"site": "gotrip.hk",
+"sigs": [
+"M_embeds",
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 412,
+"site": "lyrics-jpop.net",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 413,
+"site": "inutomo11.com",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 414,
+"site": "wyff4.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 415,
+"site": "nehannn.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 416,
+"site": "krcgtv.com",
+"sigs": [
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 417,
+"site": "cnpics.org",
+"sigs": [
+"C_content",
+"M_embeds"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 418,
+"site": "thegatewaypundit.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 419,
+"site": "morimotohid.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 420,
+"site": "wnem.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 421,
+"site": "mixrootmod.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 422,
+"site": "babylon.com",
+"sigs": [
+"M_embeds",
+"V_blank",
+"V_layout"
+],
+"manual": "noise",
+"reason": "parked"
+},
+{
+"i": 423,
+"site": "mavic.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 424,
+"site": "slowopodlasia.pl",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "cmp_all"
+},
+{
+"i": 425,
+"site": "hutchgo.com.hk",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 426,
+"site": "tredz.co.uk",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 427,
+"site": "cursorinfo.co.il",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 428,
+"site": "cnet.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 429,
+"site": "javboys.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 430,
+"site": "cdkm.com",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 431,
+"site": "investigationdiscovery.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "blocked_all"
+},
+{
+"i": 432,
+"site": "flyingv.cc",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 433,
+"site": "redwigwam.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 434,
+"site": "hentai-manga.org",
+"sigs": [
+"C_content",
+"M_media",
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 435,
+"site": "sysguides.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 436,
+"site": "cnxx.me",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 437,
+"site": "suwen.com.tr",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 438,
+"site": "fox42kptm.com",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 439,
+"site": "weartv.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 440,
+"site": "wabm68.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 441,
+"site": "mundoprimaria.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 442,
+"site": "fourfourtwo.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 443,
+"site": "lelmak.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 444,
+"site": "porn4f.org",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 445,
+"site": "fox38corpuschristi.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 446,
+"site": "rikejo.jp",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 447,
+"site": "newssokuhou666.blog.fc2.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "unclear",
+"reason": "css_lost_t1_only"
+},
+{
+"i": 448,
+"site": "mainichi.jp",
+"sigs": [
+"M_embeds",
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 449,
+"site": "letocard.fr",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 450,
+"site": "syok.my",
+"sigs": [
+"M_embeds",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 451,
+"site": "nvinoticias.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 452,
+"site": "elnuevodia.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 453,
+"site": "hornyhill.com",
+"sigs": [
+"M_embeds",
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 454,
+"site": "eisamay.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 455,
+"site": "m.renrenche.com",
+"sigs": [
+"V_blank",
+"V_layout"
+],
+"manual": "real",
+"reason": "page_blank"
+},
+{
+"i": 456,
+"site": "fdrive.cz",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "adblock_notice"
+},
+{
+"i": 457,
+"site": "docsach24.co",
+"sigs": [
+"M_embeds",
+"V_blank",
+"V_layout"
+],
+"manual": "noise",
+"reason": "parked"
+},
+{
+"i": 458,
+"site": "ringsidenews.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 459,
+"site": "sanangelolive.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 460,
+"site": "hulnews.top",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 461,
+"site": "winelab.ru",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 462,
+"site": "paranormal-ch.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 463,
+"site": "kin8-av.com",
+"sigs": [
+"C_content",
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 464,
+"site": "thesaurus.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 465,
+"site": "lewdsenpai.com",
+"sigs": [
+"M_embeds",
+"V_blank",
+"V_layout"
+],
+"manual": "noise",
+"reason": "parked"
+},
+{
+"i": 466,
+"site": "fotografiska.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 467,
+"site": "shop.motorolasolutions.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "cmp_all"
+},
+{
+"i": 468,
+"site": "twn.hu",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 469,
+"site": "matomeblade.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 470,
+"site": "nbadraft.net",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 471,
+"site": "stealthoptional.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 472,
+"site": "iammagnus.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 473,
+"site": "ontariofarmer.com",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 474,
+"site": "eldo.lu",
+"sigs": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"manual": "real",
+"reason": "page_blank"
+},
+{
+"i": 475,
+"site": "sun-sentinel.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 476,
+"site": "mens-ex.jp",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 477,
+"site": "wuyong.fun",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 478,
+"site": "wdsu.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 479,
+"site": "etonline.com",
+"sigs": [
+"M_media",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 480,
+"site": "mytvcharleston.com",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 481,
+"site": "afisha.timepad.ru",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "blocked_all"
+},
+{
+"i": 482,
+"site": "vod.pl",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "blocked_all"
+},
+{
+"i": 483,
+"site": "kinsfarmmarket.com",
+"sigs": [
+"C_content",
+"V_blank",
+"V_pixels"
+],
+"manual": "real",
+"reason": "page_blank"
+},
+{
+"i": 484,
+"site": "mcall.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 485,
+"site": "fox5vegas.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 486,
+"site": "nbcnews.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 487,
+"site": "newscon.org",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 488,
+"site": "nevadasportsnet.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 489,
+"site": "tasty.co",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 490,
+"site": "foxkansas.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 491,
+"site": "indigenousoap.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "image_lost"
+},
+{
+"i": 492,
+"site": "seirsanduk.net",
+"sigs": [
+"M_embeds"
+],
+"manual": "unclear",
+"reason": "poll_widget_lost"
+},
+{
+"i": 493,
+"site": "si.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 494,
+"site": "netronline.com",
+"sigs": [
+"M_media",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 495,
+"site": "insuredhome.org",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 496,
+"site": "egotter.com",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 497,
+"site": "tiz-cycling.tv",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 498,
+"site": "besthdgayporn.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 499,
+"site": "commentcamarche.net",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 500,
+"site": "skoda-auto.pl",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 501,
+"site": "sports.ru",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 502,
+"site": "wyborcza.pl",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_all"
+},
+{
+"i": 503,
+"site": "reglomobile.fr",
+"sigs": [
+"M_embeds",
+"V_blank"
+],
+"manual": "noise",
+"reason": "blocked_all"
+},
+{
+"i": 504,
+"site": "webcams-texel.nl",
+"sigs": [
+"M_media"
+],
+"manual": "real",
+"reason": "adblock_notice"
+},
+{
+"i": 505,
+"site": "comingsoon.it",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "cmp_all"
+},
+{
+"i": 506,
+"site": "salon.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 507,
+"site": "javboys.tv",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 508,
+"site": "sharpen-free-design-generator.netlify.app",
+"sigs": [
+"V_layout"
+],
+"manual": "real",
+"reason": "app_fails"
+},
+{
+"i": 509,
+"site": "nypost.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 510,
+"site": "friday.kodansha.co.jp",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 511,
+"site": "xxxdan.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 512,
+"site": "enoteca.co.jp",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "real",
+"reason": "app_fails"
+},
+{
+"i": 513,
+"site": "twincities.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 514,
+"site": "repretel.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 515,
+"site": "kinitv.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 516,
+"site": "jptt.tv",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 517,
+"site": "rxlife.net",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 518,
+"site": "ldoceonline.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 519,
+"site": "seatmaps.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 520,
+"site": "sloways.eu",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 521,
+"site": "formulatv.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 522,
+"site": "profitline.hu",
+"sigs": [
+"V_layout"
+],
+"manual": "unclear",
+"reason": "dialog_under_block"
+},
+{
+"i": 523,
+"site": "electrek.co",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 524,
+"site": "kitamura.jp",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 525,
+"site": "ortograf.pl",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 526,
+"site": "bugswave.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 527,
+"site": "teenager365.to",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 528,
+"site": "mykhel.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 529,
+"site": "pig69.com",
+"sigs": [
+"M_embeds",
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 530,
+"site": "formulapassion.it",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "cmp_all"
+},
+{
+"i": 531,
+"site": "cybermania.ws",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 532,
+"site": "okultanitimi.net",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 533,
+"site": "zonerai.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "transient"
+},
+{
+"i": 534,
+"site": "earthtv.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 535,
+"site": "golfroyale.io",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "app_fails"
+},
+{
+"i": 536,
+"site": "m.kinomax.ru",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "blocked_all"
+},
+{
+"i": 537,
+"site": "sfgate.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 538,
+"site": "apteka22.ru",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 539,
+"site": "brownbagcoffee.co.kr",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "variation"
+},
+{
+"i": 540,
+"site": "vrsicilia.it",
+"sigs": [
+"M_media"
+],
+"manual": "unclear",
+"reason": "video_black"
+},
+{
+"i": 541,
+"site": "osubeavers.com",
+"sigs": [
+"V_blank"
+],
+"manual": "unclear",
+"reason": "vanilla_unstable_blank"
+},
+{
+"i": 542,
+"site": "promipool.de",
+"sigs": [
+"V_blank",
+"V_layout"
+],
+"manual": "real",
+"reason": "consent_wall_under_block"
+},
+{
+"i": 543,
+"site": "thesandshotel.com.au",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "info_banner_lost"
+},
+{
+"i": 544,
+"site": "tii.la",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "css_lost"
+},
+{
+"i": 545,
+"site": "hungama.com",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "noise",
+"reason": "transient"
+},
+{
+"i": 546,
+"site": "applexgen.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 547,
+"site": "ntv.com.tr",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 548,
+"site": "taboolanews.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "images_lost"
+},
+{
+"i": 549,
+"site": "cleantechnica.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 550,
+"site": "bingotingo.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 551,
+"site": "fc2ppv.me",
+"sigs": [
+"C_content",
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 552,
+"site": "sarkarijobcorner.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 553,
+"site": "krombacher.de",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 554,
+"site": "epainfo.pl",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 555,
+"site": "cityam.com",
+"sigs": [
+"M_media",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 556,
+"site": "fox56.com",
+"sigs": [
+"M_embeds",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 557,
+"site": "uol.com.br",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 558,
+"site": "lauterbacher-anzeiger.de",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "consent_wall_under_block"
+},
+{
+"i": 559,
+"site": "kutv.com",
+"sigs": [
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 560,
+"site": "corkbeo.ie",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 561,
+"site": "telemundopr.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 562,
+"site": "jyankuotakarakanteidan.blogspot.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 563,
+"site": "thecw38.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 564,
+"site": "envato-downloader.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 565,
+"site": "momoiroadult.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 566,
+"site": "solnechnyj-kitaj.ru",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 567,
+"site": "mariowiki.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 568,
+"site": "goodreturns.in",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 569,
+"site": "conoscereilrischioclinico.it",
+"sigs": [
+"V_blank",
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 570,
+"site": "picrew.me",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 571,
+"site": "aussiebum.com",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 572,
+"site": "kitchn.no",
+"sigs": [
+"C_content",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 573,
+"site": "msfsaddon.com",
+"sigs": [
+"V_blank",
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 574,
+"site": "dailycaller.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 575,
+"site": "tirumalatirupatiyatra.in",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 576,
+"site": "indgovtjobs.in",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 577,
+"site": "sunnybankhotel.com.au",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "info_banner_lost"
+},
+{
+"i": 578,
+"site": "utv44.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 579,
+"site": "soisk.pl",
+"sigs": [
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 580,
+"site": "mathgames.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 581,
+"site": "rambler.ru",
+"sigs": [
+"M_embeds",
+"M_images",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 582,
+"site": "iembra2or.com",
+"sigs": [
+"V_blank",
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 583,
+"site": "devilnovels.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 584,
+"site": "wcpo.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 585,
+"site": "foxla.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "map_embed_lost"
+},
+{
+"i": 586,
+"site": "bigrapidsnews.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 587,
+"site": "prizehometickets.com.au",
+"sigs": [
+"V_pixels"
+],
+"manual": "real",
+"reason": "images_lost"
+},
+{
+"i": 588,
+"site": "abeautifuldominion.com",
+"sigs": [
+"C_content",
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "page_blank"
+},
+{
+"i": 589,
+"site": "mytv30web.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 590,
+"site": "mothership.sg",
+"sigs": [
+"M_embeds",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 591,
+"site": "ontools.net",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 592,
+"site": "texteditor.nsspot.net",
+"sigs": [
+"C_content",
+"V_blank"
+],
+"manual": "real",
+"reason": "adblock_notice"
+},
+{
+"i": 593,
+"site": "aflamicose.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 594,
+"site": "novinky.cz",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 595,
+"site": "minhatela.xyz",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 596,
+"site": "alfalfalfa.com",
+"sigs": [
+"M_media"
+],
+"manual": "unclear",
+"reason": "vanilla_unstable_blank"
+},
+{
+"i": 597,
+"site": "insideedition.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 598,
+"site": "browserstack.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "variation"
+},
+{
+"i": 599,
+"site": "fox47.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 600,
+"site": "retroradio.hu",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "content_block_missing"
+},
+{
+"i": 601,
+"site": "umbro.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "cmp_removed"
+},
+{
+"i": 602,
+"site": "freebnbcoin.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 603,
+"site": "lanacion.com.ar",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 604,
+"site": "samayam.com",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 605,
+"site": "kpsssorucevapba.com",
+"sigs": [
+"C_content",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 606,
+"site": "mifirm.net",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 607,
+"site": "ktab3ndna.com",
+"sigs": [
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 608,
+"site": "cashu.com",
+"sigs": [
+"M_embeds",
+"V_blank",
+"V_layout"
+],
+"manual": "noise",
+"reason": "parked"
+},
+{
+"i": 609,
+"site": "mangajokomik.blogspot.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 610,
+"site": "virginmediatelevision.ie",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 611,
+"site": "4gtv.tv",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 612,
+"site": "uflash.tv",
+"sigs": [
+"C_content",
+"M_images"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 613,
+"site": "kmbc.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 614,
+"site": "loopearplugs.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 615,
+"site": "cashconverters.com.au",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 616,
+"site": "javball.com",
+"sigs": [
+"C_content",
+"M_embeds",
+"M_media",
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 617,
+"site": "embed.sportsline.com",
+"sigs": [
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 618,
+"site": "worldstarhiphop.com",
+"sigs": [
+"C_content"
+],
+"manual": "unclear",
+"reason": "sidebar_missing"
+},
+{
+"i": 619,
+"site": "old-young.net",
+"sigs": [
+"M_embeds",
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 620,
+"site": "mobile.donanimhaber.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 621,
+"site": "alean.ru",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 622,
+"site": "kledgeb.blogspot.com",
+"sigs": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"manual": "real",
+"reason": "page_blank"
+},
+{
+"i": 623,
+"site": "mytvz.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 624,
+"site": "gaystream.pw",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 625,
+"site": "wtwc40.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 626,
+"site": "gmanetwork.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 627,
+"site": "techsmoon.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 628,
+"site": "geekweek.pl",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "cmp_all"
+},
+{
+"i": 629,
+"site": "lahella.fi",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "cmp_all"
+},
+{
+"i": 630,
+"site": "kijolariat.net",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 631,
+"site": "flazio.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 632,
+"site": "flashplayer.fullstacks.net",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 633,
+"site": "graphicget.com",
+"sigs": [
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 634,
+"site": "goonchan.org",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 635,
+"site": "555fap.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "gate_all"
+},
+{
+"i": 636,
+"site": "13tv.co.il",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 637,
+"site": "ec-store.net",
+"sigs": [
+"M_images"
+],
+"manual": "noise",
+"reason": "carousel"
+},
+{
+"i": 638,
+"site": "dolldivine.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 639,
+"site": "porngames.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 640,
+"site": "wowescape.com",
+"sigs": [
+"C_content",
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 641,
+"site": "wfgxtv.com",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 642,
+"site": "elcorreogallego.es",
+"sigs": [
+"M_embeds"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 643,
+"site": "cdnperf.com",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 644,
+"site": "faucetcrypto.net",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 645,
+"site": "ncadvertiser.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 646,
+"site": "foxrichmond.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 647,
+"site": "karwan.tv",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "wall"
+},
+{
+"i": 648,
+"site": "nudes7.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 649,
+"site": "guidon40hyporadius9.com",
+"sigs": [
+"V_fonts"
+],
+"manual": "noise",
+"reason": "parked"
+},
+{
+"i": 650,
+"site": "adnkronos.com",
+"sigs": [
+"C_content",
+"V_layout"
+],
+"manual": "noise",
+"reason": "cmp_all"
+},
+{
+"i": 651,
+"site": "ynet.co.il",
+"sigs": [
+"M_media",
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 652,
+"site": "trogiupnhanh.com",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 653,
+"site": "cw35.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 654,
+"site": "telehit.com",
+"sigs": [
+"M_media"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 655,
+"site": "mytvdayton.com",
+"sigs": [
+"C_content"
+],
+"manual": "real",
+"reason": "wall_t1"
+},
+{
+"i": 656,
+"site": "igay69.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 657,
+"site": "relevantmagazine.com",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 658,
+"site": "my.goabode.com",
+"sigs": [
+"V_blank",
+"V_layout",
+"V_pixels"
+],
+"manual": "real",
+"reason": "app_fails"
+},
+{
+"i": 659,
+"site": "darientimes.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 660,
+"site": "explosm.net",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 661,
+"site": "bookoffonline.co.jp",
+"sigs": [
+"C_content",
+"V_pixels"
+],
+"manual": "real",
+"reason": "content_block_missing"
+},
+{
+"i": 662,
+"site": "indexsubtitle.cc",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 663,
+"site": "receive-sms-online.info",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 664,
+"site": "amc.com",
+"sigs": [
+"C_content"
+],
+"manual": "noise",
+"reason": "mkt_popup"
+},
+{
+"i": 665,
+"site": "swatches.interiordefine.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "nodiff"
+},
+{
+"i": 666,
+"site": "mixdownmag.com.au",
+"sigs": [
+"V_layout"
+],
+"manual": "noise",
+"reason": "ad"
+},
+{
+"i": 667,
+"site": "inside-games.jp",
+"sigs": [
+"V_pixels"
+],
+"manual": "noise",
+"reason": "shift"
+},
+{
+"i": 668,
+"site": "wjcl.com",
+"sigs": [
+"M_embeds"
+],
+"manual": "noise",
+"reason": "ad"
+}
+]
