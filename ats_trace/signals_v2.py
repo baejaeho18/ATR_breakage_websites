@@ -16,6 +16,8 @@ Changes from v1, each tied to a noise reason of step 3:
   consent banners    G_gate ignores overlays whose key or text is a consent / cookie banner.
   walls              an anti-adblock wall (overlay or heading text asking to disable the blocker)
                      always fires G_gate, whatever else the page does (wall()).
+v2.1 (after the first recount): wall phrases widened; WEAK lists the signals that are not counted
+as breakage on their own (P_perf, L_placeholder: 2/20 and 2/14 real in the manual check).
 Signals kept as in v1: V_blank, C_content, P_perf (their noise is variance, handled by the
 same-time repeat), M_embeds (with the wider ad lists).
 """
@@ -26,7 +28,7 @@ import signals as v1
 AD_CELL = re.compile(v1.AD_CELL.pattern + r'|tbl-|tbl_|sas_|sas-|mobon|ezoic|connatix|primis|exco|ex-co|magsrv|teads|braze|aniview|vidazoo|gumgum|seedtag|insticator|mgid|adskeeper|revcontent|nativo|yieldlove|admiral|banner|promo|sticky-ad|stickyad|interstitial|dianomi|zergnet|minute-ly|outstream', re.I)
 AD_HOST = re.compile(v1.AD_HOST.pattern + r'|connatix|primis|ex\.co|ezoic|magsrv|mobon|aniview|vidazoo|springserve|spotx|adsco\.re|minute-ly|mgid|adskeeper|revcontent|gumgum|seedtag|brightcove\.net/.*ads|imasdk|ads\.|adserver|scorecardresearch|mc\.yandex|top-fwz1\.mail\.ru|counter|pixel|analytics|doubleverify|quantserve|bat\.bing|facebook\.com/tr|t\.co/i|braze|appboy', re.I)
 CONSENT = re.compile(r'cookie|consent|gdpr|privacy|cmp|onetrust|didomi|cookiebot|usercentrics|quantcast|we use|utilizamos|nous utilisons|wir verwenden|utilizziamo|używamy|мы используем|personal data|datenschutz', re.I)
-WALL = re.compile(r'ad.?block|ad blocker|adblocker|werbeblocker|bloqueur|bloqueador|blocco (degli )?annunci|disattiva\w* (gli )?adblock|disable (your )?ad|allow ads|whitelist|white-list|turn off .{0,20}block|広告ブロック|광고 ?차단|reklam engel|блокировщик|chặn quảng cáo|phát hiện ad|adblock gedetecteerd|blocker gedetecteerd|support us by disabling', re.I)
+WALL = re.compile(r'allowing ads|ads keep|why you.re seeing this|abbiamo notato|aiutaci a tenere|ブロッカー|ad.?block|ad blocker|adblocker|werbeblocker|bloqueur|bloqueador|blocco (degli )?annunci|disattiva\w* (gli )?adblock|disable (your )?ad|allow ads|whitelist|white-list|turn off .{0,20}block|広告ブロック|광고 ?차단|reklam engel|блокировщик|chặn quảng cáo|phát hiện ad|adblock gedetecteerd|blocker gedetecteerd|support us by disabling', re.I)
 FALLBACK_FONT = re.compile(r'fallback|-fb$|_$', re.I)
 
 
@@ -148,3 +150,12 @@ def func_case_ok(c, blocked):
     if c.get('who') and ats(c['who'], blocked):  # element made by an ATS script: its own UI
         return False
     return True
+
+# not breakage on their own: timing variance and loaders that the manual check found mostly noise
+WEAK = {'P_perf', 'L_placeholder'}
+
+def vanilla_popup(u1, u2, b):
+    """a large overlay shows in an unblocked visit and not in the candidate (promo / paywall / consent
+    popup that blocking removed): layout, pixel and text differences then describe the popup"""
+    ov = lambda s: max([o['area'] for o in ((s or {}).get('overlays') or [])] + [0])
+    return max(ov(u1), ov(u2)) >= 0.3 and ov(b) < 0.15

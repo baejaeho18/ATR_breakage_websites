@@ -81,6 +81,9 @@ for i, e in enumerate(E):
     t0 = page_sigs(V['cdp'], V['ext'], V['block']) or {}
     n_cmp += bool(t0 is not None)
     if 'V_pixels' in e['label'] and 'N_nav' not in t0: t0['V_pixels'] = e['label']['V_pixels'].get('detail')
+    st = lambda m: ((V[m] or {}).get('state') or {}).get('settle')
+    if 'N_nav' not in t0 and S2.vanilla_popup(st('cdp'), st('ext'), st('block')):
+        for k in ('V_layout', 'V_pixels', 'C_content'): t0.pop(k, None)
     blocked = bl(V['block'])
     fc = [c for c in cases.get(s, []) if c['kind'] in ('element', 'link') and S2.func_case_ok(c, blocked)]
     if fc: t0['F_func'] = [(c.get('key') or c.get('href') or '')[:60] for c in fc]
@@ -96,16 +99,19 @@ for i, e in enumerate(E):
         C1, X1 = load('runs_v4_rep1', 'cdp', s), load('runs_v4_rep1', 'block', s)
         t1, how, t1f = (page_sigs(C1, C1, X1) if C1 and X1 else None), 'rep1', None
     lab = {}
+    site_wall = bool((t0.get('G_gate') or {}).get('wall'))
     for sig, det in t0.items():
-        is_wall = sig == 'G_gate' and (det or {}).get('wall')
+        # gates are triggered by detection that does not run on every visit: a gate seen once is
+        # breakage. On a wall site the other signals describe the wall, so they stay too.
+        is_wall = sig == 'G_gate' or (site_wall and sig not in S2.WEAK)
         if sig == 'F_func': c = t1f
         elif sig == 'V_pixels': c = {'real': True, 'not_real': False}.get(B1.get((s, sig)))
         else: c = None if t1 is None else sig in t1
-        v = 'clean' if (c or is_wall) else 'pending' if c is None else 'dropped'
-        rows.append({'site': s, 'sig': sig, 'v': v, 'wall': bool(is_wall), 'how': how, 'v1': sig in e['label']})
+        v = 'weak' if sig in S2.WEAK else 'clean' if (c or is_wall) else 'pending' if c is None else 'dropped'
+        rows.append({'site': s, 'sig': sig, 'v': v, 'wall': bool(site_wall), 'gate': bool(is_wall), 'how': how, 'v1': sig in e['label']})
         if v == 'clean':
             old = e['label'].get(sig) or {}
-            lab[sig] = {'first': old.get('first', 'settle'), 'detail': det, 'fixed': old.get('fixed'), 'wall': bool(is_wall)}
+            lab[sig] = {'first': old.get('first', 'settle'), 'detail': det, 'fixed': old.get('fixed'), 'wall': bool(site_wall)}
     # restoration flags of v1 apply to signals present in v1; new signals carry none
     clean_eval.append({**e, 'label': lab, 'restored': {k: {g: x for g, x in (r or {}).items() if g in lab} for k, r in (e.get('restored') or {}).items()}})
     if i % 500 == 0: print(i, len(rows), flush=True)
@@ -125,19 +131,19 @@ v1_sites = sum(bool(set(e['label']) - {'E_error'}) for e in E)
 clean_sites = {r['site'] for r in rows if r['v'] == 'clean'}
 L = ['# 라벨 재집계 (신호 v2 + 같은 시각 반복 확인)', '',
      f'Sites with both unblocked visits fine: {len(E):,}. v1 label: {v1_cases:,} cases (E_error excluded) on {v1_sites:,} sites.', '',
-     '| 신호 | v1 라벨 | v2 t0 발화 | clean | dropped (반복에서 안 남) | pending (반복 측정 없음) | clean 중 v1에 없던 것 |', '|---|---|---|---|---|---|---|']
+     '| 신호 | v1 라벨 | v2 t0 발화 | clean | dropped (반복에서 안 남) | pending (반복 측정 없음) | weak (단독으로는 깨짐 아님) | clean 중 v1에 없던 것 |', '|---|---|---|---|---|---|---|---|']
 by = collections.defaultdict(collections.Counter)
 for r in rows:
     by[r['sig']][r['v']] += 1; by[r['sig']]['t0'] += 1; by[r['sig']]['new'] += r['v'] == 'clean' and not r['v1']
 v1c = collections.Counter(k for e in E for k in e['label'] if k != 'E_error')
 for sig in sorted(by, key=lambda k: -by[k]['clean']):
-    c = by[sig]; L.append(f"| {sig} | {v1c[sig]:,} | {c['t0']:,} | {c['clean']:,} | {c['dropped']:,} | {c['pending']:,} | {c['new']:,} |")
+    c = by[sig]; L.append(f"| {sig} | {v1c[sig]:,} | {c['t0']:,} | {c['clean']:,} | {c['dropped']:,} | {c['pending']:,} | {c['weak']:,} | {c['new']:,} |")
 T = collections.Counter(r['v'] for r in rows)
-L.append(f"| 전체 | {v1_cases:,} | {len(rows):,} | {T['clean']:,} | {T['dropped']:,} | {T['pending']:,} | {sum(r['v']=='clean' and not r['v1'] for r in rows):,} |")
+L.append(f"| 전체 | {v1_cases:,} | {len(rows):,} | {T['clean']:,} | {T['dropped']:,} | {T['pending']:,} | {T['weak']:,} | {sum(r['v']=='clean' and not r['v1'] for r in rows):,} |")
 walls = {r['site'] for r in rows if r['wall']}
 L += ['', f'- 깨진 사이트(clean 신호 ≥1): {f(len(clean_sites), len(E))} (v1: {f(v1_sites, len(E))}).',
       f'- 광고 차단 경고창 사이트: {len(walls):,} (clean 사이트의 {100*len(walls & clean_sites)/max(1,len(clean_sites)):.1f}%).',
-      f'- clean 중 반복 확인이 아니라 경고창 규칙으로 남은 사례: {sum(r["v"]=="clean" and r["wall"] for r in rows):,}.',
+      f'- clean 중 반복 확인 없이 가림·경고창 규칙으로 남은 사례: {sum(r["v"]=="clean" and r["gate"] for r in rows):,}.',
       f'- 사이트 수 기준 깨짐 종류 (clean, 사이트당 복수 가능):']
 sc = collections.defaultdict(set)
 for r in rows:
@@ -153,14 +159,15 @@ def kept(j):
     if (j['site'], j['sig']) in keep: return 'clean'
     if 'adblock_wall' in j['reason'] and j['site'] in wall_site: return 'clean'  # same wall, now under G_gate
     if (j['site'], j['sig']) in pend: return 'pending'
+    if j['sig'] in S2.WEAK: return 'weak'
     return 'dropped'
 M = collections.Counter((j['manual'], kept(j)) for j in J if j['sig'] != 'E_error')
 L += ['', '## 수동 판정 228건과 비교 (3단계 표본, 규칙을 만든 표본이라 낙관적)', '',
-      '| 수동 \\ v2 | clean | dropped | pending |', '|---|---|---|---|']
+      '| 수동 \\ v2 | clean | dropped | pending | weak |', '|---|---|---|---|---|']
 for m in ('real', 'noise', 'unclear'):
-    L.append(f'| {m} | ' + ' | '.join(str(M[(m, k)]) for k in ('clean', 'dropped', 'pending')) + ' |')
+    L.append(f'| {m} | ' + ' | '.join(str(M[(m, k)]) for k in ('clean', 'dropped', 'pending', 'weak')) + ' |')
 tp, fp = M[('real', 'clean')], M[('noise', 'clean')]
-fn_ = M[('real', 'dropped')] + M[('real', 'pending')]
+fn_ = M[('real', 'dropped')] + M[('real', 'pending')] + M[('real', 'weak')]
 L += ['', f'- clean의 정밀도(real / (real+noise)): {f(tp, tp+fp)}. v1 라벨 전체는 50/203 (24.6%).',
       f'- real 중 clean으로 남은 비율: {f(tp, tp+fn_)}.']
 miss = [j for j in J if j['manual'] == 'real' and kept(j) != 'clean']
