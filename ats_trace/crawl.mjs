@@ -68,6 +68,7 @@ function cosmetic() {
   COSMETIC = { gen, bySite, exc };
   return COSMETIC;
 }
+const KIDS = { m: null };
 function collapseScript(site) {
   const c = cosmetic();
   const host = site.split('.'); const sels = [...c.gen]; const ex = new Set();
@@ -196,7 +197,7 @@ function parseArgs(argv) {
   o.probe = o.probe === undefined ? 8 : o.probe;
   o.sitesRules = o.sitesRules || '/home/user/atr_data/sites.jsonl';
   o.modes = (o.modes || o.mode || '').split(',').filter(Boolean);
-  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late', 'swap', 'patch', 'rtf', 'rtfs', 'pre', 'pre0', 'block8', 'fixed8'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late,swap,patch,rtf,rtfs');
+  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late', 'swap', 'patch', 'rtf', 'rtfs', 'pre', 'pre0', 'block8', 'fixed8', 'kids'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late,swap,patch,rtf,rtfs');
   return o;
 }
 
@@ -299,6 +300,13 @@ async function visitCdp(env, site, opt, engines, mode) {
   // patch mode: neutralized load (as shadow) plus candidate patches injected at document start
   for (const p of (mode === 'patch' && opt.patchMap && opt.patchMap[site]) || []) if (p.inject === 'start') await ctx.addInitScript(`try{${p.code}\n}catch(e){(window.__atrPatchErr=window.__atrPatchErr||[]).push(${JSON.stringify(p.id)}+': '+e)}`);
   if (mode === 'pre') await ctx.addInitScript(collapseScript(site));
+  // kids (loader test): ATS blocked as in block mode; the benign children that the loader would have
+  // requested (KIDS_MAP, from an earlier shadow visit) are loaded directly, in recorded order
+  if (mode === 'kids') {
+    if (!KIDS.m) KIDS.m = process.env.KIDS_MAP ? JSON.parse(fs.readFileSync(process.env.KIDS_MAP, 'utf8')) : {};
+    const k = KIDS.m[site] || [];
+    if (k.length) await ctx.addInitScript(`(()=>{if(window.top!==window)return;const K=${JSON.stringify(k)};const go=()=>{for(const k of K){try{if(k.type==='Stylesheet'){const l=document.createElement('link');l.rel='stylesheet';l.href=k.url;document.head.appendChild(l);}else{const s=document.createElement('script');s.src=k.url;s.async=false;(document.head||document.documentElement).appendChild(s);}}catch(e){}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})()`);
+  }
   // LISTS8: element hiding + scriptlets of the 8 lists, in block (no exceptions) and fixed (as published)
   const cosEng = engines.cosmetic ? engines.cosmetic[mode] : null;
   const cosRec = cosEng ? { base_css: 0, scriptlets: 0, extended_skipped: 0, dom_rounds: 0, dom_css: 0 } : null;
@@ -374,7 +382,7 @@ if(!put()){const o=new MutationObserver(()=>{if(put())o.disconnect();});o.observ
   }
   const late = { on: false, scripts: [] };
   const atsFrames = new Set(); // URLs of iframe documents classified as ATS
-  if (mode === 'block' || mode === 'rtf' || mode === 'fixed' || mode === 'shadow' || mode === 'pre' || mode === 'pre0' || mode === 'stub' || mode === 'late' || mode === 'swap' || (mode === 'patch' && !process.env.PATCH_VANILLA)) {
+  if (mode === 'block' || mode === 'kids' || mode === 'rtf' || mode === 'fixed' || mode === 'shadow' || mode === 'pre' || mode === 'pre0' || mode === 'stub' || mode === 'late' || mode === 'swap' || (mode === 'patch' && !process.env.PATCH_VANILLA)) {
     await ctx.route('**/*', (route) => {
       const r = route.request();
       let fr = null; try { fr = r.frame(); } catch (e) { fr = null; }
@@ -389,7 +397,7 @@ if(!put()){const o=new MutationObserver(()=>{if(put())o.disconnect();});o.observ
         if (r.resourceType() === 'script' && fr === page.mainFrame() && late.scripts.length < 60 && !late.scripts.includes(r.url())) late.scripts.push(r.url());
         return route.abort('blockedbyclient');
       }
-      if (mode === 'block' || mode === 'rtf') {
+      if (mode === 'block' || mode === 'rtf' || mode === 'kids') {
         const c = classifyUrl(engines.block, r.url(), src, ty);
         if (!c) return route.continue();
         rec.blocked.push({ url: r.url().slice(0, 500), type: r.resourceType(), category: c.category, filter: c.filter, ...(c.redirect ? { action: 'redirect' } : {}) });
