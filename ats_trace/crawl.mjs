@@ -383,7 +383,7 @@ if(!put()){const o=new MutationObserver(()=>{if(put())o.disconnect();});o.observ
   const late = { on: false, scripts: [] };
   const atsFrames = new Set(); // URLs of iframe documents classified as ATS
   if (mode === 'block' || mode === 'kids' || mode === 'rtf' || mode === 'fixed' || mode === 'shadow' || mode === 'pre' || mode === 'pre0' || mode === 'stub' || mode === 'late' || mode === 'swap' || (mode === 'patch' && !process.env.PATCH_VANILLA)) {
-    await ctx.route('**/*', (route) => {
+    await ctx.route('**/*', async (route) => {
       const r = route.request();
       let fr = null; try { fr = r.frame(); } catch (e) { fr = null; }
       if (r.isNavigationRequest() && (fr === page.mainFrame() || (!fr && r.resourceType() === 'document' && r.url() === page.url()))) return route.continue();
@@ -426,6 +426,21 @@ if(!put()){const o=new MutationObserver(()=>{if(put())o.disconnect();});o.observ
         if (rt === 'websocket') return route.abort('blockedbyclient');
         if (act === 'run') {
           const h = { ...r.headers() }; delete h.referer; delete h.cookie;
+          // SHADOW_CLEAN (P3, 2026-12-25): route.continue() header overrides do not hold (the browser
+          // re-attaches Referer and cookies), so the code is fetched outside the browser with an empty
+          // cookie jar and no Referer, and handed back without Set-Cookie
+          if (process.env.SHADOW_CLEAN && r.method() === 'GET') {
+            let rq = null;
+            try {
+              rq = await pwRequest.newContext({ ignoreHTTPSErrors: true });
+              const resp = await rq.fetch(r.url(), { headers: { 'user-agent': h['user-agent'] || '', accept: h.accept || '*/*', 'accept-language': h['accept-language'] || 'en-US,en;q=0.9' }, maxRedirects: 5, timeout: 15000 });
+              const hh = {}; for (const [k, v] of Object.entries(resp.headers())) if (!/^(set-cookie|content-encoding|content-length|transfer-encoding)$/i.test(k)) hh[k] = v;
+              const body = await resp.body();
+              (rec.clean ||= []).length < 3000 && rec.clean.push({ url: r.url().slice(0, 3000), status: resp.status(), type: rt });
+              return await route.fulfill({ status: resp.status(), headers: hh, body });
+            } catch (e) { (rec.clean_err ||= []).length < 300 && rec.clean_err.push({ url: r.url().slice(0, 300), err: String(e).slice(0, 120) }); return route.abort('failed').catch(() => {}); }
+            finally { if (rq) rq.dispose().catch(() => {}); }
+          }
           return route.continue({ headers: h });
         }
         if (process.env.SHADOW_BAIT && rt === 'image') { const m = /(\d{2,4})x(\d{2,4})/.exec(r.url()); if (m) return route.fulfill({ status: 200, contentType: 'image/gif', body: sizedGif(+m[1], +m[2]) }); }

@@ -72,6 +72,9 @@ def visit(v, site):
         if not u or not u.startswith('http'): continue
         d = reg(urlsplit(u).hostname)
         out.append((d, d in ATS and d != reg(site), bool(x.get('cookie')), bool(x.get('ref')), req_tokens(u, body.get(x['id']), x.get('cookie'))))
+    for x in v.get('clean') or []:  # SHADOW_CLEAN: fetched outside the browser, no cookie, no referer
+        d = reg(urlsplit(x['url']).hostname)
+        out.append((d, d in ATS and d != reg(site), False, False, req_tokens(x['url'], None, None)))
     return out
 def stored(v):
     st = v.get('leak_store') or {}
