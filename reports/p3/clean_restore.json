@@ -1,0 +1,6999 @@
+[
+{
+"site": "nypost.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 4,
+"shadowc": 4
+},
+"clean": 26,
+"clean_bad": 3,
+"clean_err": 0
+},
+{
+"site": "journaldunet.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [
+"G_gate"
+],
+"shadowc": [
+"G_gate"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 13,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "nbcsports.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_media",
+"V_layout"
+],
+"shadow": [],
+"shadowc": [
+"C_content",
+"V_layout"
+]
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 27,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "addictinggames.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"L_placeholder",
+"M_media",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 10,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "cbsnews.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"V_layout"
+],
+"shadowc": [
+"V_layout"
+]
+},
+"exc": {
+"block": 2,
+"shadow": 8,
+"shadowc": 8
+},
+"clean": 43,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "taboolanews.com",
+"wall": false,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 7,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "redbolivision.tv.bo",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadowc": [
+"G_gate",
+"V_blank",
+"V_layout"
+]
+},
+"exc": {
+"block": 4,
+"shadow": 4,
+"shadowc": 4
+},
+"clean": 9,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "titantv.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_images",
+"V_layout"
+],
+"shadow": [],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 10,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "colonist.io",
+"wall": true,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 14,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "foxnews.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": [
+"M_media"
+]
+},
+"exc": {
+"block": 8,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 33,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "ingame.de",
+"wall": true,
+"sg": {
+"block": [
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 29,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "shellshock.io",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": [
+"G_gate",
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 1
+},
+"clean": 66,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "venevisionplay.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 3,
+"shadowc": 7
+},
+"clean": 17,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "vrcmods.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 18,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "fortune.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 34,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "kitguru.net",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 5,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "onlineradiobox.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 11,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "tz.de",
+"wall": true,
+"sg": {
+"block": [
+"M_images",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"M_images"
+],
+"shadowc": [
+"M_images"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 29,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "video.foxbusiness.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 6,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 28,
+"clean_bad": 1,
+"clean_err": 1
+},
+{
+"site": "chimicamo.org",
+"wall": true,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 14,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "creaders.net",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_images",
+"V_layout"
+],
+"shadow": [
+"M_images",
+"V_layout"
+],
+"shadowc": [
+"M_images",
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 11,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "hentaiseason.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 14,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "ligainsider.de",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 8,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "maxedtech.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [
+"G_gate"
+],
+"shadowc": [
+"G_gate"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 4,
+"shadowc": 4
+},
+"clean": 7,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "online-python.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 14,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "serienjunkies.de",
+"wall": true,
+"sg": {
+"block": [
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 26,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "soisk.pl",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": [
+"N_nav"
+]
+},
+"exc": {
+"block": 4,
+"shadow": 3,
+"shadowc": 0
+},
+"clean": 0,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "stirr.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 3,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "thenation.com",
+"wall": true,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 27,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "ultimate-catch.eu",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 7,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "vectogravic.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 28,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "31mag.nl",
+"wall": true,
+"sg": {
+"block": [
+"C_content"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 4,
+"shadow": 4,
+"shadowc": 4
+},
+"clean": 22,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "4horlover.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"V_layout"
+],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 8,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "captionsgram.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 14,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "coinsrev.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 5,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "cybermania.ws",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 7,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "ds.163.com",
+"wall": false,
+"sg": {
+"block": [
+"M_media",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 1,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "elcorreogallego.es",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_embeds"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 22,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "fastssh.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank"
+],
+"shadow": [],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 1,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 8,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "gamemod.blog.fc2.com",
+"wall": false,
+"sg": {
+"block": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 3,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 7,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "globe.adsbexchange.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_media"
+],
+"shadow": [
+"M_media"
+],
+"shadowc": [
+"M_media"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 20,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "gmapgis.com",
+"wall": false,
+"sg": {
+"block": [
+"V_blank"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 4,
+"shadowc": 4
+},
+"clean": 9,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "helpsupport.blog.fc2.com",
+"wall": false,
+"sg": {
+"block": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 3,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 7,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "leeapk.com",
+"wall": true,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 7,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "loksado.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 3,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "lpfplay.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 6,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "mifirm.net",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 18,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "minhatela.xyz",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 3,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "mixrootmod.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadowc": [
+"G_gate",
+"V_blank",
+"V_layout"
+]
+},
+"exc": {
+"block": 2,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 4,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "onetz.de",
+"wall": false,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 71,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 23,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "sharelinkgamepc.blogspot.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_fonts",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 13,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "tempgmailer.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 23,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "theappstore.org",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate"
+],
+"shadow": [
+"G_gate"
+],
+"shadowc": [
+"G_gate"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 13,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "watchdocumentaries.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 9,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "xerifetech.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 51,
+"clean_bad": 1,
+"clean_err": 1
+},
+{
+"site": "680thefan.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_media",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"M_media"
+],
+"shadowc": [
+"M_media"
+]
+},
+"exc": {
+"block": 2,
+"shadow": 5,
+"shadowc": 6
+},
+"clean": 24,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "bellezashot.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 7,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "beond.tv",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 7,
+"shadowc": 3
+},
+"clean": 17,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "ccthesims.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 0
+},
+"clean": 29,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "clickorlando.com",
+"wall": false,
+"sg": {
+"block": [
+"M_media"
+],
+"shadow": [
+"M_media"
+],
+"shadowc": [
+"M_media"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 6,
+"shadowc": 0
+},
+"clean": 59,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "danet.vn",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 3,
+"shadow": 5,
+"shadowc": 7
+},
+"clean": 7,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "deblocker.merkulov.design",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 1,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "dumpert.nl",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadowc": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 6,
+"shadowc": 6
+},
+"clean": 13,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "embed.sportsline.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 43,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "enoteca.co.jp",
+"wall": false,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 33,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "exotictgirl.blogspot.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 20,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "farodevigo.es",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 25,
+"clean_bad": 4,
+"clean_err": 0
+},
+{
+"site": "freebnbcoin.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 19,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "freebulksmsonline.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 4,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "freecoursesite.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"V_layout"
+],
+"shadowc": [
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 26,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "freemodels.pro",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 3,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "gameissue05.blogspot.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 9,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "girisheducation.in",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 20,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "gouit.blogspot.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 4,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "graphicget.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 12,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "health.confused.com",
+"wall": false,
+"sg": {
+"block": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 14,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "historyofroyalwomen.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [
+"G_gate"
+],
+"shadowc": [
+"G_gate"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 27,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "howdy.id",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": [
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 25,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "hunter.fm",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_media",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 5,
+"shadowc": 5
+},
+"clean": 38,
+"clean_bad": 2,
+"clean_err": 3
+},
+{
+"site": "indokontraktor.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 21,
+"clean_bad": 2,
+"clean_err": 0
+},
+{
+"site": "japannews.yomiuri.co.jp",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 4,
+"shadow": 4,
+"shadowc": 0
+},
+"clean": 0,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "javnow.net",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 16,
+"clean_bad": 2,
+"clean_err": 8
+},
+{
+"site": "keralatelecom.info",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 30,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "kledgeb.blogspot.com",
+"wall": false,
+"sg": {
+"block": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 14,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "kmlviewer.nsspot.net",
+"wall": false,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 13,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "kodlamamerkezi.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 15,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "kpsssorucevapba.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 99,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "laprovincia.es",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 23,
+"clean_bad": 4,
+"clean_err": 0
+},
+{
+"site": "livenewsnow.com",
+"wall": true,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 4,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "loverugbyleague.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadowc": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 14,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "m.renrenche.com",
+"wall": false,
+"sg": {
+"block": [
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 3,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 1,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "max1382.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 22,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "medicalstudyzone.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 26,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "mmsmasala27.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 2,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "motherjones.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 18,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "msfsaddon.com",
+"wall": true,
+"sg": {
+"block": [
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 2
+},
+"clean": 31,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "mwcmd.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 12,
+"shadowc": 12
+},
+"clean": 16,
+"clean_bad": 8,
+"clean_err": 0
+},
+{
+"site": "nap-camp.com",
+"wall": false,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 3,
+"shadowc": 3
+},
+"clean": 46,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "neosatsu.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 22,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "newschannel9.com",
+"wall": true,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 3,
+"shadowc": 3
+},
+"clean": 74,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "newsgrow.club",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 4,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "nxbrew.net",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 4,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "online.evropa2.cz",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": [
+"C_content",
+"L_placeholder"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 21,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "open3dmodel.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"V_blank",
+"V_layout"
+],
+"shadowc": [
+"V_blank",
+"V_layout"
+]
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 9,
+"clean_bad": 5,
+"clean_err": 0
+},
+{
+"site": "pcoptimizedsettings.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 57,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "profesor10demates.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 3,
+"shadowc": 3
+},
+"clean": 18,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "programmiedovetrovarli.it",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 2,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "rbbtoday.com",
+"wall": false,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 4,
+"shadow": 5,
+"shadowc": 5
+},
+"clean": 28,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "roaringapps.com",
+"wall": false,
+"sg": {
+"block": [
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 9,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "shorttrick.in",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 5,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "spanishdict.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 1
+},
+"clean": 24,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "stalowemiasto.pl",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 27,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "streamplay.digital",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 5,
+"shadow": 3,
+"shadowc": 3
+},
+"clean": 17,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "texteditor.nsspot.net",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 20,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "thecourseforum.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 6,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "trigonevo.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"G_gate",
+"V_layout"
+],
+"shadowc": [
+"G_gate",
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 23,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "tvasports.ca",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 0
+},
+"clean": 11,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "uclabruins.com",
+"wall": false,
+"sg": {
+"block": [
+"C_content",
+"L_placeholder"
+],
+"shadow": [
+"C_content",
+"L_placeholder"
+],
+"shadowc": []
+},
+"exc": {
+"block": 4,
+"shadow": 4,
+"shadowc": 4
+},
+"clean": 2,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "vibe.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 3,
+"shadowc": 2
+},
+"clean": 45,
+"clean_bad": 3,
+"clean_err": 0
+},
+{
+"site": "webcam-binnenvaart.nl",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"M_media"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 22,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "webcams-texel.nl",
+"wall": true,
+"sg": {
+"block": [
+"M_media"
+],
+"shadow": [
+"M_media"
+],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 18,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "webcams-vlissingen.nl",
+"wall": true,
+"sg": {
+"block": [
+"M_media"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 24,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "xdarom.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 2,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "xfreehd.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_media"
+],
+"shadow": [
+"M_media"
+],
+"shadowc": [
+"M_media"
+]
+},
+"exc": {
+"block": 2,
+"shadow": 6,
+"shadowc": 6
+},
+"clean": 18,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "103gbfrocks.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 2,
+"shadowc": 1
+},
+"clean": 77,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "1079ishot.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 64,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "22thepoint.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 79,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "983thesnake.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 69,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "abc45.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 5,
+"shadowc": 5
+},
+"clean": 63,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "abc7amarillo.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 50,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "abeautifuldominion.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 9,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "ads2.bid",
+"wall": false,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [
+"V_fonts"
+],
+"shadowc": [
+"V_fonts"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 2,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "aflamicose.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 5,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "agoda.com",
+"wall": true,
+"sg": {
+"block": [
+"M_embeds"
+],
+"shadow": [
+"G_gate",
+"M_embeds"
+],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 0,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "androidadult.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 3,
+"shadowc": 3
+},
+"clean": 11,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "ark-unity.com",
+"wall": true,
+"sg": {
+"block": [
+"M_embeds",
+"M_media"
+],
+"shadow": [],
+"shadowc": [
+"M_media"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 3,
+"shadowc": 1
+},
+"clean": 49,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "bakersfieldnow.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 53,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "bedavahesap.org",
+"wall": true,
+"sg": {
+"block": [],
+"shadow": [
+"L_placeholder"
+],
+"shadowc": [
+"L_placeholder"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 3,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "bitchute.com",
+"wall": true,
+"sg": {
+"block": [
+"L_placeholder",
+"V_layout"
+],
+"shadow": [],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 11,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "bluedollar.net",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_images",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 3,
+"shadowc": 3
+},
+"clean": 11,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "bookoffonline.co.jp",
+"wall": false,
+"sg": {
+"block": [
+"C_content"
+],
+"shadow": [
+"M_images"
+],
+"shadowc": [
+"M_images"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 32,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "boxofficeturkiye.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_embeds",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"M_embeds"
+],
+"shadowc": [
+"M_embeds"
+]
+},
+"exc": {
+"block": 3,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 25,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "boxylucha.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 12,
+"clean_bad": 0,
+"clean_err": 2
+},
+{
+"site": "cbs2iowa.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 4,
+"shadowc": 6
+},
+"clean": 84,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "cbs6albany.com",
+"wall": true,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 4,
+"shadowc": 5
+},
+"clean": 81,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "chattanoogacw.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 75,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "classic-retro-games.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": [
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 13,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "clujust.ro",
+"wall": true,
+"sg": {
+"block": [
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 11,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "codec.kyiv.ua",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 14,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "cricket365.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadowc": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 14,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "cw35.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 70,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "cwalbany.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 68,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "cwbaltimore.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 63,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "cwcentralpa.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 54,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "cwcincinnati.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 5,
+"shadowc": 2
+},
+"clean": 56,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "cwcolumbus.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 1
+},
+"clean": 44,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "cwomaha.tv",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 1
+},
+"clean": 53,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "cwtreasurevalley.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 77,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "daysoftheyear.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 16,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "dayton247now.com",
+"wall": true,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 3,
+"shadowc": 3
+},
+"clean": 73,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "downev.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 3,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "eldo.lu",
+"wall": false,
+"sg": {
+"block": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 7,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "elperiodico.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 0
+},
+"clean": 23,
+"clean_bad": 4,
+"clean_err": 0
+},
+{
+"site": "enciclopediaonline.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 3
+},
+"clean": 32,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "envato-downloader.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 8,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "erotaredogaonly.xyz",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 7,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "fdrive.cz",
+"wall": true,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 13,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "femina.in",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 8,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "ff14-tools.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 12,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "filmfare.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 8,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "filmizip.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"G_gate",
+"V_layout"
+],
+"shadowc": [
+"G_gate",
+"V_layout"
+]
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 9,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "fmodpro.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadowc": [
+"G_gate",
+"V_blank",
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 5,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "fotopixel.es",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 10,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "fox11online.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 6,
+"shadowc": 6
+},
+"clean": 82,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "fox28savannah.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 60,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "fox38corpuschristi.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 2
+},
+"clean": 48,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "fox42kptm.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 2
+},
+"clean": 70,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "fox47.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 3,
+"shadow": 5,
+"shadowc": 5
+},
+"clean": 76,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "fox56.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 3,
+"shadowc": 2
+},
+"clean": 53,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "foxbaltimore.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 6,
+"shadowc": 3
+},
+"clean": 61,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "foxkansas.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 1
+},
+"clean": 35,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "foxla.com",
+"wall": false,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 25,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "foxrichmond.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 1
+},
+"clean": 56,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "foxrochester.com",
+"wall": true,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 2
+},
+"clean": 58,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "freepik-downloader.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 6,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "freepikdownloader.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 14,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "ftuapps.farlad.com",
+"wall": true,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 2,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "gator995.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 67,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "ge-map-overlays.appspot.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_images",
+"V_layout"
+],
+"shadow": [
+"M_images"
+],
+"shadowc": [
+"M_images"
+]
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 15,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "gingerfulhair.com",
+"wall": false,
+"sg": {
+"block": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"C_content",
+"V_blank",
+"V_layout"
+],
+"shadowc": [
+"C_content",
+"V_blank",
+"V_layout"
+]
+},
+"exc": {
+"block": 8,
+"shadow": 11,
+"shadowc": 6
+},
+"clean": 28,
+"clean_bad": 14,
+"clean_err": 0
+},
+{
+"site": "golf365.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadowc": [
+"C_content",
+"G_gate",
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 17,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "golfroyale.io",
+"wall": false,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [
+"V_layout"
+],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 29,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "goodhomes.co.in",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 0
+},
+"clean": 6,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "grazia.co.in",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 7,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "hakanayas.blogspot.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 12,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "health.sarkarijobinformation.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 1,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "hilites.today",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 19,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "hotelfountaingate.com.au",
+"wall": false,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 11,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "htforum.net",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 11,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "hyogo.ie-t.net",
+"wall": true,
+"sg": {
+"block": [
+"M_embeds"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 9,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "iembra2or.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 28,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "ilgiornaledellarte.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 419,
+"shadow": 485,
+"shadowc": 486
+},
+"clean": 9,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "imgtag.co.kr",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 20,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "indigenousoap.com",
+"wall": false,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 4,
+"shadow": 7,
+"shadowc": 7
+},
+"clean": 9,
+"clean_bad": 3,
+"clean_err": 0
+},
+{
+"site": "iptvdroid1.blogspot.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 5,
+"shadowc": 5
+},
+"clean": 14,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "jazbaat.in",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 3,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "jornadaperfecta.com",
+"wall": true,
+"sg": {
+"block": [
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 17,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "jyankuotakarakanteidan.blogspot.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 7,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "k945.com",
+"wall": true,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 68,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "karwan.tv",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 16,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "katoikos.world",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 9,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "kdsm17.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 1
+},
+"clean": 30,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "kedronparkhotel.com.au",
+"wall": false,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 11,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "kezj.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 78,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "kfoxtv.com",
+"wall": true,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 6
+},
+"clean": 82,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "kinsfarmmarket.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 9,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "kmph.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 4,
+"shadowc": 2
+},
+"clean": 63,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "kmyu.tv",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 74,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "kocb.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 76,
+"clean_bad": 0,
+"clean_err": 2
+},
+{
+"site": "krcgtv.com",
+"wall": true,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 3,
+"shadowc": 3
+},
+"clean": 77,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "ktab3ndna.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 3,
+"shadow": 6,
+"shadowc": 6
+},
+"clean": 22,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "ktul.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 3,
+"shadowc": 3
+},
+"clean": 57,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "ktvl.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 2
+},
+"clean": 68,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "kunptv.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 3
+},
+"clean": 52,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "kxkx.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 62,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "kygl.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": [
+"L_placeholder"
+]
+},
+"exc": {
+"block": 2,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 66,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "lelmak.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 2,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "lnk.lt",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 13,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "local12.com",
+"wall": true,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 3,
+"shadowc": 3
+},
+"clean": 80,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "lofi-nopixel.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [
+"G_gate"
+],
+"shadowc": [
+"G_gate"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 30,
+"clean_bad": 2,
+"clean_err": 0
+},
+{
+"site": "lyrics-jpop.net",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 16,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "masa-web.jp",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 20,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "mcxlive.org",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_images",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 4,
+"shadowc": 4
+},
+"clean": 13,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "medeberiya1.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 7,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "mmsmasala.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 2,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "monte-carlo-lab.pages.dev",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 6,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "my.goabode.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"L_placeholder",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 3,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "mycbs4.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 66,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "myrdctv.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 77,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "mytemp-mail.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 29,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "mytv30web.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"L_placeholder",
+"M_media",
+"V_layout"
+],
+"shadow": [
+"C_content",
+"L_placeholder",
+"M_media"
+],
+"shadowc": [
+"C_content",
+"M_media"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 4,
+"shadowc": 2
+},
+"clean": 77,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "mytvbaltimore.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 73,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "mytvbuffalo.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 2
+},
+"clean": 78,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "mytvcharleston.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 54,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "mytvdayton.com",
+"wall": true,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 51,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "mytvwichita.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 1
+},
+"clean": 40,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "mytvz.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 77,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "nevadasportsnet.com",
+"wall": true,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 62,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "nexustc18.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_media",
+"V_layout"
+],
+"shadow": [
+"M_media"
+],
+"shadowc": [
+"M_media"
+]
+},
+"exc": {
+"block": 1,
+"shadow": 4,
+"shadowc": 4
+},
+"clean": 3,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "nickfinder.org",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 5,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "niganpro.com",
+"wall": true,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 6,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "novelaocs.top",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 4,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "nvimfreak.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 6,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "oberhessische-zeitung.de",
+"wall": true,
+"sg": {
+"block": [
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 28,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "okiemrolnika.pl",
+"wall": true,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": [
+"M_images"
+]
+},
+"exc": {
+"block": 2,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 30,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "onepiecelabs.tonuriaz.info",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 17,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "otpotthon.hu",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 21,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "ottverse.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 6,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "pastedownload.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadowc": [
+"G_gate",
+"V_blank",
+"V_layout"
+]
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 3,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "pearos.xyz",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 91,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "pixel.facebook.com",
+"wall": false,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 0,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "planetf1.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadowc": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 16,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "planetfootball.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadowc": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 17,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "plantswith.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"M_embeds",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 1
+},
+"clean": 47,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "pngs.gg",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 12,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "popads.net",
+"wall": true,
+"sg": {
+"block": [
+"C_content"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 8,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "portable4pc.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 0,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "power1029noco.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 66,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "prizehometickets.com.au",
+"wall": false,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 8,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "promipool.de",
+"wall": true,
+"sg": {
+"block": [
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 22,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "quiziizz.github.io",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 1,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "raleighcw.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 77,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "refinery29.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"V_layout"
+],
+"shadowc": [
+"V_layout"
+]
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 22,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "retroradio.hu",
+"wall": false,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 3,
+"shadow": 2,
+"shadowc": 3
+},
+"clean": 25,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "rootzaffiliates.com",
+"wall": false,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 4,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "s0ft4pc.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 2,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "sarkarijobcorner.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"V_layout"
+],
+"shadowc": [
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 4,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "school.yangcongxueyuan.com",
+"wall": false,
+"sg": {
+"block": [
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 2,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "scriptsrbx.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 14,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "seattlerefined.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 66,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "sexeey.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 1,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "sharpen-free-design-generator.netlify.app",
+"wall": false,
+"sg": {
+"block": [
+"L_placeholder",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 1,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "siouxlandnews.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 72,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "southernoregoncw.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 65,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "splashbase.co",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 21,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "sport.es",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_embeds",
+"V_layout"
+],
+"shadow": [],
+"shadowc": [
+"M_embeds"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 0
+},
+"clean": 19,
+"clean_bad": 4,
+"clean_err": 0
+},
+{
+"site": "stablediffusionxl.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 21,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "subnoche.online",
+"wall": true,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 5,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "sunnybankhotel.com.au",
+"wall": false,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 12,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "taughtie.campusfrance.org",
+"wall": false,
+"sg": {
+"block": [
+"C_content",
+"V_blank"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 1,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "tauron.pl",
+"wall": false,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": [
+"G_gate",
+"L_placeholder",
+"V_blank",
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 37,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "teachoo.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 2,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "techiesavi.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 7,
+"shadow": 7,
+"shadowc": 7
+},
+"clean": 8,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "telemundoaustin.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 71,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "tennis365.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadowc": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 14,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "texturecan.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 20,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "thecw38.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 61,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "thecwtc.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 61,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "thecwtv.tv",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 5,
+"shadowc": 2
+},
+"clean": 41,
+"clean_bad": 1,
+"clean_err": 0
+},
+{
+"site": "thenationaldesk.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 7,
+"shadow": 10,
+"shadowc": 14
+},
+"clean": 77,
+"clean_bad": 1,
+"clean_err": 1
+},
+{
+"site": "thesandshotel.com.au",
+"wall": false,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [
+"V_layout"
+],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 11,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "thetemp.email",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 8,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "tii.la",
+"wall": false,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 20,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "tirumalatirupatiyatra.in",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 2,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 14,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "tragtorr.in",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_images"
+],
+"shadow": [
+"M_images"
+],
+"shadowc": [
+"M_images"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 2,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "travel-bookmark.net",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 0,
+"shadowc": 1
+},
+"clean": 8,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "txstatebobcats.com",
+"wall": true,
+"sg": {
+"block": [],
+"shadow": [],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 4,
+"shadow": 8,
+"shadowc": 10
+},
+"clean": 38,
+"clean_bad": 1,
+"clean_err": 2
+},
+{
+"site": "updown.fun",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 2,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "upnorthlive.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 3
+},
+"clean": 79,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "usca.my903.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 1,
+"shadowc": 1
+},
+"clean": 29,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "utv44.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 76,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "vidizzy.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 1,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "wabm68.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 77,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "wago.io",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"G_gate"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 30,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "waiting.info",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 3,
+"shadowc": 3
+},
+"clean": 18,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "wcti12.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 3
+},
+"clean": 69,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "weartv.com",
+"wall": true,
+"sg": {
+"block": [
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 3,
+"shadowc": 3
+},
+"clean": 65,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "wfgxtv.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 80,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "whentostream.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"V_layout"
+],
+"shadowc": [
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 3,
+"shadowc": 3
+},
+"clean": 101,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "wjla.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 3
+},
+"clean": 76,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "wlos.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 50,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "wpgh53.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 62,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "wtwc40.com",
+"wall": true,
+"sg": {
+"block": [
+"C_content",
+"V_layout"
+],
+"shadow": [
+"C_content"
+],
+"shadowc": [
+"C_content"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 2,
+"shadowc": 2
+},
+"clean": 76,
+"clean_bad": 0,
+"clean_err": 1
+},
+{
+"site": "wuyong.fun",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"M_images",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 17,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "wxredian.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [],
+"shadowc": []
+},
+"exc": {
+"block": 1,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 17,
+"clean_bad": 0,
+"clean_err": 0
+},
+{
+"site": "xswiper.com",
+"wall": true,
+"sg": {
+"block": [
+"G_gate",
+"V_blank",
+"V_layout"
+],
+"shadow": [
+"V_layout"
+],
+"shadowc": [
+"V_layout"
+]
+},
+"exc": {
+"block": 0,
+"shadow": 0,
+"shadowc": 0
+},
+"clean": 1,
+"clean_bad": 0,
+"clean_err": 0
+}
+]
