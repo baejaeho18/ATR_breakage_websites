@@ -131,6 +131,7 @@ def ev():
         o.append(f'| {name} | {len(keys)} | {roc_auc_score(y, p):.3f} | {average_precision_score(y, p):.3f} | {100*a5:.1f}% | {100*a8:.1f}% | {100*tnr:.1f}% |')
     o.append(f'\n- 기준: 무작위로 찍으면 정밀도 {100*npos/len(rows):.1f}%, AUC 0.5.')
     p = P['I3 + 1p·인라인 정적 분석']
+    if os.environ.get('PRED_DUMP'): json.dump({rows[i][0]: [float(p[i]), int(y[i])] for i in range(len(rows))}, open(os.environ['PRED_DUMP'], 'w'))  # out-of-fold site scores
     o += ['', '## 깨짐 종류별 (전체 입력 I3)\n', '| 종류 | 사이트 | AUC (안 깨짐과 구별) | 상위 예측 20% 안에 든 비율 |', '|---|---|---|---|']
     isr = np.array([r[0] in rnd for r in rows]); o_neg = ['', '## 안 깨짐 사이트 종류별 (전체 입력 I3)\n', '| 안 깨짐 사이트 | 사이트 | AUC (깨짐과 구별) |', '|---|---|---|']
     for nm, m in (('신호가 켜졌지만 잡음으로 판정', (y == 1) | ((y == 0) & ~isr)), ('신호가 켜진 적 없음 (무작위)', (y == 1) | isr)):
