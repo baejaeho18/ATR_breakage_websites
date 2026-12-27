@@ -107,6 +107,7 @@ def ev():
         i3 = {k: v for k, v in f.items() if k.startswith(('inl_', 'js_'))}
         rows.append((s, y, kind, i0, i1, i2, i3))
     y = np.array([r[1] for r in rows]); kinds = [r[2] for r in rows]
+    if os.environ.get('ROWS_DUMP'): json.dump(rows, open(os.environ['ROWS_DUMP'], 'w'))  # feature rows for other targets (mode_pred.py)
     def mat(idx):
         keys = sorted({k for r in rows for i in idx for k in r[3 + i]})
         X = np.array([[math.log1p(float(sum(r[3 + i].get(k, 0) for i in idx if k in r[3 + i]))) for k in keys] for r in rows]); return X, keys
