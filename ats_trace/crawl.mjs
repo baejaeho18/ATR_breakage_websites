@@ -197,7 +197,7 @@ function parseArgs(argv) {
   o.probe = o.probe === undefined ? 8 : o.probe;
   o.sitesRules = o.sitesRules || '/home/user/atr_data/sites.jsonl';
   o.modes = (o.modes || o.mode || '').split(',').filter(Boolean);
-  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late', 'swap', 'patch', 'rtf', 'rtfs', 'pre', 'pre0', 'block8', 'fixed8', 'kids'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late,swap,patch,rtf,rtfs');
+  if (!o.modes.length || o.modes.some((m) => !['cdp', 'ext', 'block', 'fixed', 'shadow', 'stub', 'late', 'swap', 'patch', 'rtf', 'rtfs', 'pre', 'pre0', 'block8', 'fixed8', 'stub8', 'shadow8', 'kids'].includes(m))) throw new Error('--modes cdp,block,fixed,ext,shadow,stub,late,swap,patch,rtf,rtfs');
   return o;
 }
 
@@ -308,7 +308,7 @@ async function visitCdp(env, site, opt, engines, mode) {
     if (k.length) await ctx.addInitScript(`(()=>{if(window.top!==window)return;const K=${JSON.stringify(k)};const go=()=>{for(const k of K){try{if(k.type==='Stylesheet'){const l=document.createElement('link');l.rel='stylesheet';l.href=k.url;document.head.appendChild(l);}else{const s=document.createElement('script');s.src=k.url;s.async=false;(document.head||document.documentElement).appendChild(s);}}catch(e){}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})()`);
   }
   // LISTS8: element hiding + scriptlets of the 8 lists, in block (no exceptions) and fixed (as published)
-  const cosEng = engines.cosmetic ? engines.cosmetic[mode] : null;
+  const cosEng = engines.cosmetic ? (engines.cosmetic[mode] || ((mode === 'stub' || mode === 'shadow') ? engines.cosmetic.block : null)) : null;  // stub8 / shadow8 share block8's rules
   const cosRec = cosEng ? { base_css: 0, scriptlets: 0, extended_skipped: 0, dom_rounds: 0, dom_css: 0 } : null;
   if (cosEng) {
     const dom = etld1(`https://${site}/`) || site;
@@ -787,7 +787,7 @@ async function main() {
   if (opt.modes.some((m) => /8$/.test(m))) {
     const d8 = process.env.LISTS8 || '/home/user/atr_data/lists8';
     engines.e8 = { block: loadBlockingEngine(opt.lists, d8), fixed: opt.modes.includes('fixed8') ? loadFixedEngine(opt.lists, opt.sitesRules, d8) : null, target: engines.target,
-      cosmetic: process.env.NO_COSMETIC ? null : { ...(opt.modes.includes('block8') ? { block: loadCosmeticEngine(d8, false) } : {}), ...(opt.modes.includes('fixed8') ? { fixed: loadCosmeticEngine(d8, true) } : {}) } };
+      cosmetic: process.env.NO_COSMETIC ? null : { ...(opt.modes.some((m) => ['block8', 'stub8', 'shadow8'].includes(m)) ? { block: loadCosmeticEngine(d8, false) } : {}), ...(opt.modes.includes('fixed8') ? { fixed: loadCosmeticEngine(d8, true) } : {}) } };
   }
   console.error(`[${opt.modes.join(',')}] ${todo.length}/${sites.length} sites to visit, ${opt.workers} workers`);
   let done = 0;
