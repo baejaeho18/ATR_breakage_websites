@@ -22,7 +22,7 @@
   // (while (x.next) x = x.next) terminates
   const mk = (depth = 0) => {
     const kids = new Map();
-    let p;
+    let p; let ret = null;
     const push = function (...items) { runCbs(items, []); return items.length; };
     const f = function () {};
     p = new Proxy(f, {
@@ -36,7 +36,7 @@
         return kids.get(k);
       },
       set(t, k, v) { kids.set(k, v); return true; },
-      apply(t, self, args) { runCbs(args, [{}, true]); return p; },
+      apply(t, self, args) { runCbs(args, [{}, true]); if (!window.__ATS_STUB_V2__) return p; if (!ret) ret = mk(0); return ret; },
       construct() { return p; },
     });
     return p;
@@ -58,6 +58,9 @@
     Sentry: () => monitor(),
     Raven: () => monitor(),
   };
+  // V2: an inlined New Relic agent takes the browser's own functions from NREUM.o (PR = Promise, ST = setTimeout ...);
+  // a generic fake there breaks every promise the page makes afterwards
+  if (window.__ATS_STUB_V2__) SPECIAL.NREUM = () => { const o = mk(); o.o = { ST: window.setTimeout, SI: window.setImmediate, CT: window.clearTimeout, XHR: window.XMLHttpRequest, REQ: window.Request, EV: window.Event, PR: window.Promise, MO: window.MutationObserver, FETCH: window.fetch }; return o; };
   for (const g of NAMES) {
     if (Object.prototype.hasOwnProperty.call(window, g)) continue;
     const v = SPECIAL[g] ? SPECIAL[g]() : QUEUES.has(g) ? queue() : mk();

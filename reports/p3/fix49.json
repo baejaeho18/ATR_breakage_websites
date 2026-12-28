@@ -1,0 +1,296 @@
+[
+{
+"site": "ads.tekhnodom.ru",
+"cause": "A",
+"result": "fixed",
+"note": ""
+},
+{
+"site": "ads2.bid",
+"cause": "A",
+"result": "fixed",
+"note": ""
+},
+{
+"site": "popads.net",
+"cause": "A",
+"result": "fixed",
+"note": ""
+},
+{
+"site": "rootzaffiliates.com",
+"cause": "A",
+"result": "fixed",
+"note": ""
+},
+{
+"site": "pixel.facebook.com",
+"cause": "A",
+"result": "fixed",
+"note": ""
+},
+{
+"site": "tii.la",
+"cause": "A",
+"result": "fixed",
+"note": ""
+},
+{
+"site": "taboolanews.com",
+"cause": "A",
+"result": "fixed",
+"note": ""
+},
+{
+"site": "kledgeb.blogspot.com",
+"cause": "A",
+"result": "fixed",
+"note": ""
+},
+{
+"site": "my.goabode.com",
+"cause": "B1",
+"result": "fixed",
+"note": ""
+},
+{
+"site": "m.renrenche.com",
+"cause": "B1",
+"result": "fixed",
+"note": ""
+},
+{
+"site": "school.yangcongxueyuan.com",
+"cause": "B1",
+"result": "fixed",
+"note": ""
+},
+{
+"site": "sharpen-free-design-generator.netlify.app",
+"cause": "B1",
+"result": "fixed",
+"note": ""
+},
+{
+"site": "onetz.de",
+"cause": "B1",
+"result": "still",
+"note": ""
+},
+{
+"site": "retroradio.hu",
+"cause": "B1",
+"result": "still",
+"note": "ado.refresh is not a function 그대로 (페이지가 직접 만든 ado 객체)"
+},
+{
+"site": "foxla.com",
+"cause": "B1",
+"result": "ok_before_fix",
+"note": ""
+},
+{
+"site": "clickorlando.com",
+"cause": "B2",
+"result": "still",
+"note": "가짜 API 연쇄 호출 수정(이후 추가) 뒤 단독 재방문에서 페이지가 다시 뜸"
+},
+{
+"site": "nap-camp.com",
+"cause": "B2",
+"result": "still",
+"note": "m.U9.all(...).then is not a function 그대로"
+},
+{
+"site": "gingerfulhair.com",
+"cause": "B2",
+"result": "still",
+"note": "수정 뒤 사람 확인 화면으로 바뀜"
+},
+{
+"site": "thenationaldesk.com",
+"cause": "B2",
+"result": "fixed",
+"note": ""
+},
+{
+"site": "danet.vn",
+"cause": "C1",
+"result": "still",
+"note": ""
+},
+{
+"site": "dumpert.nl",
+"cause": "C1",
+"result": "still",
+"note": ""
+},
+{
+"site": "theappstore.org",
+"cause": "C1",
+"result": "fixed",
+"note": ""
+},
+{
+"site": "nypost.com",
+"cause": "C1",
+"result": "still",
+"note": ""
+},
+{
+"site": "pastedownload.com",
+"cause": "C1",
+"result": "fixed",
+"note": ""
+},
+{
+"site": "nexustc18.com",
+"cause": "C1",
+"result": "still",
+"note": ""
+},
+{
+"site": "fmodpro.com",
+"cause": "C1",
+"result": "still",
+"note": ""
+},
+{
+"site": "gamemod.blog.fc2.com",
+"cause": "C1",
+"result": "still",
+"note": ""
+},
+{
+"site": "helpsupport.blog.fc2.com",
+"cause": "C1",
+"result": "still",
+"note": ""
+},
+{
+"site": "cricket365.com",
+"cause": "C2",
+"result": "unverifiable",
+"note": ""
+},
+{
+"site": "golf365.com",
+"cause": "C2",
+"result": "unverifiable",
+"note": ""
+},
+{
+"site": "loverugbyleague.com",
+"cause": "C2",
+"result": "unverifiable",
+"note": ""
+},
+{
+"site": "planetf1.com",
+"cause": "C2",
+"result": "unverifiable",
+"note": ""
+},
+{
+"site": "planetfootball.com",
+"cause": "C2",
+"result": "unverifiable",
+"note": ""
+},
+{
+"site": "tennis365.com",
+"cause": "C2",
+"result": "unverifiable",
+"note": ""
+},
+{
+"site": "ge-map-overlays.appspot.com",
+"cause": "C3",
+"result": "still",
+"note": ""
+},
+{
+"site": "hilites.today",
+"cause": "C3",
+"result": "still",
+"note": ""
+},
+{
+"site": "lihatgambar.my.id",
+"cause": "C3",
+"result": "still",
+"note": ""
+},
+{
+"site": "mixrootmod.com",
+"cause": "C3",
+"result": "still",
+"note": ""
+},
+{
+"site": "motherjones.com",
+"cause": "C3",
+"result": "still",
+"note": ""
+},
+{
+"site": "teachoo.com",
+"cause": "C3",
+"result": "still",
+"note": ""
+},
+{
+"site": "waiting.info",
+"cause": "C3",
+"result": "still",
+"note": ""
+},
+{
+"site": "eldo.lu",
+"cause": "D",
+"result": "still",
+"note": ""
+},
+{
+"site": "enoteca.co.jp",
+"cause": "D",
+"result": "still",
+"note": ""
+},
+{
+"site": "golfroyale.io",
+"cause": "D",
+"result": "ok_before_fix",
+"note": ""
+},
+{
+"site": "japannews.yomiuri.co.jp",
+"cause": "D",
+"result": "ok_before_fix",
+"note": "수정 전 재방문에서 정상. 수정 뒤 방문은 기사 일부가 덜 뜬 상태로 찍힘 (차단 안 한 방문도 같음)"
+},
+{
+"site": "prizehometickets.com.au",
+"cause": "D",
+"result": "still",
+"note": ""
+},
+{
+"site": "rbbtoday.com",
+"cause": "D",
+"result": "still",
+"note": ""
+},
+{
+"site": "taughtie.campusfrance.org",
+"cause": "D",
+"result": "still",
+"note": ""
+},
+{
+"site": "webcams-texel.nl",
+"cause": "D",
+"result": "ok_before_fix",
+"note": ""
+}
+]
