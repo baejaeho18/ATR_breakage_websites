@@ -1,0 +1,1927 @@
+[
+ {
+  "site": "103gbfrocks.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "1061evansville.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "22thepoint.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "31mag.nl",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "680thefan.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "M_media"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "983thesnake.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "abc3340.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "F_func"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "ads.tekhnodom.ru",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "app not loading",
+  "remaining_items": [
+   "V_blank",
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "ads2.bid",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "style lost",
+  "remaining_items": [
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "ark-unity.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "M_media"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "bitchute.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "bookoffonline.co.jp",
+  "kind": "콘텐츠 일부 손실",
+  "verdict": "ok",
+  "note": "locale differs same as block",
+  "remaining_items": [
+   "C_content",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "boxofficeturkiye.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "M_embeds"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "chattanoogacw.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "classic-retro-games.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "clickorlando.com",
+  "kind": "콘텐츠 일부 손실",
+  "verdict": "broken",
+  "note": "blank viewport",
+  "remaining_items": [
+   "M_media"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "creaders.net",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "M_media"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "cricket365.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "C_content",
+   "F_func",
+   "G_gate",
+   "V_blank",
+   "V_layout"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "cwalbany.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "cwbaltimore.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "cwcentralpa.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "cwcincinnati.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "cwcolumbus.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "cwomaha.tv",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "danet.vn",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "F_func",
+   "G_gate",
+   "M_media"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": true,
+  "sign_blank": false
+ },
+ {
+  "site": "dumpert.nl",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "G_gate",
+   "V_blank",
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "elcorreogallego.es",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "M_embeds"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "eldo.lu",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "blank",
+  "remaining_items": [
+   "C_content",
+   "V_blank",
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "embed.sportsline.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "enoteca.co.jp",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "spinner, content not loading",
+  "remaining_items": [
+   "C_content",
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "exotictgirl.blogspot.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "fastssh.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "ad area empty",
+  "remaining_items": [
+   "F_func"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "filmizip.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "G_gate"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "fmodpro.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "G_gate",
+   "V_blank",
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": true,
+  "sign_blank": false
+ },
+ {
+  "site": "fortune.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "fox11online.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "F_func"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "fox28savannah.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "fox38corpuschristi.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "fox42kptm.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "fox47.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "fox56.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "M_embeds",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "foxbaltimore.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "F_func"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "foxla.com",
+  "kind": "콘텐츠 일부 손실",
+  "verdict": "partial",
+  "note": "weather map widget grey",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "foxrichmond.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "foxrochester.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "freecoursesite.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "gamemod.blog.fc2.com",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "blank",
+  "remaining_items": [
+   "C_content",
+   "V_blank",
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": true
+ },
+ {
+  "site": "gator995.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "ge-map-overlays.appspot.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "notice banner",
+  "remaining_items": [
+   "G_gate",
+   "M_images"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": true,
+  "sign_blank": false
+ },
+ {
+  "site": "gingerfulhair.com",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "blank",
+  "remaining_items": [
+   "C_content",
+   "V_blank",
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "golf365.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "C_content",
+   "F_func",
+   "G_gate",
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "golfroyale.io",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "stuck loading",
+  "remaining_items": [
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "helpsupport.blog.fc2.com",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "blank",
+  "remaining_items": [
+   "C_content",
+   "V_blank",
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": true
+ },
+ {
+  "site": "hentaiseason.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "hilites.today",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "G_gate",
+   "V_layout"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": true,
+  "sign_blank": false
+ },
+ {
+  "site": "hotelfountaingate.com.au",
+  "kind": "콘텐츠 일부 손실",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "howdy.id",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "hunter.fm",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "M_media"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "hyogo.ie-t.net",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "M_embeds"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "ilgiornaledellarte.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "iptvdroid1.blogspot.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "F_func"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "japannews.yomiuri.co.jp",
+  "kind": "차단 경고창·안내",
+  "verdict": "broken",
+  "note": "mostly blank under fake, fine under block",
+  "remaining_items": [
+   "G_gate",
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "journaldunet.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "G_gate"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "k945.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "kedronparkhotel.com.au",
+  "kind": "콘텐츠 일부 손실",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "kezj.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "kledgeb.blogspot.com",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "blank",
+  "remaining_items": [
+   "C_content",
+   "V_blank",
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": true
+ },
+ {
+  "site": "kmph.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "F_func"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "kocb.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "ktvl.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "kunptv.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "F_func"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "kxkx.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "kygl.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "lihatgambar.my.id",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "G_gate"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "livenewsnow.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "G_gate"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "lnk.lt",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "local12.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "M_media"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "loksado.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": true,
+  "sign_blank": false
+ },
+ {
+  "site": "loverugbyleague.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "C_content",
+   "F_func",
+   "G_gate",
+   "V_blank",
+   "V_layout"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "m.renrenche.com",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "content not loaded",
+  "remaining_items": [
+   "V_blank",
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "masa-web.jp",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "mixrootmod.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "G_gate",
+   "V_blank",
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": true,
+  "sign_blank": false
+ },
+ {
+  "site": "motherjones.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "bottom notice banner",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": true,
+  "sign_blank": false
+ },
+ {
+  "site": "my.goabode.com",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "spinner",
+  "remaining_items": [
+   "G_gate",
+   "V_blank",
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "mycbs4.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "mytv30web.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "mytvbuffalo.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "mytvcharleston.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "mytvwichita.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "mytvz.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "nap-camp.com",
+  "kind": "콘텐츠 일부 손실",
+  "verdict": "partial",
+  "note": "images grey placeholders",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "nbc24.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content",
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "nbcsports.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "M_media"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "newschannel9.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "nexustc18.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "M_media",
+   "V_pixels"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": true,
+  "sign_blank": false
+ },
+ {
+  "site": "nypost.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "appears under fake, not under block",
+  "remaining_items": [
+   "G_gate"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "oberhessische-zeitung.de",
+  "kind": "동의·구독 벽",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "okiemrolnika.pl",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "onepiecelabs.tonuriaz.info",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "onetz.de",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "consent",
+  "note": "consent dialog covers content",
+  "remaining_items": [
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "online-python.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "pastedownload.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "G_gate",
+   "V_blank",
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": true,
+  "sign_blank": false
+ },
+ {
+  "site": "pixel.facebook.com",
+  "kind": "콘텐츠 일부 손실",
+  "verdict": "partial",
+  "note": "background image missing",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "planetf1.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "C_content",
+   "F_func",
+   "G_gate",
+   "V_blank",
+   "V_layout"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "planetfootball.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "C_content",
+   "F_func",
+   "G_gate",
+   "V_blank",
+   "V_layout"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "plantswith.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "M_embeds"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "popads.net",
+  "kind": "차단 경고창·안내",
+  "verdict": "broken",
+  "note": "blank under fake",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "prizehometickets.com.au",
+  "kind": "콘텐츠 일부 손실",
+  "verdict": "partial",
+  "note": "images stuck loading",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "profesor10demates.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "M_embeds"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "raleighcw.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "rbbtoday.com",
+  "kind": "콘텐츠 일부 손실",
+  "verdict": "partial",
+  "note": "main article column missing",
+  "remaining_items": [
+   "C_content",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "redbolivision.tv.bo",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "G_gate"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "retroradio.hu",
+  "kind": "콘텐츠 일부 손실",
+  "verdict": "partial",
+  "note": "article thumbnails missing",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "rootzaffiliates.com",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "style lost",
+  "remaining_items": [
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "sarkarijobcorner.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "school.yangcongxueyuan.com",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "blank",
+  "remaining_items": [
+   "V_blank",
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": true
+ },
+ {
+  "site": "seattlerefined.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "M_embeds"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "serienjunkies.de",
+  "kind": "동의·구독 벽",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "sharpen-free-design-generator.netlify.app",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "stuck loading",
+  "remaining_items": [
+   "V_layout"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "shellshock.io",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "G_gate"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "siouxlandnews.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "sport.es",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "M_embeds"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "sunnybankhotel.com.au",
+  "kind": "콘텐츠 일부 손실",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "taboolanews.com",
+  "kind": "콘텐츠 일부 손실",
+  "verdict": "partial",
+  "note": "hero image and layout missing",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "taughtie.campusfrance.org",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "results list not loaded, blocker error notice",
+  "remaining_items": [
+   "C_content",
+   "V_blank"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "tauron.pl",
+  "kind": "콘텐츠 일부 손실",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "teachoo.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "G_gate",
+   "V_blank",
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": true,
+  "sign_blank": false
+ },
+ {
+  "site": "tennis365.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "C_content",
+   "F_func",
+   "G_gate",
+   "V_blank",
+   "V_layout"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "theappstore.org",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": true,
+  "sign_blank": false
+ },
+ {
+  "site": "thecw38.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "thecwtv.tv",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "thenationaldesk.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "broken",
+  "note": "video player error (manifest invalid) under fake only",
+  "remaining_items": [
+   "M_media"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "thesandshotel.com.au",
+  "kind": "콘텐츠 일부 손실",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "tii.la",
+  "kind": "페이지·앱이 안 뜸",
+  "verdict": "broken",
+  "note": "style lost",
+  "remaining_items": [
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "tirumalatirupatiyatra.in",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "tragtorr.in",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "M_images"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "txstatebobcats.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "upnorthlive.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "F_func"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "usca.my903.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "F_func"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "vectogravic.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "wabm68.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "waiting.info",
+  "kind": "차단 경고창·안내",
+  "verdict": "wall",
+  "note": "",
+  "remaining_items": [
+   "G_gate",
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": true,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "watchdocumentaries.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "F_func"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "wcti12.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "F_func"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "webcam-binnenvaart.nl",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "webcams-texel.nl",
+  "kind": "차단 경고창·안내",
+  "verdict": "broken",
+  "note": "template placeholders shown, content missing under fake only",
+  "remaining_items": [
+   "M_media"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "webcams-vlissingen.nl",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "wfgxtv.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "whentostream.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "V_layout",
+   "V_pixels"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "wjla.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "F_func"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "wlos.com",
+  "kind": "차단 경고창·안내",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "F_func"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "wpgh53.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ },
+ {
+  "site": "wtwc40.com",
+  "kind": "차단 경고창 (재방문에서만)",
+  "verdict": "ok",
+  "note": "",
+  "remaining_items": [
+   "C_content"
+  ],
+  "sign_wall": false,
+  "sign_wall_text": false,
+  "sign_blank": false
+ }
+]
