@@ -13,7 +13,7 @@ by_site_st = collections.defaultdict(set)
 for c in C: by_site_st[c['site']].add(c['st'])
 noise = {s for s, v in by_site_st.items() if s not in rsites and v <= {'noise', 'dropped', 'nofire'}}
 
-TXT = re.compile(r"ad[\s\-_]?block|ads?[\s\-]?blocker|adblocker|block(ing|ed)? ads|disable .{0,30}(ad|block)|turn off .{0,30}(ad|block)|whitelist|allow ads|ad[\s\-]?free|"
+TXT = re.compile(r"ad[\s\-_]?block|ads?[\s\-]?blocker|adblocker|block(ing|ed)? ads|disable .{0,30}(ad|block)|turn off .{0,30}(ad|block)|whitelist|allow ads|"
                  r"광고\s*차단|애드\s*블록|広告ブロック|アドブロック|广告拦截|廣告攔截|去广告|"
                  r"bloqueador|bloqueur|blocco (degli )?annunci|werbeblocker|adblok|блокировщик|блокиратор|"
                  r"reklam engelle|chặn quảng cáo|مانع ال[إا]علانات|حاجب ال[إا]علانات|pemblokir iklan|antireklam|reklamblok", re.I)
@@ -24,7 +24,7 @@ def zi(z):
 def signs(r):
     o = {k: False for k in ('wall_text_big', 'wall_text', 'wall_geo', 'blank', 'exc_name', 'exc_shape', 'ok')}
     sn = [r['snaps'][k] for k in ('settle', 'scrolled') if k in r['snaps']]
-    if not sn: return o
+    if not sn or not (200 <= (r['status'] or 0) < 300): return o
     o['ok'] = True
     for s in sn:
         for v in s['ov']:
@@ -33,7 +33,7 @@ def signs(r):
             if t and v['area'] >= 0.3: o['wall_text_big'] = True
             if v['area'] >= 0.5 and zi(v['z']) >= 100 and s['lock']: o['wall_geo'] = True
     s = r['snaps'].get('settle') or sn[0]
-    o['blank'] = bool((s['blank'] or 0) >= 0.9 or (s['tlen'] or 0) < 100 or s['op'] < 0.1 or 'hidden' in s['vis'] or s['hide'])
+    o['blank'] = bool(200 <= (r['status'] or 0) < 300 and not s['errp'] and (((s['blank'] or 0) >= 0.9 and (s['tlen'] or 0) < 100) or s['op'] < 0.1 or 'hidden' in s['vis']))
     o['exc_name'] = any(e['g'] for e in r['ex']); o['exc_shape'] = any(e['g'] and e['fn'] for e in r['ex'])
     o['wall'] = o['wall_text'] or o['wall_geo']
     o['any'] = o['wall'] or o['blank'] or o['exc_shape']
@@ -66,6 +66,13 @@ o.append(row('해결됨 (확정 깨짐이 전부 사라짐)', sorted(solved), 's
 clean = sorted(set(F['stub']) - cand)
 o.append(row('깨짐 후보가 없던 사이트', clean, 'stub'))
 o.append(row('후보는 있었으나 깨짐 아님으로 판정', sorted(noise), 'stub'))
+gate = {c['site']: c['res']['stub'] for c in real if c['sig'] == 'G_gate'}
+wk = kinds['차단 경고창·안내']
+WR = [r_ for r_ in RULES if r_[0] in ('wall_text', 'wall_geo', 'wall')]
+o += ['', '## 2-1. 경고창만 따로: 가짜 API 스크립트 + 가짜 응답 방문에서 경고창이 실제로 남았는가\n',
+      '위 표의 "아직 깨짐"은 그 사이트의 확정 깨짐 항목 중 하나라도 남은 경우다. 경고창 사이트에서는 경고창 자체는 사라지고 다른 차이(콘텐츠·화면 차이)만 남은 경우가 섞여 있다. 그래서 경고창 항목이 남았는지로 다시 나눴다.', '',
+      '| 사이트 묶음 | 기록 있음 | ' + ' | '.join(n for _, n in WR) + ' |', '|---|---|---|---|---|',
+      row('경고창 항목이 남음', [s for s in wk if s in gate and not gate[s]], 'stub', WR), row('경고창 항목이 사라짐', [s for s in wk if s in gate and gate[s]], 'stub', WR), row('경고창 항목 기록 없음', [s for s in wk if s not in gate], 'stub', WR)]
 o += ['', '## 3. 단순 차단 방문에서 안 깨진 사이트의 오탐\n', hdr, sep, row('깨짐 후보가 없던 사이트', sorted(set(F['block']) - cand), 'block'), row('후보는 있었으나 깨짐 아님으로 판정', sorted(noise), 'block')]
 open('../reports/p3/sign_detect.md', 'w').write('\n'.join(o) + '\n'); print('\n'.join(o))
 dump = {'still_missed_wall': [s for s in still if s in F['stub'] and F['stub'][s]['ok'] and '경고창' in site_kind(s) and not F['stub'][s]['wall']],
