@@ -3,9 +3,10 @@
 scriptlets): does the breakage remain (block8), and do stub8 / shadow8 remove it? Same-crawl comparison, v2 signals."""
 import json, gzip, os, collections, sys
 from urllib.parse import urlsplit
-sys.argv = [sys.argv[0], '--runs', '/home/user/atr_data/runs_inj', '--out', '/dev/null']
+RUN_NAME = os.environ.get('INJ_RUNS', 'runs_inj'); NINE = RUN_NAME != 'runs_inj'; OUTN = 'inj9_restore' if NINE else 'inj_restore'
+sys.argv = [sys.argv[0], '--runs', f'/home/user/atr_data/{RUN_NAME}', '--out', '/dev/null']
 import signals_v2 as S2
-A = '/home/user/atr_data'; RUNS = f'{A}/runs_inj'
+A = '/home/user/atr_data'; RUNS = f'{A}/{RUN_NAME}'
 SITES = [json.loads(l)['site'] for l in open(f'{A}/sites_clean.jsonl')]
 MOMENTS = ['load', 'settle', 'scrolled']; MODES = ['block', 'block8', 'stub8', 'shadow8']
 NAME = {'block': '차단 (2종, 요청 규칙만)', 'block8': '차단 (8종, 전체 규칙)', 'stub8': 'stub (8종, 전체 규칙)', 'shadow8': 'shadow (8종, 전체 규칙)'}
@@ -45,7 +46,7 @@ for s in SITES:
     if any(v is None for v in sg.values()): skip['상태 기록 없음'] += 1; continue
     R.append({'site': s, 'wall': iswall(s), 'admiral': 'Admiral' in (VH.get(s) or []), 'sg': {m: sorted(v) for m, v in sg.items()},
               'scriptlets': (V['block8'].get('cosmetic') or {}).get('scriptlets', 0), 'n': {m: len(V[m].get('blocked') or []) for m in MODES}})
-os.makedirs('../reports/p3', exist_ok=True); json.dump(R, open('../reports/p3/inj_restore.json', 'w'), indent=0)
+os.makedirs('../reports/p3', exist_ok=True); json.dump(R, open(f'../reports/p3/{OUTN}.json', 'w'), indent=0)
 f = lambda k, n: f'{k}/{n} ({100*k/n:.1f}%)' if n else '–'
 L = ['# 스크립트 주입 규칙까지 적용하면 깨짐이 얼마나 남나\n',
      f'대상: 확정 깨짐 사이트 {len(SITES)}개. 비교 가능 {len(R)}개 (제외: {dict(skip)}). 같은 크롤에서 vanilla 2회와 아래 네 방식을 방문했다. v2 신호(성능 제외).\n',
@@ -66,4 +67,6 @@ b8 = [r for r in R if r['sg']['block8']]
 c = collections.Counter(('stub' if not r['sg']['stub8'] else '') + ('+shadow' if not r['sg']['shadow8'] else '') or '둘 다 실패' for r in b8)
 L += ['', '## 8종 차단에서 깨진 사이트의 stub·shadow 조합\n', '| 결과 | 사이트 |', '|---|---|'] + [f'| {k} | {f(v, len(b8))} |' for k, v in c.most_common()]
 L += ['', f"- 요청 처리 수 합계: " + ', '.join(f"{NAME[m]} {sum(r['n'][m] for r in R):,}건" for m in MODES) + '.']
-open('../reports/p3/inj_restore.md', 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
+T = '\n'.join(L) + '\n'
+if NINE: T = T.replace('8종', '9종').replace('uBlock Origin의 기본 리스트(uBlock filters)는 9종에 없다.', '9종 = 8종 + uBlock Origin의 기본 리스트(uBlock filters).')
+open(f'../reports/p3/{OUTN}.md', 'w').write(T); print(T)

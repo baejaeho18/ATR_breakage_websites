@@ -15,6 +15,8 @@ function blockingText(file) {
 // d=<dir> (crawler modes block8 / fixed8, LISTS8=<dir>): the 8 target lists (P0) instead of EasyList + EasyPrivacy. Categories keep the
 // engine-per-category shape; the order of L8 is the match priority.
 const L8 = { tracking: ['easyprivacy', 'peterlowe', 'ubo_privacy', 'adguard_tracking'], ads: ['easylist'], antiadblock: ['antiadblock'], social: ['fanboy_social'], annoyance: ['fanboy_annoyance'] };
+// L8_EXTRA=<category>:<file name without .txt>[,...] adds lists found in the same directory (e.g. ubo:ubo_filters).
+for (const kv of (process.env.L8_EXTRA || '').split(',').filter(Boolean)) { const [c, n] = kv.split(':'); (L8[c] = L8[c] || []).push(n); }
 const l8 = (dir, names, keepExc) => names.map((n) => (keepExc ? fs.readFileSync(path.join(dir, `${n}.txt`), 'utf8') : blockingText(path.join(dir, `${n}.txt`)))).join('\n');
 function withResources(e, dir) {
   const r = path.join(dir, 'resources.json');
