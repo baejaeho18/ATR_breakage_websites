@@ -433,6 +433,9 @@ if(!put()){const o=new MutationObserver(()=>{if(put())o.disconnect();});o.observ
         if (!c) return route.continue();
         // FIX_ALLOW (2026-12-28): rule-table correction; a site's own essential files that a list rule matches are let through
         if (FIX_ALLOW[site]) { let hh = ''; try { hh = new URL(r.url()).hostname; } catch (e) { /* ignore */ } if (FIX_ALLOW[site].some((a) => hh === a || hh.endsWith('.' + a))) { (rec.fix_allowed ||= []).length < 500 && rec.fix_allowed.push({ url: r.url().slice(0, 300), type: r.resourceType() }); return route.continue(); } }
+        // FP_STATIC (2026-12-28): files served from the site's own registrable domain are let through (the request
+        // reaches only the site the user is visiting); its fetch/XHR/beacons are still faked
+        if (process.env.FP_STATIC && /^(stylesheet|image|font|media|script)$/.test(r.resourceType()) && regDomain(r.url()) === regDomain(`https://${site}/`)) { (rec.fix_allowed ||= []).length < 500 && rec.fix_allowed.push({ url: r.url().slice(0, 300), type: r.resourceType(), why: 'fp' }); return route.continue(); }
         const rt = r.resourceType();
         // SHADOW_BAIT: ad-block detectors fetch a known ad script as bait and inspect the body;
         // give them the real (cookie-less) file. Bait images get their declared size.
