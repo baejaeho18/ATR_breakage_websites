@@ -289,11 +289,25 @@ function fakeBody(type, url = '') {
   return noopBody(type);
 }
 
+// FAKE_V2 (2026-12-28): pages probe ad script URLs with fetch/XHR and treat a failed or empty answer as
+// "blocked". Answer code URLs with a non-empty script body, and always send CORS headers so a
+// cross-origin fetch resolves.
+const FIX_ALLOW = process.env.FIX_ALLOW ? JSON.parse(fs.readFileSync(process.env.FIX_ALLOW, 'utf8')) : {};
+const JS_PAD = '/* ' + 'x'.repeat(2048) + ' */\n(function(){})();\n';
+function fakeBodyV2(type, r) {
+  const url = r.url(); const b = fakeBody(type, url); const h = r.headers();
+  const isJs = /\.js(\?|$)/.test(url.split('#')[0]);
+  if (type === 'script' || ((type === 'fetch' || type === 'xhr' || type === 'other') && isJs && !VAST_URL.test(url))) { b.status = 200; b.contentType = 'application/javascript'; b.body = JS_PAD; }
+  b.headers = { 'access-control-allow-origin': h.origin || '*', ...(h.origin ? { 'access-control-allow-credentials': 'true' } : {}), 'cache-control': 'max-age=3600', 'timing-allow-origin': '*' };
+  if (b.contentType) { b.headers['content-type'] = b.contentType; }
+  return b;
+}
+
 async function visitCdp(env, site, opt, engines, mode) {
   // P3 (LEAK_IN): continue a profile from an earlier visit's storage state (same user, second visit)
   const stIn = process.env.LEAK_IN && path.join(process.env.LEAK_IN, mode, `${site}.json`);
   const ctx = await env.browser.newContext(stIn && fs.existsSync(stIn) ? { ...UA_VIEWPORT, storageState: stIn } : UA_VIEWPORT);
-  await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${process.env.STUB_NAMES ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify(process.env.STUB_NAMES.split(',')) + ';' : ''}${(mode === 'stub' && !process.env.NO_STUBS) || (mode === 'block' && process.env.BLOCK_STUBS) ? STUBS : ''}${mode === 'rtf' ? RTF : ''}\n${HOOKS}`);
+  await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${process.env.STUB_NAMES ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify(process.env.STUB_NAMES.split(',')) + ';' : process.env.STUB_EXTRA ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify([...ATS_GLOBALS, ...process.env.STUB_EXTRA.split(',')]) + ';' : ''}${(mode === 'stub' && !process.env.NO_STUBS) || (mode === 'block' && process.env.BLOCK_STUBS) ? STUBS : ''}${mode === 'rtf' ? RTF : ''}\n${HOOKS}`);
   const tk = opt.targetMap && opt.targetMap[site];
   const sn = opt.snapMap && opt.snapMap[site];
   if (tk && tk.length) await ctx.addInitScript(`window.__ATR_KEYS__ = ${JSON.stringify(tk)};\nwindow.__ATR_SNAP__ = ${JSON.stringify(sn || null)};\n${DOMLOG}`);
@@ -417,6 +431,8 @@ if(!put()){const o=new MutationObserver(()=>{if(put())o.disconnect();});o.observ
         if (!c && process.env.FRAME_LINEAGE) { for (let f = fr; f && f !== page.mainFrame(); f = f.parentFrame()) { const fu = f.url(); if (atsFrames.has(fu) || (fu.startsWith('http') && classifyUrl(engines.block, fu, `https://${site}/`, 'sub_frame'))) { c = { category: 'ats_frame', filter: '(frame lineage)' }; break; } } }
         if (c && r.resourceType() === 'document') atsFrames.add(r.url());
         if (!c) return route.continue();
+        // FIX_ALLOW (2026-12-28): rule-table correction; a site's own essential files that a list rule matches are let through
+        if (FIX_ALLOW[site]) { let hh = ''; try { hh = new URL(r.url()).hostname; } catch (e) { /* ignore */ } if (FIX_ALLOW[site].some((a) => hh === a || hh.endsWith('.' + a))) { (rec.fix_allowed ||= []).length < 500 && rec.fix_allowed.push({ url: r.url().slice(0, 300), type: r.resourceType() }); return route.continue(); } }
         const rt = r.resourceType();
         // SHADOW_BAIT: ad-block detectors fetch a known ad script as bait and inspect the body;
         // give them the real (cookie-less) file. Bait images get their declared size.
@@ -444,7 +460,7 @@ if(!put()){const o=new MutationObserver(()=>{if(put())o.disconnect();});o.observ
           return route.continue({ headers: h });
         }
         if (process.env.SHADOW_BAIT && rt === 'image') { const m = /(\d{2,4})x(\d{2,4})/.exec(r.url()); if (m) return route.fulfill({ status: 200, contentType: 'image/gif', body: sizedGif(+m[1], +m[2]) }); }
-        return route.fulfill(fakeBody(rt, r.url()));
+        return route.fulfill(process.env.FAKE_V2 ? fakeBodyV2(rt, r) : fakeBody(rt, r.url()));
       }
       const d = fixedDecision(engines.fixed, r.url(), src, ty);
       if (d.action === 'allow') {
