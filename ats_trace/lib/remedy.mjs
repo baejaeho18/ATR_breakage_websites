@@ -10,8 +10,12 @@ export const REM_CHECK = (txt) => {
   const hs = getComputedStyle(de), bs = getComputedStyle(body);
   const lock = /hidden|clip/.test(hs.overflowY) || /hidden|clip/.test(bs.overflowY) || bs.position === 'fixed';
   const wall = []; const all = body.getElementsByTagName('*'); const N = Math.min(all.length, 8000);
-  for (let i = 0; i < N; i++) {
-    const el = all[i]; const s = getComputedStyle(el);
+  // candidates: the first 8000 elements plus whatever is on top at five viewport points (with ancestors):
+  // on large pages a wall appended at the end of the body is beyond the first 8000
+  const cand = new Set(); for (let i = 0; i < N; i++) cand.add(all[i]);
+  for (const [px, py] of [[0.5, 0.5], [0.5, 0.3], [0.5, 0.7], [0.3, 0.5], [0.7, 0.5]]) for (let e = document.elementFromPoint(px * W, py * H); e && e !== body && e !== de; e = e.parentElement) cand.add(e);
+  for (const el of cand) {
+    const s = getComputedStyle(el);
     if (s.position !== 'fixed' && s.position !== 'sticky' && s.position !== 'absolute') continue;
     if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0) continue;
     const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
@@ -19,7 +23,8 @@ export const REM_CHECK = (txt) => {
     if (a < 0.05) continue;
     const z = parseInt(s.zIndex, 10) || 0; const t = (el.innerText || '').trim();
     const fixed = s.position !== 'absolute';
-    const byText = TXT.test(t.slice(0, 600)) && t.length < 3000 && (fixed || z >= 100);
+    let modal = false; try { modal = el.tagName === 'DIALOG' && el.matches(':modal'); } catch (e) { /* ignore */ }
+    const byText = TXT.test(t.slice(0, 600)) && t.length < 3000 && (fixed || z >= 100 || modal);
     const byGeo = fixed && a >= 0.5 && z >= 100 && lock;
     if (byText || byGeo) { el.setAttribute('data-atr-wall', byText ? 'text' : 'geo'); wall.push({ tag: el.tagName.toLowerCase(), id: el.id.slice(0, 40), cls: String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className).slice(0, 80), area: +a.toFixed(2), z, by: byText ? 'text' : 'geo', text: t.slice(0, 100) }); }
   }
@@ -34,9 +39,9 @@ export const REM_WALL = () => {
     (document.head || document.documentElement).appendChild(st);
   }
   const W = innerWidth, H = innerHeight; const o = { hidden: 0, backdrop: 0, unblur: 0 };
-  const walls = [...document.querySelectorAll('[data-atr-wall]:not([data-atr-hide])')];
+  const walls = [...document.querySelectorAll('[data-atr-wall]')].filter((e) => !e.hasAttribute('data-atr-hide') || getComputedStyle(e).display !== 'none');
   let zmin = Infinity;
-  for (const el of walls) { el.setAttribute('data-atr-hide', '1'); o.hidden++; zmin = Math.min(zmin, parseInt(getComputedStyle(el).zIndex, 10) || 0); }
+  for (const el of walls) { el.setAttribute('data-atr-hide', '1'); el.style.setProperty('display', 'none', 'important'); if (el.tagName === 'DIALOG') { try { el.close(); } catch (e) { /* ignore */ } } o.hidden++; zmin = Math.min(zmin, parseInt(getComputedStyle(el).zIndex, 10) || 0); }
   if (!walls.length && !document.querySelector('[data-atr-hide]')) return o;
   // backdrop: a near full-screen fixed layer with almost no text of its own
   for (const el of document.body.getElementsByTagName('*')) {

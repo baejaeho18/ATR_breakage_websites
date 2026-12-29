@@ -709,16 +709,18 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
         cur = await ev(REM_CHECK, WALL_TXT); cur.names = missingNames(v.rec.exceptions, t1); cur.exc = v.rec.exceptions.filter((e) => e.t >= t1).length;
         R.steps.push({ what: 'names+reload', names: R.before.names, err, ms: Date.now() - t1, after: cur, faked_after: v.rec.blocked.length - nb });
       }
-      if (cur.wall_n) {
-        const t1 = Date.now(); const acts = [];
-        for (let i = 0; i < 6; i++) { // re-applied for 3 s: walls are often re-inserted
-          if (i) await ev(REM_CHECK, WALL_TXT);
-          const a = await ev(REM_WALL); if (a && (a.hidden || a.backdrop || a.unblur)) acts.push({ i, ...a });
-          await v.page.waitForTimeout(500);
-        }
+      { // the check keeps running (300 ms) so a wall that appears later in the visit is also caught
+        const t1 = Date.now(); const acts = []; const w0 = cur.wall_n || 0;
+        // kept running for the rest of the visit (300 ms): walls are often re-inserted or re-shown
+        acts.push(await ev(REM_WALL));
+        await v.page.evaluate(`(()=>{const C=${REM_CHECK};const Wl=${REM_WALL};const T=${JSON.stringify(WALL_TXT)};window.__atrRemN=0;setInterval(()=>{try{if(C(T).wall_n){const o=Wl();if(o.hidden)window.__atrRemN++;}}catch(e){}},300);})()`).catch(() => {});
+        await v.page.waitForTimeout(3000);
+        acts.push({ reapplied: await ev(() => window.__atrRemN) });
         cur = await ev(REM_CHECK, WALL_TXT); cur.names = missingNames(v.rec.exceptions, t1);
-        R.steps.push({ what: 'wall', acts, ms: Date.now() - t1, after: cur });
+        const hid = await ev(() => [...document.querySelectorAll('[data-atr-hide]')].map((e) => (e.tagName + '.' + String(e.className).slice(0, 40) + ' :: ' + (e.innerText || '').trim().slice(0, 80))).slice(0, 6));
+        if (w0 || (Array.isArray(hid) && hid.length)) R.steps.push({ what: 'wall', late: !w0, acts, hid, ms: Date.now() - t1, after: cur });
       }
+      if (process.env.REM_DEBUG) R.debug = await ev(() => { const o = []; for (let e = document.elementFromPoint(innerWidth / 2, innerHeight / 2); e; e = e.parentElement || (e.getRootNode() && e.getRootNode().host)) { const c = getComputedStyle(e); o.push([e.tagName, String(e.className).slice(0, 30), c.position, c.zIndex, !!e.shadowRoot, (e.innerText || '').length, (e.innerText || '').slice(0, 40)]); } return o; });
       R.after = cur; R.done_ms = Date.now() - t0;
       await snap('remedy');
     }
