@@ -33,6 +33,7 @@ import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { PAGE_STATE } from './lib/pagestate.mjs';
+import { WALL_TXT, REM_CHECK, REM_WALL, missingNames } from './lib/remedy.mjs';
 import { ATS_GLOBALS } from './lib/ats_globals.mjs';
 import { loadBlockingEngine, classifyUrl, loadFixedEngine, fixedDecision, loadFixTargetEngine, fixTarget, loadCosmeticEngine, etld1 } from './lib/classify.mjs';
 import { extractFeaturesFromDOM, DOMMonitor } from '@ghostery/adblocker-content';
@@ -691,6 +692,36 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
       await v.page.waitForTimeout(Math.max(0, opt.settle - 1000));
     } else await v.page.waitForTimeout(opt.settle);
     await snap('settle');
+    if (process.env.REMEDY && mode === 'stub' && out.nav && !out.nav.error) {
+      // stage 3 fixed remedies, inside this visit: check -> remedy -> re-check (see lib/remedy.mjs)
+      const ev = (fn, a, ms = 6000) => Promise.race([v.page.evaluate(fn, a), new Promise((r) => setTimeout(() => r({ timeout: true }), ms))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
+      const shot = async (tag) => { if (!opt.shots) return; try { const d = path.join(opt.shots, tag); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, `${s.site}.jpg`), await v.page.screenshot({ type: 'jpeg', quality: 40, timeout: 8000 })); } catch (e) { /* ignore */ } };
+      const R = out.remedy = { at_ms: Date.now() - t0, steps: [] };
+      R.before = await ev(REM_CHECK, WALL_TXT); R.before.names = missingNames(v.rec.exceptions); R.before.exc = v.rec.exceptions.length;
+      await shot('stub_pre');
+      let cur = R.before;
+      if (cur.names && cur.names.length) {
+        // define the missing names and reload once (no user input has happened yet)
+        const t1 = Date.now(); const nb = v.rec.blocked.length;
+        await ev((n) => { sessionStorage.setItem('__atr_names', JSON.stringify(n)); return true; }, cur.names);
+        let err = null; try { await v.page.reload({ waitUntil: 'load', timeout: 30000 }); } catch (e) { err = String(e.message).split('\n')[0].slice(0, 150); }
+        await v.page.waitForTimeout(opt.settle);
+        cur = await ev(REM_CHECK, WALL_TXT); cur.names = missingNames(v.rec.exceptions, t1); cur.exc = v.rec.exceptions.filter((e) => e.t >= t1).length;
+        R.steps.push({ what: 'names+reload', names: R.before.names, err, ms: Date.now() - t1, after: cur, faked_after: v.rec.blocked.length - nb });
+      }
+      if (cur.wall_n) {
+        const t1 = Date.now(); const acts = [];
+        for (let i = 0; i < 6; i++) { // re-applied for 3 s: walls are often re-inserted
+          if (i) await ev(REM_CHECK, WALL_TXT);
+          const a = await ev(REM_WALL); if (a && (a.hidden || a.backdrop || a.unblur)) acts.push({ i, ...a });
+          await v.page.waitForTimeout(500);
+        }
+        cur = await ev(REM_CHECK, WALL_TXT); cur.names = missingNames(v.rec.exceptions, t1);
+        R.steps.push({ what: 'wall', acts, ms: Date.now() - t1, after: cur });
+      }
+      R.after = cur; R.done_ms = Date.now() - t0;
+      await snap('remedy');
+    }
     if (process.env.SLOTS) out.slots = await Promise.race([v.page.evaluate(SLOT_MEASURE), new Promise((r) => setTimeout(() => r({ timeout: true }), 5000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
     if (process.env.ADJ) out.adj = await Promise.race([v.page.evaluate(() => ({
       text: (document.body ? document.body.innerText : '').slice(0, 40000),

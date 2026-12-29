@@ -6,7 +6,9 @@
 //   3. anti-flicker / hidden-page release 2.5 s after DOMContentLoaded.
 // Blocked script requests are answered with an empty 200 by the crawler, so their onload fires.
 (() => {
-  const NAMES = window.__ATS_STUB_NAMES__ || window.__ATS_GLOBALS__ || [];
+  let NAMES = window.__ATS_STUB_NAMES__ || window.__ATS_GLOBALS__ || [];
+  // names found missing earlier in this same visit (fixed remedy "define the name, reload once"); kept per tab
+  try { const x = JSON.parse(sessionStorage.getItem('__atr_names') || '[]'); if (x.length) NAMES = [...NAMES, ...x]; } catch (e) { /* ignore */ }
   const QUEUES = new Set(['dataLayer', '_gaq', '_paq', '_hsq', 'criteo_q', '_kmq', '_mfq', 'adsbygoogle', '_tfa', '_comscore', 'pp_gemius_hit']);
   const CB_KEY = /callback|^(success|done|complete|onload|onready|onReady|then)$/i;
   const later = (fn, args) => setTimeout(() => { try { fn(...args); } catch (e) { /* ignore */ } }, 0);
