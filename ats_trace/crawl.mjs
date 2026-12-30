@@ -699,6 +699,11 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
       const R = out.remedy = { at_ms: Date.now() - t0, steps: [] };
       R.before = await ev(REM_CHECK, WALL_TXT); R.before.names = missingNames(v.rec.exceptions); R.before.exc = v.rec.exceptions.length;
       await shot('stub_pre');
+      { // breakage signs that need no comparison visit: blank screen, most stylesheets answered with a fake
+        const nb = v.rec.blocked.length; const fc = v.rec.blocked.filter((b) => b.type === 'stylesheet').length;
+        const tc = new Set(v.rec.net.filter((n) => n.ev === 'req' && n.type === 'Stylesheet').map((n) => n.url)).size;
+        R.signs = { blank: !!R.before.blank && nb >= 1 && ((out.nav.status || 0) < 400), css: fc >= 2 && fc >= 0.5 * Math.max(tc, fc), css_n: [fc, tc], wall_text: (R.before.wall || []).some((w) => w.by === 'text') };
+      }
       let cur = R.before;
       if (process.env.REMEDY_NAMES && cur.names && cur.names.length) { // off by default: 0 gain / 2 harm on 774 non-broken sites
         // define the missing names and reload once (no user input has happened yet)

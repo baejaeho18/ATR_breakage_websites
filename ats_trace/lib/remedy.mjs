@@ -30,7 +30,7 @@ export const REM_CHECK = (txt) => {
   }
   let blank = 0; for (let y = 0; y < 8; y++) for (let x = 0; x < 12; x++) { const el = document.elementFromPoint((x + 0.5) * W / 12, (y + 0.5) * H / 8); if (!el || el === body || el === de) blank++; }
   const tl = (body.innerText || '').length;
-  return { wall: wall.slice(0, 10), wall_n: wall.length, lock, blank: blank / 96 >= 0.9 && tl < 100, text_len: tl };
+  return { wall: wall.slice(0, 10), wall_n: wall.length, lock, blank: blank / 96 >= 0.9 || tl === 0, blank_ratio: +(blank / 96).toFixed(2), text_len: tl };
 };
 export const REM_WALL = () => {
   if (!document.getElementById('atr-remedy-css')) {
