@@ -26,7 +26,7 @@ export const REM_CHECK = (txt) => {
     let modal = false; try { modal = el.tagName === 'DIALOG' && el.matches(':modal'); } catch (e) { /* ignore */ }
     const byText = TXT.test(t.slice(0, 600)) && t.length < 3000 && (fixed || z >= 100 || modal);
     const byGeo = fixed && a >= 0.5 && z >= 100 && lock;
-    if (byText || byGeo) { el.setAttribute('data-atr-wall', byText ? 'text' : 'geo'); wall.push({ tag: el.tagName.toLowerCase(), id: el.id.slice(0, 40), cls: String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className).slice(0, 80), area: +a.toFixed(2), z, by: byText ? 'text' : 'geo', text: t.slice(0, 100) }); }
+    if (byText || byGeo) { /* only the text rule is hidden: the shape rule alone also matches consent, age and login dialogs */ if (byText) el.setAttribute('data-atr-wall', 'text'); wall.push({ tag: el.tagName.toLowerCase(), id: el.id.slice(0, 40), cls: String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className).slice(0, 80), area: +a.toFixed(2), z, by: byText ? 'text' : 'geo', text: t.slice(0, 100) }); }
   }
   let blank = 0; for (let y = 0; y < 8; y++) for (let x = 0; x < 12; x++) { const el = document.elementFromPoint((x + 0.5) * W / 12, (y + 0.5) * H / 8); if (!el || el === body || el === de) blank++; }
   const tl = (body.innerText || '').length;

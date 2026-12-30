@@ -700,7 +700,7 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
       R.before = await ev(REM_CHECK, WALL_TXT); R.before.names = missingNames(v.rec.exceptions); R.before.exc = v.rec.exceptions.length;
       await shot('stub_pre');
       let cur = R.before;
-      if (cur.names && cur.names.length) {
+      if (process.env.REMEDY_NAMES && cur.names && cur.names.length) { // off by default: 0 gain / 2 harm on 774 non-broken sites
         // define the missing names and reload once (no user input has happened yet)
         const t1 = Date.now(); const nb = v.rec.blocked.length;
         await ev((n) => { sessionStorage.setItem('__atr_names', JSON.stringify(n)); return true; }, cur.names);
