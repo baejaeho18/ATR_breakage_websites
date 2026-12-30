@@ -427,6 +427,7 @@
   for (const g of GLOBALS) {
     const existing = Object.getOwnPropertyDescriptor(window, g);
     if (existing && !existing.configurable) continue;
+    if (existing && (existing.get || existing.set)) continue; // a fake that manages its own value (lib/stubs.js fill)
     let value = existing ? existing.value : undefined;
     let wrapped = observe(g, value);
     try {

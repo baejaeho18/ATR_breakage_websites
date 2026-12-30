@@ -697,6 +697,7 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
       const ev = (fn, a, ms = 6000) => Promise.race([v.page.evaluate(fn, a), new Promise((r) => setTimeout(() => r({ timeout: true }), ms))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
       const shot = async (tag) => { if (!opt.shots) return; try { const d = path.join(opt.shots, tag); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, `${s.site}.jpg`), await v.page.screenshot({ type: 'jpeg', quality: 40, timeout: 8000 })); } catch (e) { /* ignore */ } };
       const R = out.remedy = { at_ms: Date.now() - t0, steps: [] };
+      out.fake_log = await ev(() => (window.__atrFakeLog ? window.__atrFakeLog() : null)); // what the page did with the fake objects (lib/stubs.js)
       R.before = await ev(REM_CHECK, WALL_TXT); R.before.names = missingNames(v.rec.exceptions); R.before.exc = v.rec.exceptions.length;
       await shot('stub_pre');
       { // breakage signs that need no comparison visit: blank screen, most stylesheets answered with a fake
@@ -704,7 +705,26 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
         const tc = new Set(v.rec.net.filter((n) => n.ev === 'req' && n.type === 'Stylesheet').map((n) => n.url)).size;
         R.signs = { blank: !!R.before.blank && nb >= 1 && ((out.nav.status || 0) < 400), css: fc >= 2 && fc >= 0.5 * Math.max(tc, fc), css_n: [fc, tc], wall_text: (R.before.wall || []).some((w) => w.by === 'text') };
       }
+      { // signs from the fake-object call log: a call result used as a promise, and a fake name the page replaced
+        // with its own object that lacked the member it then called
+        const fl = out.fake_log && out.fake_log.errs ? out.fake_log : { errs: [], replaced: [] };
+        const rp = new Set(fl.replaced.filter((r) => r.now === 'object' || r.now === 'function').map((r) => r.name));
+        R.signs.fake_then = fl.errs.some((e) => e.last && e.last.k === 'undef' && /\.then$/.test(e.last.p) && e.last.dt <= 5);
+        const fill = new Set(); for (const e of fl.errs) { const m = /([A-Za-z_$][\w$]*)\.([A-Za-z_$][\w$]*) is not a function/.exec(e.msg || ''); if (m && rp.has(m[1])) fill.add(m[1]); }
+        R.signs.fake_fill = [...fill];
+      }
       let cur = R.before;
+      if (process.env.REMEDY_FAKEFIX && (R.signs.fake_then || R.signs.fake_fill.length)) {
+        // repair the fake and reload once, still inside this visit (no user input has happened yet)
+        const t1 = Date.now(); const nb = v.rec.blocked.length; const fix = { then: R.signs.fake_then, fill: R.signs.fake_fill };
+        await ev((f) => { sessionStorage.setItem('__atr_fakefix', JSON.stringify(f)); return true; }, fix);
+        let err = null; try { await v.page.reload({ waitUntil: 'load', timeout: 30000 }); } catch (e) { err = String(e.message).split('\n')[0].slice(0, 150); }
+        await v.page.waitForTimeout(opt.settle);
+        cur = await ev(REM_CHECK, WALL_TXT); cur.names = missingNames(v.rec.exceptions, t1); cur.exc = v.rec.exceptions.filter((e) => e.t >= t1).length;
+        const fl2 = await ev(() => (window.__atrFakeLog ? window.__atrFakeLog() : null));
+        R.steps.push({ what: 'fakefix+reload', fix, err, ms: Date.now() - t1, after: cur, faked_after: v.rec.blocked.length - nb, fake_log: fl2 });
+        await shot('stub_fix');
+      }
       if (process.env.REMEDY_NAMES && cur.names && cur.names.length) { // off by default: 0 gain / 2 harm on 774 non-broken sites
         // define the missing names and reload once (no user input has happened yet)
         const t1 = Date.now(); const nb = v.rec.blocked.length;
