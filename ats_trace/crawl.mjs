@@ -776,6 +776,29 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
         R.steps.push({ what: process.env.REMEDY_GTM_CTL ? 'reload-only' : 'gtm-pass+reload', err, ms: Date.now() - t1, after: cur, faked_after: v.rec.blocked.length - nb, passed: (v.rec.fix_allowed || []).slice(na).filter((x) => x.why !== 'fp').map((x) => x.url.slice(0, 120)) });
         await shot('stub_gtm');
       }
+      { // recommendation lists drawn by a service whose script got a fake response (Cxense): list commands still queued and no
+        // list slot already filled -> let the service through and reload inside this visit; if nothing was added, also let the
+        // tag manager through (some sites start the list from it) and reload once more. REMEDY_CX=1 turns it on.
+        const cx = R.before.cx || {}; const sl = (cx.slots || []).filter((x) => x.how === 'targetElementId');
+        R.signs_list = !!R.signs_cx && (cx.cmds || []).some((c) => c.startsWith('CCE.')) && !sl.some((x) => x.found && !x.empty);
+        if (process.env.REMEDY_CX && R.signs_list) {
+          const ids = sl.filter((x) => x.empty).map((x) => x.id);
+          const MEAS = (ids) => ({ txt: (document.body ? document.body.innerText : '').length, img: [...document.images].filter((i) => i.naturalWidth > 1).length, empty: ids.filter((id) => { const el = document.getElementById(id); return el && (el.innerText || '').trim().length < 20 && ![...el.querySelectorAll('img')].some((i) => i.naturalWidth > 1); }).length });
+          let prev = await ev(MEAS, ids); R.cx_before = prev;
+          for (const stepName of ['list-pass+reload', 'list+gtm-pass+reload']) {
+            const t1 = Date.now(); const nb = v.rec.blocked.length; const na = (v.rec.fix_allowed || []).length;
+            const add = stepName === 'list-pass+reload' ? ['cdn.cxense.com', 'scdn.cxense.com', 'api.cxense.com'] : ['www.googletagmanager.com'];
+            if (!process.env.REMEDY_CX_CTL) { (FIX_ALLOW[s.site] ||= []).push(...add); await ev(() => { sessionStorage.setItem('__atr_drop', JSON.stringify(['google_tag_manager', 'google_tag_data', 'dataLayer', 'gtag'])); return true; }); }
+            let err = null; try { await v.page.reload({ waitUntil: 'load', timeout: 30000 }); } catch (e) { err = String(e.message).split('\n')[0].slice(0, 150); }
+            await v.page.waitForTimeout(opt.settle);
+            cur = await ev(REM_CHECK, WALL_TXT); cur.names = missingNames(v.rec.exceptions, t1); cur.exc = v.rec.exceptions.filter((e) => e.t >= t1).length;
+            const m = await ev(MEAS, ids); const better = (m.txt - prev.txt >= 100) || (m.img - prev.img >= 2) || (prev.empty > 0 && m.empty < prev.empty);
+            R.steps.push({ what: process.env.REMEDY_CX_CTL ? 'reload-only' : stepName, err, ms: Date.now() - t1, after: cur, m, better, faked_after: v.rec.blocked.length - nb, passed: (v.rec.fix_allowed || []).slice(na).filter((x) => x.why !== 'fp').map((x) => x.url.slice(0, 120)) });
+            await shot(stepName === 'list-pass+reload' ? 'stub_cx1' : 'stub_cx2');
+            if (better) break; prev = { txt: Math.max(prev.txt, m.txt), img: Math.max(prev.img, m.img), empty: m.empty };
+          }
+        }
+      }
       if (process.env.REMEDY_NAMES && cur.names && cur.names.length) { // off by default: 0 gain / 2 harm on 774 non-broken sites
         // define the missing names and reload once (no user input has happened yet)
         const t1 = Date.now(); const nb = v.rec.blocked.length;
