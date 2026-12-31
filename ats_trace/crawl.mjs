@@ -295,15 +295,18 @@ function fakeBody(type, url = '') {
 // cross-origin fetch resolves.
 // images still waiting for a lazy-loading script: the real address sits in a data attribute and what is shown is something else
 // (a placeholder or nothing). n = in the first screen, n2 = in the first two screens.
-const LAZY_CHECK = () => { let n = 0, n2 = 0, tot = 0; const ex = []; const det = []; const abs = (u) => { u = String(u || '').trim(); if (!u || u === '#') return ''; try { return new URL(u, location.href).href; } catch (e) { return ''; } };
+const LAZY_CHECK = () => { let n = 0, n2 = 0, n3 = 0, tot = 0; const shared = {}; for (const im of document.images) { const u = im.currentSrc || ''; if (u) shared[u] = (shared[u] || 0) + 1; } const ex = []; const det = []; const abs = (u) => { u = String(u || '').trim(); if (!u || u === '#') return ''; try { return new URL(u, location.href).href; } catch (e) { return ''; } };
   for (const im of document.images) { const r = im.getBoundingClientRect(); if (r.width < 40 || r.height < 40 || r.bottom < 0 || r.top > innerHeight * 2) continue; tot++;
     const park = [im.getAttribute('data-src'), im.getAttribute('data-lazy-src'), im.getAttribute('data-original'), im.getAttribute('data-lazy')].map(abs).filter(Boolean);
     const set = (im.getAttribute('data-srcset') || '').split(',').map((x) => abs(x.trim().split(/\s+/)[0])).filter(Boolean);
     if (!park.length && !set.length) continue; const cs = im.currentSrc || '';
     if (im.complete && im.naturalWidth > 1 && (park.includes(cs) || set.includes(cs))) continue;
-    n2++; if (r.top < innerHeight) n++; if (ex.length < 3) ex.push((park[0] || set[0]).slice(0, 120));
+    n2++; if (r.top < innerHeight) n++;
+    { // stricter count (n3): the shown picture is a placeholder (nothing, a data: address, 1 px, or one picture shared by 2+ images), the loader has not marked the image done, and it is visible
+      const c = getComputedStyle(im); const ph = !cs || cs.startsWith('data:') || im.naturalWidth <= 1 || shared[cs] >= 2;
+      if (r.top < innerHeight && ph && !/(^|[\s-])(lazyloaded|loaded|entered)(\s|$)/.test(String(im.className)) && +c.opacity > 0 && c.visibility !== 'hidden') n3++; } if (ex.length < 3) ex.push((park[0] || set[0]).slice(0, 120));
     if (det.length < 12) { const c = getComputedStyle(im); det.push({ cs: cs.slice(0, 160), park: (park[0] || set[0]).slice(0, 160), nw: im.naturalWidth, done: im.complete, cls: String(im.className).slice(0, 60), op: c.opacity, vis: c.visibility, top: Math.round(r.top), w: Math.round(r.width), load: im.getAttribute('loading') }); } }
-  return { n, n2, tot, ex, det }; };
+  return { n, n2, n3, tot, ex, det }; };
 const FIX_ALLOW = process.env.FIX_ALLOW ? JSON.parse(fs.readFileSync(process.env.FIX_ALLOW, 'utf8')) : {};
 // FIX_DENY (reverse tracing): with FIX_ALLOW '*' everything a list matches is let through except these hosts / URL parts
 const FIX_DENY = process.env.FIX_DENY ? JSON.parse(fs.readFileSync(process.env.FIX_DENY, 'utf8')) : {};
@@ -741,7 +744,7 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
         R.steps.push({ what: 'fakefix+reload', fix, err, ms: Date.now() - t1, after: cur, faked_after: v.rec.blocked.length - nb, fake_log: fl2 });
         await shot('stub_fix');
       }
-      if (process.env.REMEDY_GTM && R.signs_gtm && R.before.lazy && R.before.lazy.n >= +process.env.REMEDY_GTM) {
+      if (process.env.REMEDY_GTM && R.signs_gtm && R.before.lazy && R.before.lazy[process.env.REMEDY_GTM_V3 ? 'n3' : 'n'] >= +process.env.REMEDY_GTM) {
         // the tag manager got a fake response and images are still waiting for a loader: let the tag manager itself through
         // (what it then requests is still matched against the lists), drop its fake names, reload once inside this visit
         const t1 = Date.now(); const nb = v.rec.blocked.length; const na = (v.rec.fix_allowed || []).length;
