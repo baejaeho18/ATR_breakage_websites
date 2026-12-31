@@ -792,10 +792,17 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
             let err = null; try { await v.page.reload({ waitUntil: 'load', timeout: 30000 }); } catch (e) { err = String(e.message).split('\n')[0].slice(0, 150); }
             await v.page.waitForTimeout(opt.settle);
             cur = await ev(REM_CHECK, WALL_TXT); cur.names = missingNames(v.rec.exceptions, t1); cur.exc = v.rec.exceptions.filter((e) => e.t >= t1).length;
-            const m = await ev(MEAS, ids); const better = (m.txt - prev.txt >= 100) || (m.img - prev.img >= 2) || (prev.empty > 0 && m.empty < prev.empty);
+            const m = await ev(MEAS, ids); const better = (m.txt - prev.txt >= 300) || (m.img - prev.img >= 4);
             R.steps.push({ what: process.env.REMEDY_CX_CTL ? 'reload-only' : stepName, err, ms: Date.now() - t1, after: cur, m, better, faked_after: v.rec.blocked.length - nb, passed: (v.rec.fix_allowed || []).slice(na).filter((x) => x.why !== 'fp').map((x) => x.url.slice(0, 120)) });
             await shot(stepName === 'list-pass+reload' ? 'stub_cx1' : 'stub_cx2');
-            if (better) break; prev = { txt: Math.max(prev.txt, m.txt), img: Math.max(prev.img, m.img), empty: m.empty };
+            if (better) { R.cx_fixed = stepName; break; } prev = { txt: Math.max(prev.txt, m.txt), img: Math.max(prev.img, m.img), empty: m.empty };
+          }
+          if (!R.cx_fixed && !process.env.REMEDY_CX_CTL) { // nothing was added: block the service again for the rest of the visit (no further reload)
+            const t1 = Date.now(); const nb = v.rec.blocked.length; const na = (v.rec.fix_allowed || []).length;
+            FIX_ALLOW[s.site] = (FIX_ALLOW[s.site] || []).filter((h) => !['cdn.cxense.com', 'scdn.cxense.com', 'api.cxense.com', 'www.googletagmanager.com'].includes(h));
+            await ev(() => { sessionStorage.removeItem('__atr_drop'); return true; });
+            await v.page.waitForTimeout(5000);
+            R.steps.push({ what: 'reblock', ms: Date.now() - t1, faked_after: v.rec.blocked.length - nb, passed: (v.rec.fix_allowed || []).slice(na).filter((x) => x.why !== 'fp').map((x) => x.url.slice(0, 120)) });
           }
         }
       }
