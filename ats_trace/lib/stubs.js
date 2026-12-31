@@ -11,6 +11,7 @@
   try { const x = JSON.parse(sessionStorage.getItem('__atr_names') || '[]'); if (x.length) NAMES = [...NAMES, ...x]; } catch (e) { /* ignore */ }
   // set earlier in this same visit by the fixed remedy "repair the fake, reload once" (crawl.mjs): `then` = a call result
   // was used as a promise; `fill` = names the page replaced with its own object that then lacked a member it called
+  try { const x = JSON.parse(sessionStorage.getItem('__atr_drop') || '[]'); if (x.length) NAMES = NAMES.filter((n) => !x.includes(n)); } catch (e) { /* ignore */ }
   let FIX = {}; try { FIX = JSON.parse(sessionStorage.getItem('__atr_fakefix') || '{}') || {}; } catch (e) { /* ignore */ }
   const QUEUES = new Set(['dataLayer', '_gaq', '_paq', '_hsq', 'criteo_q', '_kmq', '_mfq', 'adsbygoogle', '_tfa', '_comscore', 'pp_gemius_hit']);
   const CB_KEY = /callback|^(success|done|complete|onload|onready|onReady|then)$/i;

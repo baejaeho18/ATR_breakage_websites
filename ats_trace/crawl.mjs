@@ -700,6 +700,9 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
       out.fake_log = await ev(() => (window.__atrFakeLog ? window.__atrFakeLog() : null)); // what the page did with the fake objects (lib/stubs.js)
       R.before = await ev(REM_CHECK, WALL_TXT); R.before.names = missingNames(v.rec.exceptions); R.before.exc = v.rec.exceptions.length;
       await shot('stub_pre');
+      // images still waiting for a lazy-loading script (a real address parked in a data attribute, nothing loaded), in the first two screens
+      R.before.lazy = await ev(() => { let n = 0, tot = 0; const ex = []; for (const im of document.images) { const r = im.getBoundingClientRect(); if (r.width < 40 || r.height < 40 || r.bottom < 0 || r.top > innerHeight * 2) continue; tot++; const park = im.getAttribute('data-src') || im.getAttribute('data-lazy-src') || im.getAttribute('data-original') || im.getAttribute('data-srcset') || im.getAttribute('data-lazy'); const loaded = im.complete && im.naturalWidth > 1 && !/^data:/.test(im.currentSrc || ''); if (park && !loaded) { n++; if (ex.length < 3) ex.push(String(park).slice(0, 120)); } } return { n, tot, ex }; });
+      R.signs_gtm = v.rec.blocked.some((b) => /^https?:\/\/www\.googletagmanager\.com\/gtm\.js/.test(b.url));
       { // breakage signs that need no comparison visit: blank screen, most stylesheets answered with a fake
         const nb = v.rec.blocked.length; const fc = v.rec.blocked.filter((b) => b.type === 'stylesheet').length;
         const tc = new Set(v.rec.net.filter((n) => n.ev === 'req' && n.type === 'Stylesheet').map((n) => n.url)).size;
@@ -724,6 +727,19 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
         const fl2 = await ev(() => (window.__atrFakeLog ? window.__atrFakeLog() : null));
         R.steps.push({ what: 'fakefix+reload', fix, err, ms: Date.now() - t1, after: cur, faked_after: v.rec.blocked.length - nb, fake_log: fl2 });
         await shot('stub_fix');
+      }
+      if (process.env.REMEDY_GTM && R.signs_gtm && R.before.lazy && R.before.lazy.n >= +process.env.REMEDY_GTM) {
+        // the tag manager got a fake response and images are still waiting for a loader: let the tag manager itself through
+        // (what it then requests is still matched against the lists), drop its fake names, reload once inside this visit
+        const t1 = Date.now(); const nb = v.rec.blocked.length; const na = (v.rec.fix_allowed || []).length;
+        (FIX_ALLOW[s.site] ||= []).push('www.googletagmanager.com');
+        await ev(() => { sessionStorage.setItem('__atr_drop', JSON.stringify(['google_tag_manager', 'google_tag_data', 'dataLayer', 'gtag'])); return true; });
+        let err = null; try { await v.page.reload({ waitUntil: 'load', timeout: 30000 }); } catch (e) { err = String(e.message).split('\n')[0].slice(0, 150); }
+        await v.page.waitForTimeout(opt.settle);
+        cur = await ev(REM_CHECK, WALL_TXT); cur.names = missingNames(v.rec.exceptions, t1); cur.exc = v.rec.exceptions.filter((e) => e.t >= t1).length;
+        cur.lazy = await ev(() => { let n = 0; for (const im of document.images) { const r = im.getBoundingClientRect(); if (r.width < 40 || r.height < 40 || r.bottom < 0 || r.top > innerHeight * 2) continue; const park = im.getAttribute('data-src') || im.getAttribute('data-lazy-src') || im.getAttribute('data-original') || im.getAttribute('data-srcset') || im.getAttribute('data-lazy'); if (park && !(im.complete && im.naturalWidth > 1 && !/^data:/.test(im.currentSrc || ''))) n++; } return { n }; });
+        R.steps.push({ what: 'gtm-pass+reload', err, ms: Date.now() - t1, after: cur, faked_after: v.rec.blocked.length - nb, passed: (v.rec.fix_allowed || []).slice(na).filter((x) => x.why !== 'fp').map((x) => x.url.slice(0, 120)) });
+        await shot('stub_gtm');
       }
       if (process.env.REMEDY_NAMES && cur.names && cur.names.length) { // off by default: 0 gain / 2 harm on 774 non-broken sites
         // define the missing names and reload once (no user input has happened yet)
