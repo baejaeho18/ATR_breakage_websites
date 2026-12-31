@@ -295,9 +295,9 @@ function fakeBody(type, url = '') {
 // cross-origin fetch resolves.
 // images still waiting for a lazy-loading script: the real address sits in a data attribute and what is shown is something else
 // (a placeholder or nothing). n = in the first screen, n2 = in the first two screens.
-const LAZY_CHECK = () => { let n = 0, n2 = 0, tot = 0; const ex = []; const abs = (u) => { try { return new URL(u, location.href).href; } catch (e) { return ''; } };
+const LAZY_CHECK = () => { let n = 0, n2 = 0, tot = 0; const ex = []; const abs = (u) => { u = String(u || '').trim(); if (!u || u === '#') return ''; try { return new URL(u, location.href).href; } catch (e) { return ''; } };
   for (const im of document.images) { const r = im.getBoundingClientRect(); if (r.width < 40 || r.height < 40 || r.bottom < 0 || r.top > innerHeight * 2) continue; tot++;
-    const park = [im.getAttribute('data-src'), im.getAttribute('data-lazy-src'), im.getAttribute('data-original'), im.getAttribute('data-lazy')].filter(Boolean).map(abs);
+    const park = [im.getAttribute('data-src'), im.getAttribute('data-lazy-src'), im.getAttribute('data-original'), im.getAttribute('data-lazy')].map(abs).filter(Boolean);
     const set = (im.getAttribute('data-srcset') || '').split(',').map((x) => abs(x.trim().split(/\s+/)[0])).filter(Boolean);
     if (!park.length && !set.length) continue; const cs = im.currentSrc || '';
     if (im.complete && im.naturalWidth > 1 && (park.includes(cs) || set.includes(cs))) continue;
