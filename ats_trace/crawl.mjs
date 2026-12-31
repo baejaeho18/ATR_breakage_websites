@@ -293,6 +293,16 @@ function fakeBody(type, url = '') {
 // FAKE_V2 (2026-12-28): pages probe ad script URLs with fetch/XHR and treat a failed or empty answer as
 // "blocked". Answer code URLs with a non-empty script body, and always send CORS headers so a
 // cross-origin fetch resolves.
+// images still waiting for a lazy-loading script: the real address sits in a data attribute and what is shown is something else
+// (a placeholder or nothing). n = in the first screen, n2 = in the first two screens.
+const LAZY_CHECK = () => { let n = 0, n2 = 0, tot = 0; const ex = []; const abs = (u) => { try { return new URL(u, location.href).href; } catch (e) { return ''; } };
+  for (const im of document.images) { const r = im.getBoundingClientRect(); if (r.width < 40 || r.height < 40 || r.bottom < 0 || r.top > innerHeight * 2) continue; tot++;
+    const park = [im.getAttribute('data-src'), im.getAttribute('data-lazy-src'), im.getAttribute('data-original'), im.getAttribute('data-lazy')].filter(Boolean).map(abs);
+    const set = (im.getAttribute('data-srcset') || '').split(',').map((x) => abs(x.trim().split(/\s+/)[0])).filter(Boolean);
+    if (!park.length && !set.length) continue; const cs = im.currentSrc || '';
+    if (im.complete && im.naturalWidth > 1 && (park.includes(cs) || set.includes(cs))) continue;
+    n2++; if (r.top < innerHeight) n++; if (ex.length < 3) ex.push((park[0] || set[0]).slice(0, 120)); }
+  return { n, n2, tot, ex }; };
 const FIX_ALLOW = process.env.FIX_ALLOW ? JSON.parse(fs.readFileSync(process.env.FIX_ALLOW, 'utf8')) : {};
 const JS_PAD = '/* ' + 'x'.repeat(2048) + ' */\n(function(){})();\n';
 function fakeBodyV2(type, r) {
@@ -701,8 +711,8 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
       R.before = await ev(REM_CHECK, WALL_TXT); R.before.names = missingNames(v.rec.exceptions); R.before.exc = v.rec.exceptions.length;
       await shot('stub_pre');
       // images still waiting for a lazy-loading script (a real address parked in a data attribute, nothing loaded), in the first two screens
-      R.before.lazy = await ev(() => { let n = 0, tot = 0; const ex = []; for (const im of document.images) { const r = im.getBoundingClientRect(); if (r.width < 40 || r.height < 40 || r.bottom < 0 || r.top > innerHeight * 2) continue; tot++; const park = im.getAttribute('data-src') || im.getAttribute('data-lazy-src') || im.getAttribute('data-original') || im.getAttribute('data-srcset') || im.getAttribute('data-lazy'); const loaded = im.complete && im.naturalWidth > 1 && !/^data:/.test(im.currentSrc || ''); if (park && !loaded) { n++; if (ex.length < 3) ex.push(String(park).slice(0, 120)); } } return { n, tot, ex }; });
-      R.signs_gtm = v.rec.blocked.some((b) => /^https?:\/\/www\.googletagmanager\.com\/gtm\.js/.test(b.url));
+      R.before.lazy = await ev(LAZY_CHECK);
+      R.signs_gtm = v.rec.blocked.some((b) => /^https?:\/\/www\.googletagmanager\.com\//.test(b.url));
       { // breakage signs that need no comparison visit: blank screen, most stylesheets answered with a fake
         const nb = v.rec.blocked.length; const fc = v.rec.blocked.filter((b) => b.type === 'stylesheet').length;
         const tc = new Set(v.rec.net.filter((n) => n.ev === 'req' && n.type === 'Stylesheet').map((n) => n.url)).size;
@@ -737,7 +747,7 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
         let err = null; try { await v.page.reload({ waitUntil: 'load', timeout: 30000 }); } catch (e) { err = String(e.message).split('\n')[0].slice(0, 150); }
         await v.page.waitForTimeout(opt.settle);
         cur = await ev(REM_CHECK, WALL_TXT); cur.names = missingNames(v.rec.exceptions, t1); cur.exc = v.rec.exceptions.filter((e) => e.t >= t1).length;
-        cur.lazy = await ev(() => { let n = 0; for (const im of document.images) { const r = im.getBoundingClientRect(); if (r.width < 40 || r.height < 40 || r.bottom < 0 || r.top > innerHeight * 2) continue; const park = im.getAttribute('data-src') || im.getAttribute('data-lazy-src') || im.getAttribute('data-original') || im.getAttribute('data-srcset') || im.getAttribute('data-lazy'); if (park && !(im.complete && im.naturalWidth > 1 && !/^data:/.test(im.currentSrc || ''))) n++; } return { n }; });
+        cur.lazy = await ev(LAZY_CHECK);
         R.steps.push({ what: 'gtm-pass+reload', err, ms: Date.now() - t1, after: cur, faked_after: v.rec.blocked.length - nb, passed: (v.rec.fix_allowed || []).slice(na).filter((x) => x.why !== 'fp').map((x) => x.url.slice(0, 120)) });
         await shot('stub_gtm');
       }
