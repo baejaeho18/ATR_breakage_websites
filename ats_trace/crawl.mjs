@@ -293,6 +293,23 @@ function fakeBody(type, url = '') {
 // FAKE_V2 (2026-12-28): pages probe ad script URLs with fetch/XHR and treat a failed or empty answer as
 // "blocked". Answer code URLs with a non-empty script body, and always send CORS headers so a
 // cross-origin fetch resolves.
+// recommendation-list commands the page queued for a service whose script got a fake response (Cxense): the queue stays
+// unprocessed, so read it and look at each target slot. empty = slot exists, shows no text and no loaded image.
+const CX_CHECK = () => {
+  const out = { has: !!window.cX, cmds: [], slots: [], empty: 0 }; const cx = window.cX; if (!cx) return out;
+  const ids = {}; const add = (id, how, cmd) => { if (typeof id === 'string' && id && !ids[id]) ids[id] = { how, cmd }; };
+  const walk = (a, cmd, d) => { if (d > 3 || a == null) return;
+    if (typeof a === 'function') { const t = Function.prototype.toString.call(a); let m; const re = /(targetElementId|insertBeforeElementId)\s*:\s*['"]([^'"]+)['"]/g; while ((m = re.exec(t))) add(m[2], m[1], cmd + ':fn'); if (/widgetId/.test(t)) out.cmds.push(cmd + ':fn-widget'); return; }
+    if (Array.isArray(a)) { for (const x of a.slice(0, 30)) walk(x, cmd, d + 1); return; }
+    if (typeof a === 'object') { if (a.targetElementId) add(a.targetElementId, 'targetElementId', cmd); if (a.insertBeforeElementId) add(a.insertBeforeElementId, 'insertBeforeElementId', cmd); for (const k of Object.keys(a).slice(0, 30)) if (typeof a[k] === 'object' || typeof a[k] === 'function') walk(a[k], cmd, d + 1); } };
+  const scan = (q, src) => { let arr = []; try { arr = Array.from(q || []); } catch (e) { /* not a list */ } for (const c of arr.slice(0, 80)) { const cmd = src + '.' + (Array.isArray(c) ? String(c[0]).slice(0, 30) : typeof c); out.cmds.push(cmd); walk(Array.isArray(c) ? c.slice(1) : c, cmd, 0); } };
+  try { scan(cx.callQueue, 'cX'); scan(cx.CCE && cx.CCE.callQueue, 'CCE'); } catch (e) { out.err = String(e).slice(0, 100); }
+  for (const id of Object.keys(ids).slice(0, 30)) { const el = document.getElementById(id); const o = { id, ...ids[id], found: !!el };
+    if (el) { const r = el.getBoundingClientRect(); o.txt = (el.innerText || '').trim().length; o.img = [...el.querySelectorAll('img')].filter((i) => i.naturalWidth > 1).length; o.kids = el.childElementCount; o.h = Math.round(r.height); o.top = Math.round(r.top + scrollY); o.vis = getComputedStyle(el).display !== 'none';
+      o.empty = o.how === 'targetElementId' && o.txt < 20 && o.img === 0; if (o.empty) out.empty++; }
+    out.slots.push(o); }
+  out.cmds = out.cmds.slice(0, 60); return out;
+};
 // images still waiting for a lazy-loading script: the real address sits in a data attribute and what is shown is something else
 // (a placeholder or nothing). n = in the first screen, n2 = in the first two screens.
 const LAZY_CHECK = () => { let n = 0, n2 = 0, n3 = 0, tot = 0; const shared = {}; for (const im of document.images) { const u = im.currentSrc || ''; if (u) shared[u] = (shared[u] || 0) + 1; } const ex = []; const det = []; const abs = (u) => { u = String(u || '').trim(); if (!u || u === '#') return ''; try { return new URL(u, location.href).href; } catch (e) { return ''; } };
@@ -718,6 +735,7 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
       await shot('stub_pre');
       // images still waiting for a lazy-loading script (a real address parked in a data attribute, nothing loaded), in the first two screens
       R.before.lazy = await ev(LAZY_CHECK);
+      R.before.cx = await ev(CX_CHECK); R.signs_cx = v.rec.blocked.some((b) => /^https?:\/\/[a-z0-9.-]*cxense\.com\//.test(b.url));
       R.signs_gtm = v.rec.blocked.some((b) => /^https?:\/\/www\.googletagmanager\.com\//.test(b.url));
       { // breakage signs that need no comparison visit: blank screen, most stylesheets answered with a fake
         const nb = v.rec.blocked.length; const fc = v.rec.blocked.filter((b) => b.type === 'stylesheet').length;
