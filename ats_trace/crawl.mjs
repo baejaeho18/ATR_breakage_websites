@@ -890,8 +890,7 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
             } else {
               if (P.style && !R.style_fixed) { STYLE_JS[s.site] = dirs; parts.push('style-script'); }
               // the tag manager is let in only to get the list engine (cx.cce.js) loaded; if round 1 already loaded it, a second reload cannot help
-              if (P.list && !R.cx_fixed && (v.rec.fix_allowed || []).some((x) => /\/cx\.cce\.js/.test(x.url || ''))) R.list_r2_skipped = true;
-              else if (P.list && !R.cx_fixed) { (FIX_ALLOW[s.site] ||= []).push(GTM_H); listGtm = true; parts.push('list-gtm'); await ev((d) => { sessionStorage.setItem('__atr_drop', JSON.stringify(d)); return true; }, DROP); }
+              if (P.list && !R.cx_fixed && !R.list_r2_skipped) { (FIX_ALLOW[s.site] ||= []).push(GTM_H); listGtm = true; parts.push('list-gtm'); await ev((d) => { sessionStorage.setItem('__atr_drop', JSON.stringify(d)); return true; }, DROP); }
             }
             if (names.length) { await ev((n) => { sessionStorage.setItem('__atr_names', JSON.stringify(n)); return true; }, names); parts.push('names'); }
             let err = null; try { await v.page.reload({ waitUntil: 'load', timeout: 30000 }); } catch (e) { err = String(e.message).split('\n')[0].slice(0, 150); }
@@ -907,7 +906,7 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
             await shot('stub_one' + round);
             prev = { ...m, txt: Math.max(prev.txt, m.txt), img: Math.max(prev.img, m.img) };
             const newNames = on('REMEDY_NAMES') ? (cur.names || []).filter((n) => !names.includes(n)) : [];
-            const need2 = round === 1 && ((P.style && !R.style_fixed && Object.keys(dirs).length && m.hidden_txt >= 20) || (P.list && !R.cx_fixed) || newNames.length > 0);
+            const need2 = round === 1 && ((P.style && !R.style_fixed && Object.keys(dirs).length && m.hidden_txt >= 20) || (P.list && !R.cx_fixed && !(R.list_r2_skipped = (v.rec.fix_allowed || []).some((x) => /\/cx\.cce\.js/.test(x.url || '')))) || newNames.length > 0);
             names = [...names, ...newNames];
             if (!need2) break;
           }
