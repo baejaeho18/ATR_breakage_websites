@@ -772,7 +772,7 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
         R.signs.fake_fill = [...fill];
       }
       let cur = R.before;
-      if (process.env.REMEDY_FAKEFIX !== '0' && (R.signs.fake_then || R.signs.fake_fill.length)) {
+      if (process.env.REMEDY_FAKEFIX && process.env.REMEDY_FAKEFIX !== '0' && (R.signs.fake_then || R.signs.fake_fill.length)) {
         // repair the fake and reload once, still inside this visit (no user input has happened yet)
         const t1 = Date.now(); const nb = v.rec.blocked.length; const fix = { then: R.signs.fake_then, fill: R.signs.fake_fill };
         await ev((f) => { sessionStorage.setItem('__atr_fakefix', JSON.stringify(f)); return true; }, fix);
