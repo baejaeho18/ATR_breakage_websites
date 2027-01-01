@@ -889,7 +889,9 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
               if (P.gtm) await ev((d) => { sessionStorage.setItem('__atr_drop', JSON.stringify(d)); return true; }, DROP); // the tag manager's fake names go only when the real one is let in
             } else {
               if (P.style && !R.style_fixed) { STYLE_JS[s.site] = dirs; parts.push('style-script'); }
-              if (P.list && !R.cx_fixed) { (FIX_ALLOW[s.site] ||= []).push(GTM_H); listGtm = true; parts.push('list-gtm'); await ev((d) => { sessionStorage.setItem('__atr_drop', JSON.stringify(d)); return true; }, DROP); }
+              // the tag manager is let in only to get the list engine (cx.cce.js) loaded; if round 1 already loaded it, a second reload cannot help
+              if (P.list && !R.cx_fixed && (v.rec.fix_allowed || []).some((x) => /\/cx\.cce\.js/.test(x.url || ''))) R.list_r2_skipped = true;
+              else if (P.list && !R.cx_fixed) { (FIX_ALLOW[s.site] ||= []).push(GTM_H); listGtm = true; parts.push('list-gtm'); await ev((d) => { sessionStorage.setItem('__atr_drop', JSON.stringify(d)); return true; }, DROP); }
             }
             if (names.length) { await ev((n) => { sessionStorage.setItem('__atr_names', JSON.stringify(n)); return true; }, names); parts.push('names'); }
             let err = null; try { await v.page.reload({ waitUntil: 'load', timeout: 30000 }); } catch (e) { err = String(e.message).split('\n')[0].slice(0, 150); }
