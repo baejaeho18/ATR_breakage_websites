@@ -404,7 +404,7 @@ async function visitCdp(env, site, opt, engines, mode) {
   // P3 (LEAK_IN): continue a profile from an earlier visit's storage state (same user, second visit)
   const stIn = process.env.LEAK_IN && path.join(process.env.LEAK_IN, mode, `${site}.json`);
   const ctx = await env.browser.newContext(stIn && fs.existsSync(stIn) ? { ...UA_VIEWPORT, storageState: stIn } : UA_VIEWPORT);
-  await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${process.env.STUB_NAMES ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify(process.env.STUB_NAMES.split(',')) + ';' : process.env.STUB_EXTRA ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify([...ATS_GLOBALS, ...process.env.STUB_EXTRA.split(',')]) + ';' : ''}${process.env.FAKE_V2 ? 'window.__ATS_STUB_V2__=1;' : ''}${process.env.FAKE_READY !== '0' ? 'window.__ATS_READY__=1;' : ''}${process.env.FAKE_ID !== '0' ? 'window.__ATS_ID__=1;' : ''}${(mode === 'stub' && !process.env.NO_STUBS) || (mode === 'block' && process.env.BLOCK_STUBS) ? STUBS : ''}${mode === 'rtf' ? RTF : ''}\n${HOOKS}`);
+  await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${process.env.STUB_NAMES ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify(process.env.STUB_NAMES.split(',')) + ';' : process.env.STUB_EXTRA ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify([...ATS_GLOBALS, ...process.env.STUB_EXTRA.split(',')]) + ';' : ''}${process.env.FAKE_V2 ? 'window.__ATS_STUB_V2__=1;' : ''}${process.env.FAKE_READY !== '0' ? 'window.__ATS_READY__=1;' : ''}${process.env.FAKE_ID !== '0' ? 'window.__ATS_ID__=1;' : ''}${process.env.PATCH_INPUT ? 'window.__ATS_WHO__=1;' : ''}${(mode === 'stub' && !process.env.NO_STUBS) || (mode === 'block' && process.env.BLOCK_STUBS) ? STUBS : ''}${mode === 'rtf' ? RTF : ''}\n${HOOKS}`);
   const tk = opt.targetMap && opt.targetMap[site];
   const sn = opt.snapMap && opt.snapMap[site];
   if (tk && tk.length) await ctx.addInitScript(`window.__ATR_KEYS__ = ${JSON.stringify(tk)};\nwindow.__ATR_SNAP__ = ${JSON.stringify(sn || null)};\n${DOMLOG}`);
@@ -996,6 +996,14 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
       R.after = cur; R.done_ms = Date.now() - t0;
       // PATCH_INPUT=1: what would be handed to the patch writer for whatever is still wrong (built in the visit; nothing is sent)
       if (process.env.PATCH_INPUT) { const tp = Date.now(); try { out.patch_input = await buildPatchInput({ rec: v.rec, cur, cdp: v.cdp, ev, pageUrl: v.page.url() }); } catch (e) { out.patch_input_err = String(e.message).slice(0, 200); } R.patch_input_ms = Date.now() - tp; }
+      // VID_PLAY=1 (measurement): click the largest visible video once and see whether it plays within 6 s
+      if (process.env.VID_PLAY) {
+        const VS = () => { const v = [...document.querySelectorAll('video')]; return { n: v.length, src: v.filter((x) => x.currentSrc).length, ready: v.filter((x) => x.readyState >= 2).length, moving: v.filter((x) => x.currentTime > 0.3 && !x.paused).length, t: v.map((x) => +x.currentTime.toFixed(1)).slice(0, 4) }; };
+        const b0 = await ev(VS); let pt = null;
+        if (b0 && b0.n > 0) pt = await ev(() => { let best = null; let ba = 0; for (const v of document.querySelectorAll('video')) { v.scrollIntoView({ block: 'center' }); const r = v.getBoundingClientRect(); const a = r.width * r.height; if (a > ba && r.width > 80 && r.height > 50) { ba = a; best = r; } } return best ? { x: best.left + best.width / 2, y: best.top + best.height / 2 } : null; });
+        R.play = { before: b0, clicked: !!(pt && pt.x) };
+        if (pt && pt.x) { try { await v.page.mouse.click(pt.x, pt.y); } catch (e) { R.play.err = String(e.message).slice(0, 80); } await v.page.waitForTimeout(6000); R.play.after = await ev(VS); }
+      }
       await snap('remedy');
     }
     if (process.env.SLOTS) out.slots = await Promise.race([v.page.evaluate(SLOT_MEASURE), new Promise((r) => setTimeout(() => r({ timeout: true }), 5000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));

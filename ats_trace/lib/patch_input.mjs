@@ -68,12 +68,12 @@ export async function buildPatchInput({ rec, cur, cdp, ev, pageUrl }) {
       for (const b of boxes) { if (els.length >= 3) break; let el = null; try { el = b.id ? document.getElementById(b.id) : [...document.getElementsByTagName(b.tag)].find((x) => String(x.className && x.className.baseVal !== undefined ? x.className.baseVal : x.className).slice(0, 80) === b.cls); } catch (e) { el = null; } if (el && !els.includes(el)) els.push(el); }
       const cs = (el) => { const s = getComputedStyle(el); return { overflow: s.overflowY, position: s.position, cls: String(el.className).slice(0, 120) }; };
       const blur = [...document.querySelectorAll('body *')].slice(0, 4000).filter((el) => { const s = getComputedStyle(el); return (s.filter && s.filter !== 'none' && /blur/.test(s.filter)) || (+s.opacity < 0.3 && el.getBoundingClientRect().height > innerHeight / 2); }).slice(0, 5).map((el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + '.' + String(el.className).slice(0, 60));
-      return { html: els.map((el) => el.outerHTML.slice(0, cap)), page: { html: cs(document.documentElement), body: document.body ? cs(document.body) : null }, blurred: blur };
+      return { who: els.map((el) => (window.__atrWho ? window.__atrWho(el) : null)), html: els.map((el) => el.outerHTML.slice(0, cap)), page: { html: cs(document.documentElement), body: document.body ? cs(document.body) : null }, blurred: blur };
     }, [CAP.html, cur.wall || []]);
     const ok = dom && !dom.err && !dom.timeout;
-    add('경고창', { boxes: cur.wall, html: ok ? dom.html : null, page: ok ? dom.page : null, blurred: ok ? dom.blurred : null, inserted_by: null,
+    add('경고창', { boxes: cur.wall, html: ok ? dom.html : null, page: ok ? dom.page : null, blurred: ok ? dom.blurred : null, inserted_by: ok ? await Promise.all(dom.who.map(async (w) => (w ? { ...w, code: w.line != null ? ((await snip({ url: w.url, line: w.line - 1, col: w.col - 1 })) || {}).text || null : null } : null))) : null,
       faked_requests: faked.slice(0, CAP.list).map((b) => ({ url: b.url.slice(0, 160), type: b.type, by: ((initOf.get(b.url) || {}).by || '').slice(0, 160) })) },
-    ['inserted_by', (!ok || !dom.html.length) && 'html'].filter(Boolean));
+    [(!ok || !dom.who.some(Boolean)) && 'inserted_by', (!ok || !dom.html.length) && 'html'].filter(Boolean));
   }
   // 5. a blank or still-loading screen with no error to go on
   if (cur && cur.blank && !out.length) {

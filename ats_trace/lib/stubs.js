@@ -117,6 +117,18 @@
     }, configurable: true });
   } catch (e) { /* ignore */ }
   if (window.top !== window) return;
+  // __ATS_WHO__ (patch input): which script put an element straight under <body>/<html>. Warning boxes are added there,
+  // and the patch writer is told the script. One stack read per such insertion; nothing else is wrapped.
+  if (window.__ATS_WHO__) {
+    try {
+      const WHO = new WeakMap(); const at = () => { const m = /(https?:\/\/[^\s)]+?):(\d+):(\d+)/.exec(new Error().stack || ''); return m ? { url: m[1].slice(0, 300), line: +m[2], col: +m[3] } : { url: 'inline' }; };
+      const note = (parent, nodes) => { if (parent !== document.body && parent !== document.documentElement) return; let w = null; for (const n of nodes) if (n && n.nodeType === 1 && !WHO.has(n)) WHO.set(n, w || (w = at())); };
+      for (const [proto, name, pick] of [[Node.prototype, 'appendChild', (a) => [a[0]]], [Node.prototype, 'insertBefore', (a) => [a[0]]], [Element.prototype, 'append', (a) => a], [Element.prototype, 'prepend', (a) => a]]) {
+        const orig = proto[name]; proto[name] = function (...a) { try { note(this, a[0] && a[0].nodeType === 11 ? [...a[0].children] : pick(a)); } catch (e) { /* ignore */ } return orig.apply(this, a); };
+      }
+      Object.defineProperty(window, '__atrWho', { value: (el) => { for (let e = el; e; e = e.parentElement) if (WHO.has(e)) return WHO.get(e); return null; }, configurable: true });
+    } catch (e) { /* ignore */ }
+  }
   const HIDE = /(^|\s)(async-hide|anti-flicker|optimizely-hide|vwo-hide|_vis_opt_path_hides|hide-until-ready)(\s|$)/;
   const release = () => {
     try {
