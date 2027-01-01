@@ -162,8 +162,8 @@
    "id": "b07",
    "t": "준비 표시를 기다림",
    "group": "B",
-   "state": "broken",
-   "why": "내용이 그려지지 않음",
+   "state": "ok",
+   "why": "",
    "sym": "표가 안 나옴",
    "code": "setInterval(()=>{ if(googletag.apiReady) render() },100)",
    "dep": "광고 SDK의 준비 표시가 참이 될 때까지 대기",
@@ -597,6 +597,14 @@
    "load": 1
   },
   {
+   "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c04",
+   "type": "fetch",
+   "ats": true,
+   "sc": "c04",
+   "outcome": "fake",
+   "load": 1
+  },
+  {
    "url": "https://googleads.g.doubleclick.net/pagead/ads?sc=f04",
    "type": "document",
    "ats": true,
@@ -609,14 +617,6 @@
    "type": "script",
    "ats": true,
    "sc": "g01",
-   "outcome": "fake",
-   "load": 1
-  },
-  {
-   "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c04",
-   "type": "fetch",
-   "ats": true,
-   "sc": "c04",
    "outcome": "fake",
    "load": 1
   },

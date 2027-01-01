@@ -613,20 +613,6 @@
    "outcome": "out"
   },
   {
-   "url": "https://googleads.g.doubleclick.net/pagead/ads?sc=f04",
-   "type": "document",
-   "ats": true,
-   "sc": "f04",
-   "outcome": "out"
-  },
-  {
-   "url": "https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01",
-   "type": "script",
-   "ats": true,
-   "sc": "g01",
-   "outcome": "out"
-  },
-  {
    "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c04",
    "type": "fetch",
    "ats": true,
@@ -648,6 +634,13 @@
    "outcome": "out"
   },
   {
+   "url": "https://googleads.g.doubleclick.net/pagead/ads?sc=f04",
+   "type": "document",
+   "ats": true,
+   "sc": "f04",
+   "outcome": "out"
+  },
+  {
    "url": "https://www.facebook.com/tr?id=1&ev=PageView&sc=d03",
    "type": "image",
    "ats": true,
@@ -662,6 +655,13 @@
    "outcome": "out"
   },
   {
+   "url": "https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01",
+   "type": "script",
+   "ats": true,
+   "sc": "g01",
+   "outcome": "out"
+  },
+  {
    "url": "https://googleads.g.doubleclick.net/pagead/ads?sc=z01",
    "type": "document",
    "ats": true,
@@ -669,15 +669,15 @@
    "outcome": "out"
   },
   {
-   "url": "https://www.facebook.com/tr?id=1&ev=PageView&sc=z01&uid=U-7f3a91",
-   "type": "image",
+   "url": "https://www.google-analytics.com/collect?sc=z01&uid=U-7f3a91",
+   "type": "ping",
    "ats": true,
    "sc": "z01",
    "outcome": "out"
   },
   {
-   "url": "https://www.google-analytics.com/collect?sc=z01&uid=U-7f3a91",
-   "type": "ping",
+   "url": "https://www.facebook.com/tr?id=1&ev=PageView&sc=z01&uid=U-7f3a91",
+   "type": "image",
    "ats": true,
    "sc": "z01",
    "outcome": "out"
@@ -802,13 +802,6 @@
    "outcome": "out"
   },
   {
-   "url": "https://api.cxense.com/public/widget/data?sc=f02&w=w1",
-   "type": "fetch",
-   "ats": true,
-   "sc": "f02",
-   "outcome": "out"
-  },
-  {
    "url": "https://trc.taboola.com/collect?sc=e03&uid=U-7f3a91&page=%2F",
    "type": "image",
    "ats": true,
@@ -820,6 +813,13 @@
    "type": "script",
    "ats": false,
    "sc": null,
+   "outcome": "out"
+  },
+  {
+   "url": "https://api.cxense.com/public/widget/data?sc=f02&w=w1",
+   "type": "fetch",
+   "ats": true,
+   "sc": "f02",
    "outcome": "out"
   },
   {
