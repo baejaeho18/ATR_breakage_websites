@@ -62,6 +62,8 @@
         if (k === 'toString' || k === 'valueOf') { log('prim', path); return () => ''; }
         if (k === 'length') { log('len', path); return 0; }
         if (k === 'prototype') return f.prototype;
+        // FAKE_READY: ready marks that page code compares with === true (googletag.apiReady) read as true on a top-level fake
+        if (window.__ATS_READY__ && depth === 0 && !kids.has(k) && /^(apiReady|pubadsReady|loaded|isLoaded|isReady|initialized|isInitialized)$/.test(k)) { log('ready', sub('.' + k)); return true; }
         if (!kids.has(k)) { if (depth >= 3) { log('undef', sub('.' + k)); return undefined; } kids.set(k, mk(depth + 1, sub('.' + k))); }
         log('get', sub('.' + k));
         return kids.get(k);
