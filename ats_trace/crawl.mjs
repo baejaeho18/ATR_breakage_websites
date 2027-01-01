@@ -334,10 +334,16 @@ const FIX_ALLOW = process.env.FIX_ALLOW ? JSON.parse(fs.readFileSync(process.env
 // FIX_DENY (reverse tracing): with FIX_ALLOW '*' everything a list matches is let through except these hosts / URL parts
 const FIX_DENY = process.env.FIX_DENY ? JSON.parse(fs.readFileSync(process.env.FIX_DENY, 'utf8')) : {};
 const JS_PAD = '/* ' + 'x'.repeat(2048) + ' */\n(function(){})();\n';
+// FAKE_ADS=1: pages check that the ad script really ran (a "loaded" mark, the script text, the height of the ad slot).
+// The fake answer for adsbygoogle.js then leaves the same marks: loaded = true, the name in the text, each slot 1 px high.
+const ADS_FAKE = process.env.FAKE_ADS ? `(function(){function fill(){try{document.querySelectorAll('ins.adsbygoogle:not([data-adsbygoogle-status])').forEach(function(i){i.setAttribute('data-adsbygoogle-status','done');i.style.setProperty('display','block');i.style.setProperty('min-height','1px');var f=document.createElement('iframe');f.style.cssText='display:block!important;width:1px!important;height:1px!important;border:0!important;visibility:hidden!important';i.appendChild(f);});}catch(e){}}
+var q=window.adsbygoogle;try{if(q)q.loaded=true;}catch(e){}if(!q||q.loaded!==true){try{window.adsbygoogle={loaded:true,push:function(){fill();}};}catch(e){}}else{try{var p=q.push;q.push=function(){fill();return p?p.apply(q,arguments):0;};}catch(e){}}
+fill();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill);})();
+` : '';
 function fakeBodyV2(type, r) {
   const url = r.url(); const b = fakeBody(type, url); const h = r.headers();
   const isJs = /\.js(\?|$)/.test(url.split('#')[0]);
-  if (type === 'script' || ((type === 'fetch' || type === 'xhr' || type === 'other') && isJs && !VAST_URL.test(url))) { b.status = 200; b.contentType = 'application/javascript'; b.body = JS_PAD; }
+  if (type === 'script' || ((type === 'fetch' || type === 'xhr' || type === 'other') && isJs && !VAST_URL.test(url))) { b.status = 200; b.contentType = 'application/javascript'; b.body = JS_PAD + (ADS_FAKE && /\/adsbygoogle\.js/.test(url) ? ADS_FAKE : ''); }
   b.headers = { 'access-control-allow-origin': h.origin || '*', ...(h.origin ? { 'access-control-allow-credentials': 'true' } : {}), 'cache-control': 'max-age=3600', 'timing-allow-origin': '*' };
   if (b.contentType) { b.headers['content-type'] = b.contentType; }
   return b;
