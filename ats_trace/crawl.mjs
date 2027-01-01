@@ -879,10 +879,10 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
               if (P.style) { STYLE_ALLOW[s.site] = hosts; parts.push('style'); }
               if (P.list) { (FIX_ALLOW[s.site] ||= []).push(...CX_H); parts.push('list'); }
               if (P.gtm) { (FIX_ALLOW[s.site] ||= []).push(GTM_H); parts.push('gtm'); }
-              if (P.list || P.gtm) await ev((d) => { sessionStorage.setItem('__atr_drop', JSON.stringify(d)); return true; }, DROP);
+              if (P.gtm) await ev((d) => { sessionStorage.setItem('__atr_drop', JSON.stringify(d)); return true; }, DROP); // the tag manager's fake names go only when the real one is let in
             } else {
               if (P.style && !R.style_fixed) { STYLE_JS[s.site] = dirs; parts.push('style-script'); }
-              if (P.list && !R.cx_fixed) { (FIX_ALLOW[s.site] ||= []).push(GTM_H); listGtm = true; parts.push('list-gtm'); }
+              if (P.list && !R.cx_fixed) { (FIX_ALLOW[s.site] ||= []).push(GTM_H); listGtm = true; parts.push('list-gtm'); await ev((d) => { sessionStorage.setItem('__atr_drop', JSON.stringify(d)); return true; }, DROP); }
             }
             if (names.length) { await ev((n) => { sessionStorage.setItem('__atr_names', JSON.stringify(n)); return true; }, names); parts.push('names'); }
             let err = null; try { await v.page.reload({ waitUntil: 'load', timeout: 30000 }); } catch (e) { err = String(e.message).split('\n')[0].slice(0, 150); }

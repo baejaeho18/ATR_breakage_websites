@@ -1,6 +1,6 @@
 {
  "cond": "stub",
- "label": "1·2단계 + 처치",
+ "label": "1·2단계 + 기본 처치 (새로고침 합침)",
  "cards": [
   {
    "id": "a01",
@@ -43,7 +43,7 @@
    "t": "약속 객체를 기대",
    "group": "A",
    "state": "broken",
-   "why": "그려졌지만 값이 틀림 (다시 오셨네요 (undefin))",
+   "why": "내용이 그려지지 않음",
    "sym": "맞춤 인사말이 안 나옴",
    "code": "pianoAnalytics.getVisitorId().then(show)",
    "dep": "추적 서비스의 약속 객체가 풀려야 본문",
@@ -54,8 +54,8 @@
    "id": "a05",
    "t": "페이지가 이름을 자기 객체로 바꿈",
    "group": "A",
-   "state": "ok",
-   "why": "",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
    "sym": "썸네일이 안 나옴",
    "code": "window.ado={placements:[..]}; … ado.refresh(); showThumbs()",
    "dep": "페이지가 만든 객체에 추적 스크립트가 멤버를 붙여 줘야 함",
@@ -342,8 +342,8 @@
    "id": "f01",
    "t": "태그 매니저가 싣는 기능",
    "group": "F",
-   "state": "ok",
-   "why": "",
+   "state": "broken",
+   "why": "이미지 3개 중 3개가 실리지 않음",
    "sym": "이미지가 자리 그림으로 남음",
    "code": "&lt;img data-src=\"/img/p1.svg\"&gt; + 태그 매니저가 lazyload.js를 넣음",
    "dep": "이미지 로더를 태그 매니저의 태그로 배포",
@@ -394,7 +394,7 @@
    "ats": false,
    "sc": null,
    "outcome": "out",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://atr-sample.test/assets/ads/banner-layout.css",
@@ -402,7 +402,7 @@
    "ats": true,
    "sc": "e01",
    "outcome": "out",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://cdn.taboola.com/libtrc/static/base.css?sc=e02",
@@ -410,7 +410,7 @@
    "ats": true,
    "sc": "e02",
    "outcome": "out",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://cdn.taboola.com/libtrc/static/theme.css?sc=e02",
@@ -418,7 +418,7 @@
    "ats": true,
    "sc": "e02",
    "outcome": "out",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://cdn.taboola.com/libtrc/static/reveal.css?sc=e03",
@@ -426,7 +426,7 @@
    "ats": true,
    "sc": "e03",
    "outcome": "out",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://www.google-analytics.com/analytics.js?sc=a01",
@@ -434,7 +434,7 @@
    "ats": true,
    "sc": "a01",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://mc.yandex.ru/metrika/tag.js?sc=a02",
@@ -442,7 +442,7 @@
    "ats": true,
    "sc": "a02",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://atr-sample.test/banner_ads/menu.js",
@@ -450,7 +450,7 @@
    "ats": true,
    "sc": "e01",
    "outcome": "out",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://www.google-analytics.com/analytics.js?sc=a03",
@@ -458,7 +458,7 @@
    "ats": true,
    "sc": "a03",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://tag.aticdn.net/piano-analytics.js?sc=a04",
@@ -466,7 +466,7 @@
    "ats": true,
    "sc": "a04",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://iqs.adocean.pl/files/js/ado.js?sc=a05",
@@ -474,7 +474,7 @@
    "ats": true,
    "sc": "a05",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js?sc=b01",
@@ -482,7 +482,7 @@
    "ats": true,
    "sc": "b01",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://www.google-analytics.com/analytics.js?sc=b02",
@@ -490,15 +490,15 @@
    "ats": true,
    "sc": "b02",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://www.googletagmanager.com/gtag/js?id=G-1&sc=b03",
    "type": "script",
    "ats": true,
    "sc": "b03",
-   "outcome": "out",
-   "load": 5
+   "outcome": "fake",
+   "load": 2
   },
   {
    "url": "https://secure.quantserve.com/choice/sample/choice.js?sc=b04",
@@ -506,7 +506,7 @@
    "ats": true,
    "sc": "b04",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://imasdk.googleapis.com/js/sdkloader/ima3.js?sc=b06",
@@ -514,7 +514,7 @@
    "ats": true,
    "sc": "b06",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js?sc=b07",
@@ -522,7 +522,7 @@
    "ats": true,
    "sc": "b07",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://static.hotjar.com/c/hotjar-1.js?sc=f03",
@@ -530,7 +530,7 @@
    "ats": true,
    "sc": "f03",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c02",
@@ -538,7 +538,7 @@
    "ats": true,
    "sc": "c02",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c03",
@@ -546,7 +546,7 @@
    "ats": true,
    "sc": "c03",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c05",
@@ -554,7 +554,7 @@
    "ats": true,
    "sc": "c05",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://cdn.taboola.com/libtrc/static/reveal.js?sc=e03",
@@ -562,15 +562,15 @@
    "ats": true,
    "sc": "e03",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://www.googletagmanager.com/gtm.js?id=GTM-X&sc=f01",
    "type": "script",
    "ats": true,
    "sc": "f01",
-   "outcome": "out",
-   "load": 5
+   "outcome": "fake",
+   "load": 2
   },
   {
    "url": "https://cdn.cxense.com/cx.js?sc=f02",
@@ -578,7 +578,7 @@
    "ats": true,
    "sc": "f02",
    "outcome": "out",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://imasdk.googleapis.com/js/sdkloader/ima3.js?sc=a06",
@@ -586,15 +586,7 @@
    "ats": true,
    "sc": "a06",
    "outcome": "fake",
-   "load": 5
-  },
-  {
-   "url": "https://googleads.g.doubleclick.net/pagead/ads?sc=f04",
-   "type": "document",
-   "ats": true,
-   "sc": "f04",
-   "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=b05",
@@ -602,15 +594,7 @@
    "ats": true,
    "sc": "b05",
    "outcome": "fake",
-   "load": 5
-  },
-  {
-   "url": "https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01",
-   "type": "script",
-   "ats": true,
-   "sc": "g01",
-   "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c04",
@@ -618,7 +602,23 @@
    "ats": true,
    "sc": "c04",
    "outcome": "fake",
-   "load": 5
+   "load": 2
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/pagead/ads?sc=f04",
+   "type": "document",
+   "ats": true,
+   "sc": "f04",
+   "outcome": "fake",
+   "load": 2
+  },
+  {
+   "url": "https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01",
+   "type": "script",
+   "ats": true,
+   "sc": "g01",
+   "outcome": "fake",
+   "load": 2
   },
   {
    "url": "https://api.cxense.com/public/widget/data?sc=d01",
@@ -626,7 +626,7 @@
    "ats": true,
    "sc": "d01",
    "outcome": "out",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://trc.taboola.com/sample/notify?sc=d02",
@@ -634,23 +634,7 @@
    "ats": true,
    "sc": "d02",
    "outcome": "fake",
-   "load": 5
-  },
-  {
-   "url": "https://www.google-analytics.com/collect?sc=b03&uid=U-7f3a91&page=%2F",
-   "type": "image",
-   "ats": true,
-   "sc": "b03",
-   "outcome": "fake",
-   "load": 5
-  },
-  {
-   "url": "https://googleads.g.doubleclick.net/pagead/ads?sc=z01",
-   "type": "document",
-   "ats": true,
-   "sc": "z01",
-   "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://www.facebook.com/tr?id=1&ev=PageView&sc=d03",
@@ -658,7 +642,7 @@
    "ats": true,
    "sc": "d03",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://tpc.googlesyndication.com/simgad/sample.svg?sc=e04",
@@ -666,31 +650,15 @@
    "ats": true,
    "sc": "e04",
    "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
-   "url": "https://atr-sample.test/js/lazyload.js",
-   "type": "script",
-   "ats": false,
-   "sc": null,
-   "outcome": "out",
-   "load": 5
-  },
-  {
-   "url": "https://www.google-analytics.com/collect?sc=f01&uid=U-7f3a91&page=%2F",
-   "type": "image",
+   "url": "https://googleads.g.doubleclick.net/pagead/ads?sc=z01",
+   "type": "document",
    "ats": true,
-   "sc": "f01",
+   "sc": "z01",
    "outcome": "fake",
-   "load": 5
-  },
-  {
-   "url": "https://api.cxense.com/public/widget/data?sc=f02&w=w1",
-   "type": "fetch",
-   "ats": true,
-   "sc": "f02",
-   "outcome": "out",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://www.google-analytics.com/collect?sc=z01&uid=U-7f3a91",
@@ -698,15 +666,7 @@
    "ats": true,
    "sc": "z01",
    "outcome": "fake",
-   "load": 5
-  },
-  {
-   "url": "https://scomcluster.cxense.com/collect?sc=f02&uid=U-7f3a91&page=%2F",
-   "type": "image",
-   "ats": true,
-   "sc": "f02",
-   "outcome": "fake",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://www.facebook.com/tr?id=1&ev=PageView&sc=z01&uid=U-7f3a91",
@@ -714,7 +674,23 @@
    "ats": true,
    "sc": "z01",
    "outcome": "fake",
-   "load": 5
+   "load": 2
+  },
+  {
+   "url": "https://api.cxense.com/public/widget/data?sc=f02&w=w1",
+   "type": "fetch",
+   "ats": true,
+   "sc": "f02",
+   "outcome": "out",
+   "load": 2
+  },
+  {
+   "url": "https://scomcluster.cxense.com/collect?sc=f02&uid=U-7f3a91&page=%2F",
+   "type": "image",
+   "ats": true,
+   "sc": "f02",
+   "outcome": "fake",
+   "load": 2
   },
   {
    "url": "https://atr-sample.test/img/p2.svg",
@@ -722,7 +698,7 @@
    "ats": false,
    "sc": null,
    "outcome": "out",
-   "load": 5
+   "load": 2
   },
   {
    "url": "https://atr-sample.test/img/p3.svg",
@@ -730,57 +706,30 @@
    "ats": false,
    "sc": null,
    "outcome": "out",
-   "load": 5
-  },
-  {
-   "url": "https://atr-sample.test/img/p1.svg",
-   "type": "image",
-   "ats": false,
-   "sc": null,
-   "outcome": "out",
-   "load": 5
+   "load": 2
   }
  ],
- "reloads": 4,
- "earlier_out": 17,
+ "reloads": 1,
+ "earlier_out": 2,
  "exceptions": [
   "ReferenceError: SampleMetrika is not defined",
   "ReferenceError: google is not defined",
-  "SyntaxError: The requested module 'https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01' does not provide an export named 'track'",
   "TypeError: Cannot read properties of undefined (reading 'replace')",
+  "SyntaxError: The requested module 'https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01' does not provide an export named 'track'",
   "TypeError: Cannot read properties of undefined (reading 'slice')",
   "TypeError: pianoAnalytics.getVisitorId(...).then is not a function",
   "TypeError: ado.refresh is not a function",
   "ReferenceError: google is not defined",
   "ReferenceError: SampleMetrika is not defined",
   "ReferenceError: google is not defined",
-  "TypeError: Cannot read properties of undefined (reading 'replace')",
   "SyntaxError: The requested module 'https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01' does not provide an export named 'track'",
-  "ReferenceError: google is not defined",
-  "TypeError: Cannot read properties of undefined (reading 'slice')",
-  "ReferenceError: SampleMetrika is not defined",
-  "ReferenceError: google is not defined",
   "TypeError: Cannot read properties of undefined (reading 'replace')",
-  "SyntaxError: The requested module 'https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01' does not provide an export named 'track'",
-  "TypeError: Cannot read properties of undefined (reading 'slice')",
-  "ReferenceError: google is not defined",
-  "ReferenceError: SampleMetrika is not defined",
-  "ReferenceError: google is not defined",
-  "TypeError: Cannot read properties of undefined (reading 'replace')",
-  "SyntaxError: The requested module 'https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01' does not provide an export named 'track'",
-  "ReferenceError: google is not defined",
-  "ReferenceError: SampleMetrika is not defined",
-  "ReferenceError: google is not defined",
-  "TypeError: Cannot read properties of undefined (reading 'replace')",
-  "SyntaxError: The requested module 'https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01' does not provide an export named 'track'",
+  "TypeError: pianoAnalytics.getVisitorId(...).then is not a function",
+  "TypeError: ado.refresh is not a function",
   "ReferenceError: google is not defined"
  ],
  "remedy_steps": [
-  "fakefix+reload",
-  "style-pass+reload",
-  "list-pass+reload",
-  "list+gtm-pass+reload",
-  "reblock",
+  "one-reload r1",
   "wall"
  ]
 }
