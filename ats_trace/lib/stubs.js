@@ -44,7 +44,9 @@
   };
   // depth-limited: past 3 levels unknown properties are undefined, so code that walks a chain
   // (while (x.next) x = x.next) terminates
-  const mk = (depth = 0, path = '?') => {
+  // FAKE_ID: what a fake get…Id() call gives back. One fixed value for every site and visit, usable as text and as a promise.
+  const FAKE_ID = '00000000-0000-4000-8000-000000000000';
+  const mk = (depth = 0, path = '?', idv) => {
     const kids = new Map();
     let p; let ret = null;
     const sub = (k) => (path.length > 120 ? path : path + k);
@@ -53,14 +55,15 @@
     p = new Proxy(f, {
       get(t, k) {
         if (k === '__atrFake') return true;
-        if (k === Symbol.toPrimitive) { log('prim', path); return () => ''; }
+        if (k === Symbol.toPrimitive) { log('prim', path); return () => idv || ''; }
+        if (k === 'then' && idv && !kids.has(k)) { log('idthen', path); return (res, rej) => Promise.resolve(idv).then(res, rej); }
         // a real `then` that settles with undefined: `await fake` and fake.then(cb) both continue, nothing hangs
         if (k === 'then' && FIX.then && !kids.has(k)) { log('then', path); return (res, rej) => Promise.resolve(undefined).then(res, rej); }
         if (k === 'then' || k === Symbol.iterator || k === Symbol.asyncIterator) { if (!kids.has(k)) { log('undef', sub('.' + String(k.description || k))); return undefined; } return kids.get(k); }
         if (typeof k === 'symbol') return undefined;
         if (k === 'push') return push;
-        if (k === 'toString' || k === 'valueOf') { log('prim', path); return () => ''; }
-        if (k === 'length') { log('len', path); return 0; }
+        if (k === 'toString' || k === 'valueOf') { log('prim', path); return () => idv || ''; }
+        if (k === 'length') { log('len', path); return idv ? idv.length : 0; }
         if (k === 'prototype') return f.prototype;
         // FAKE_READY: ready marks that page code compares with === true (googletag.apiReady) read as true on a top-level fake
         if (window.__ATS_READY__ && depth === 0 && !kids.has(k) && /^(apiReady|pubadsReady|loaded|isLoaded|isReady|initialized|isInitialized)$/.test(k)) { log('ready', sub('.' + k)); return true; }
@@ -69,7 +72,7 @@
         return kids.get(k);
       },
       set(t, k, v) { if (typeof k !== 'symbol') log('set', sub('.' + k), ty(v)); kids.set(k, v); return true; },
-      apply(t, self, args) { log('call', path, args.map(ty).join(',')); runCbs(args, [{}, true], sub('()')); if (!window.__ATS_STUB_V2__) return p; if (!ret) ret = mk(0, sub('()')); return ret; },
+      apply(t, self, args) { log('call', path, args.map(ty).join(',')); runCbs(args, [{}, true], sub('()')); if (!window.__ATS_STUB_V2__) return p; if (!ret) ret = mk(0, sub('()'), window.__ATS_ID__ && /(^|\.)get\w*(Id|ID|Uid|UID)$/.test(path) ? FAKE_ID : undefined); return ret; },
       construct(t, args) { log('new', path, args.map(ty).join(',')); return p; },
     });
     return p;

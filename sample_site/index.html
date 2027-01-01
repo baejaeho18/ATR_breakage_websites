@@ -96,7 +96,7 @@ window.addEventListener('load', function () { setTimeout(S.paint, 1500); setTime
 
 <script>S.card('a04', { g: 'A', t: '약속 객체를 기대', sym: '맞춤 인사말이 안 나옴', code: "pianoAnalytics.getVisitorId().then(show)", dep: '추적 서비스의 약속 객체가 풀려야 본문', load: 'async &lt;script&gt; 뒤 load 이벤트', send: '방문자 ID' });</script>
 <script async src="https://tag.aticdn.net/piano-analytics.js?sc=a04"></script>
-<script>window.addEventListener('load', function () { pianoAnalytics.getVisitorId().then(function (v) { S.fill('a04', '다시 오셨네요 (' + String(v).slice(0, 7) + ')'); }); }); S.check('a04', function () { var t = $('a04-out').textContent; return !t ? '내용이 그려지지 않음' : /pa-/.test(t) ? true : '그려졌지만 값이 틀림 (' + t + ')'; });</script>
+<script>window.addEventListener('load', function () { pianoAnalytics.getVisitorId().then(function (v) { S.fill('a04', '다시 오셨네요 (' + String(v).slice(0, 7) + ')'); }); }); S.check('a04', function () { var t = $('a04-out').textContent; return !t ? '내용이 그려지지 않음' : /pa-|\(0000000\)/.test(t) ? true : '그려졌지만 값이 틀림 (' + t + ')'; });</script>
 
 <script>S.card('a05', { g: 'A', t: '페이지가 이름을 자기 객체로 바꿈', sym: '썸네일이 안 나옴', code: "window.ado={placements:[..]}; … ado.refresh(); showThumbs()", dep: '페이지가 만든 객체에 추적 스크립트가 멤버를 붙여 줘야 함', load: '인라인 선언 + async &lt;script&gt;', send: '광고 자리 + 방문자 ID' });</script>
 <script>window.ado = { placements: ['top', 'side'] };</script>

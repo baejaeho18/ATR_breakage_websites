@@ -341,10 +341,59 @@ const ADS_FAKE = !ADS_V ? '' : ADS_V === 'text' ? '/* adsbygoogle */\n' : ADS_V 
 var q=window.adsbygoogle;if(V!=='slot'){try{if(q)q.loaded=true;}catch(e){}if(V!=='flag'&&(!q||q.loaded!==true)){try{window.adsbygoogle={loaded:true,push:function(){fill();}};}catch(e){}}}
 if(V==='1'||V==='slot'){fill();var n=0,t=setInterval(function(){fill();if(++n>20)clearInterval(t);},500);}})();
 `;
-function fakeBodyV2(type, r) {
+// FAKE_IMA (default on; =0 off): the video ad SDK (ima3.js). Players wait for its events before they enable playback, so the
+// fake says "no ads": requestAds -> adsManagerLoaded, start() -> contentResumeRequested + allAdsCompleted. No request leaves.
+const IMA_FAKE = process.env.FAKE_IMA === '0' ? '' : `(function(){try{var g=window.google;if(!g||g.__atrFake){try{g=window.google={}}catch(e){return}}if(g.ima&&!g.ima.__atrFake)return;
+var soft=function(o){return new Proxy(o,{get:function(t,k){if(k in t||typeof k==='symbol'||k==='then')return t[k];return function(){return undefined}}})};
+var types=function(){return new Proxy({},{get:function(t,k){if(typeof k==='symbol')return undefined;k=String(k).toLowerCase().replace(/_([a-z])/g,function(m,c){return c.toUpperCase()});return k}})};
+function ET(){this._l={}}
+ET.prototype.addEventListener=function(t,f){var s=this;(Array.isArray(t)?t:[t]).forEach(function(x){(s._l[x]=s._l[x]||[]).push(f)})};
+ET.prototype.removeEventListener=function(t,f){var s=this;(Array.isArray(t)?t:[t]).forEach(function(x){s._l[x]=(s._l[x]||[]).filter(function(y){return y!==f})})};
+ET.prototype._fire=function(e){(this._l[e.type]||[]).slice().forEach(function(f){try{f(e)}catch(x){}})};
+function Ev(type,extra){this.type=type;for(var k in extra||{})this[k]=extra[k]}
+Ev.prototype.getAd=function(){return null};Ev.prototype.getAdData=function(){return {}};Ev.prototype.getUserRequestContext=function(){return this._ctx};
+function Mgr(){ET.call(this)}Mgr.prototype=Object.create(ET.prototype);
+Mgr.prototype.start=function(){var s=this;setTimeout(function(){s._fire(soft(new Ev('contentResumeRequested')));s._fire(soft(new Ev('allAdsCompleted')))},0)};
+Mgr.prototype.getCuePoints=function(){return []};Mgr.prototype.getRemainingTime=function(){return 0};Mgr.prototype.getVolume=function(){return 1};Mgr.prototype.isCustomPlaybackUsed=function(){return false};
+function Loader(){ET.call(this);this._s=soft({})}Loader.prototype=Object.create(ET.prototype);
+Loader.prototype.getSettings=function(){return this._s};
+Loader.prototype.requestAds=function(rq,ctx){var s=this;setTimeout(function(){var m=soft(new Mgr());var e=new Ev('adsManagerLoaded',{_ctx:ctx});e.getAdsManager=function(){return m};s._fire(soft(e))},0)};
+var C=function(F){return function(){return soft(F?new F():{})}};
+var ima={__atrFake:true,VERSION:'3.0.0',AdsLoader:C(Loader),AdsManager:C(Mgr),AdDisplayContainer:C(),AdsRequest:C(),AdsRenderingSettings:C(),ImaSdkSettings:C(),CompanionAdSelectionSettings:C(),UiElements:types(),ViewMode:{NORMAL:'normal',FULLSCREEN:'fullscreen'},
+AdEvent:{Type:types()},AdErrorEvent:{Type:{AD_ERROR:'adError'}},AdsManagerLoadedEvent:{Type:{ADS_MANAGER_LOADED:'adsManagerLoaded'}},AdError:{Type:types(),ErrorCode:types()},OmidAccessMode:types(),OmidVerificationVendor:types(),settings:soft({})};
+ima.AdEvent.Type=new Proxy({STARTED:'start',SKIPPED:'skip',IMPRESSION:'impression'},{get:function(t,k){return k in t?t[k]:types()[k]}});
+g.ima=ima}catch(e){}})();\n`;
+// FAKE_MOD (default on; =0 off): a faked script that is imported as a module must export the imported names, or the whole
+// importing module never runs. The names come from the module scripts already parsed on the page (static imports only).
+const MOD_ON = process.env.FAKE_MOD !== '0';
+const IMPORT_RE = /import\s+(?:([A-Za-z_$][\w$]*)\s*,?\s*)?(?:\{([^}]*)\}\s*)?from\s*(["'])([^"']+)\3/g;
+async function moduleExports(r, rec) {
+  // only a request that carries Origin can be a cross-origin module import (a plain <script src> sends none)
+  if (!MOD_ON || !r.headers().origin) return '';
+  const url = r.url(); const names = new Set(); const bare = url.split('#')[0];
+  let fr = null; try { fr = r.frame(); } catch (e) { return ''; }
+  // the importing code is read from the inline module scripts of the requesting frame (an imported module is not compiled
+  // until its imports arrive, so the debugger has not seen it yet). Importers that are external files are not covered.
+  let srcs = []; try { srcs = await Promise.race([fr.evaluate(() => [...document.querySelectorAll('script[type=module]:not([src])')].map((x) => x.textContent).filter((t) => t.indexOf('import') >= 0 && t.length < 2e6).slice(0, 20)), new Promise((res) => setTimeout(() => res([]), 1500))]); } catch (e) { srcs = []; }
+  let base; try { base = fr.url(); } catch (e) { base = undefined; }
+  for (const src of srcs) {
+    IMPORT_RE.lastIndex = 0; let x;
+    while ((x = IMPORT_RE.exec(src))) {
+      let abs = null; try { abs = new URL(x[4], base).href; } catch (e) { continue; }
+      if (abs.split('#')[0] !== bare) continue;
+      if (x[1]) names.add('default');
+      for (const part of (x[2] || '').split(',')) { const n = part.trim().split(/\s+as\s+/)[0].trim(); if (/^[A-Za-z_$][\w$]*$/.test(n)) names.add(n); }
+    }
+  }
+  if (!names.size) return '';
+  (rec.mod_exports ||= []).push({ url: url.slice(0, 300), names: [...names] });
+  return 'const __atrF=new Proxy(function(){},{get:function(t,k){return k===\'then\'||typeof k===\'symbol\'?undefined:__atrF},apply:function(){return __atrF},construct:function(){return __atrF}});\n' +
+    [...names].map((n) => (n === 'default' ? 'export default __atrF;' : `const __atr_${n}=__atrF;export{__atr_${n} as ${n}};`)).join('\n') + '\n';
+}
+function fakeBodyV2(type, r, extra) {
   const url = r.url(); const b = fakeBody(type, url); const h = r.headers();
   const isJs = /\.js(\?|$)/.test(url.split('#')[0]);
-  if (type === 'script' || ((type === 'fetch' || type === 'xhr' || type === 'other') && isJs && !VAST_URL.test(url))) { b.status = 200; b.contentType = 'application/javascript'; b.body = JS_PAD + (ADS_FAKE && /\/adsbygoogle\.js/.test(url) ? ADS_FAKE : ''); }
+  if (type === 'script' || ((type === 'fetch' || type === 'xhr' || type === 'other') && isJs && !VAST_URL.test(url))) { b.status = 200; b.contentType = 'application/javascript'; b.body = JS_PAD + (ADS_FAKE && /\/adsbygoogle\.js/.test(url) ? ADS_FAKE : '') + (IMA_FAKE && /imasdk\.googleapis\.com\/js\/sdkloader\/ima3/.test(url) ? IMA_FAKE : '') + (extra || ''); }
   b.headers = { 'access-control-allow-origin': h.origin || '*', ...(h.origin ? { 'access-control-allow-credentials': 'true' } : {}), 'cache-control': 'max-age=3600', 'timing-allow-origin': '*' };
   if (b.contentType) { b.headers['content-type'] = b.contentType; }
   return b;
@@ -354,7 +403,7 @@ async function visitCdp(env, site, opt, engines, mode) {
   // P3 (LEAK_IN): continue a profile from an earlier visit's storage state (same user, second visit)
   const stIn = process.env.LEAK_IN && path.join(process.env.LEAK_IN, mode, `${site}.json`);
   const ctx = await env.browser.newContext(stIn && fs.existsSync(stIn) ? { ...UA_VIEWPORT, storageState: stIn } : UA_VIEWPORT);
-  await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${process.env.STUB_NAMES ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify(process.env.STUB_NAMES.split(',')) + ';' : process.env.STUB_EXTRA ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify([...ATS_GLOBALS, ...process.env.STUB_EXTRA.split(',')]) + ';' : ''}${process.env.FAKE_V2 ? 'window.__ATS_STUB_V2__=1;' : ''}${process.env.FAKE_READY !== '0' ? 'window.__ATS_READY__=1;' : ''}${(mode === 'stub' && !process.env.NO_STUBS) || (mode === 'block' && process.env.BLOCK_STUBS) ? STUBS : ''}${mode === 'rtf' ? RTF : ''}\n${HOOKS}`);
+  await ctx.addInitScript(`window.__ATS_GLOBALS__ = ${JSON.stringify(ATS_GLOBALS)};\n${process.env.STUB_NAMES ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify(process.env.STUB_NAMES.split(',')) + ';' : process.env.STUB_EXTRA ? 'window.__ATS_STUB_NAMES__=' + JSON.stringify([...ATS_GLOBALS, ...process.env.STUB_EXTRA.split(',')]) + ';' : ''}${process.env.FAKE_V2 ? 'window.__ATS_STUB_V2__=1;' : ''}${process.env.FAKE_READY !== '0' ? 'window.__ATS_READY__=1;' : ''}${process.env.FAKE_ID !== '0' ? 'window.__ATS_ID__=1;' : ''}${(mode === 'stub' && !process.env.NO_STUBS) || (mode === 'block' && process.env.BLOCK_STUBS) ? STUBS : ''}${mode === 'rtf' ? RTF : ''}\n${HOOKS}`);
   const tk = opt.targetMap && opt.targetMap[site];
   const sn = opt.snapMap && opt.snapMap[site];
   if (tk && tk.length) await ctx.addInitScript(`window.__ATR_KEYS__ = ${JSON.stringify(tk)};\nwindow.__ATR_SNAP__ = ${JSON.stringify(sn || null)};\n${DOMLOG}`);
@@ -525,7 +574,7 @@ if(!put()){const o=new MutationObserver(()=>{if(put())o.disconnect();});o.observ
           return route.continue({ headers: h });
         }
         if (process.env.SHADOW_BAIT && rt === 'image') { const m = /(\d{2,4})x(\d{2,4})/.exec(r.url()); if (m) return route.fulfill({ status: 200, contentType: 'image/gif', body: sizedGif(+m[1], +m[2]) }); }
-        return route.fulfill(process.env.FAKE_V2 ? fakeBodyV2(rt, r) : fakeBody(rt, r.url()));
+        return route.fulfill(process.env.FAKE_V2 ? fakeBodyV2(rt, r, rt === 'script' ? await moduleExports(r, rec) : '') : fakeBody(rt, r.url()));
       }
       const d = fixedDecision(engines.fixed, r.url(), src, ty);
       if (d.action === 'allow') {
@@ -761,6 +810,9 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
       out.fake_log = await ev(() => (window.__atrFakeLog ? window.__atrFakeLog() : null)); // what the page did with the fake objects (lib/stubs.js)
       R.before = await ev(REM_CHECK, WALL_TXT); R.before.names = missingNames(v.rec.exceptions); R.before.exc = v.rec.exceptions.length;
       await shot('stub_pre');
+      // measure only: page callbacks named like on…Ready that a blocked service would have called, and video elements that have a source
+      R.before.cbn = await ev(() => Object.keys(window).filter((k) => /^on[A-Z]\w*(Ready|Loaded|Load|Init)$/.test(k) && typeof window[k] === 'function').slice(0, 10));
+      R.before.vid = await ev(() => { const v = [...document.querySelectorAll('video')]; return { n: v.length, src: v.filter((x) => x.currentSrc).length, ready: v.filter((x) => x.readyState >= 1).length, play: v.filter((x) => !x.paused).length }; });
       // images still waiting for a lazy-loading script (a real address parked in a data attribute, nothing loaded), in the first two screens
       R.before.lazy = await ev(LAZY_CHECK);
       R.before.cx = await ev(CX_CHECK); R.signs_cx = v.rec.blocked.some((b) => /^https?:\/\/[a-z0-9.-]*cxense\.com\//.test(b.url));
