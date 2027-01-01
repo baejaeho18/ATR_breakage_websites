@@ -778,10 +778,10 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
       }
       { // recommendation lists drawn by a service whose script got a fake response (Cxense): list commands still queued and no
         // list slot already filled -> let the service through and reload inside this visit; if nothing was added, also let the
-        // tag manager through (some sites start the list from it) and reload once more. REMEDY_CX=1 turns it on.
+        // tag manager through (some sites start the list from it) and reload once more. On by default; REMEDY_CX=0 turns it off.
         const cx = R.before.cx || {}; const sl = (cx.slots || []).filter((x) => x.how === 'targetElementId');
         R.signs_list = !!R.signs_cx && (cx.cmds || []).some((c) => c.startsWith('CCE.')) && !sl.some((x) => x.found && !x.empty);
-        if (process.env.REMEDY_CX && R.signs_list) {
+        if (process.env.REMEDY_CX !== '0' && R.signs_list) {
           const ids = sl.filter((x) => x.empty).map((x) => x.id);
           const MEAS = (ids) => ({ txt: (document.body ? document.body.innerText : '').length, img: [...document.images].filter((i) => i.naturalWidth > 1).length, empty: ids.filter((id) => { const el = document.getElementById(id); return el && (el.innerText || '').trim().length < 20 && ![...el.querySelectorAll('img')].some((i) => i.naturalWidth > 1); }).length });
           let prev = await ev(MEAS, ids); R.cx_before = prev;
