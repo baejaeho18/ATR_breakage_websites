@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ATR 샘플 사이트: 깨짐·ATS 유형 모음</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body{font:14px/1.5 system-ui,sans-serif;margin:0;background:#f4f5f7;color:#1b1f24}
+  header{background:#1b1f24;color:#fff;padding:14px 20px}
+  header h1{font-size:18px;margin:0}
+  header p{margin:4px 0 0;font-size:12px;opacity:.8}
+  #board{padding:8px 20px;font-size:12px;background:#fff;border-bottom:1px solid #d9dce1}
+  h2.grp{margin:18px 20px 6px;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 20px}
+  .card{background:#fff;border:1px solid #d9dce1;border-radius:8px;padding:10px 12px;position:relative;min-height:170px}
+  .card h3{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+  .badge{font-size:11px;padding:1px 8px;border-radius:10px;background:#adb5bd;color:#fff;white-space:nowrap;height:18px}
+  .badge.ok{background:#2b8a3e}.badge.broken{background:#c92a2a}
+  .meta{font-size:11px;color:#495057;margin:0 0 6px;padding:0;list-style:none}
+  .meta b{display:inline-block;width:34px;color:#868e96;font-weight:600}
+  .meta code{background:#f1f3f5;padding:0 3px;border-radius:3px;font-size:10.5px}
+  .live{border-top:1px dashed #ced4da;padding-top:6px;min-height:34px;font-size:13px}
+  .why{font-size:11px;color:#c92a2a;margin-top:4px}
+  .req{font-size:11px;color:#364fc7;margin-top:4px;border-top:1px dotted #ced4da;padding-top:3px}
+  .adblock-wall{position:fixed;inset:0;background:rgba(0,0,0,.82);color:#fff;z-index:2147483000;display:flex;align-items:center;justify-content:center;font-size:20px;text-align:center}
+  body.overview .adblock-wall{position:absolute;font-size:12px;border-radius:8px}
+  .ph{width:80px;height:40px;background:#dee2e6;display:inline-block}
+  button:disabled{opacity:.4}
+</style>
+<link rel="stylesheet" href="/assets/ads/banner-layout.css">
+<link rel="stylesheet" href="https://cdn.taboola.com/libtrc/static/base.css?sc=e02">
+<link rel="stylesheet" href="https://cdn.taboola.com/libtrc/static/theme.css?sc=e02">
+<link rel="stylesheet" href="https://cdn.taboola.com/libtrc/static/reveal.css?sc=e03">
+<script>
+// ---- page harness: every card registers a check that says whether its own function works
+document.cookie = 'uid=U-7f3a91; path=/';
+var $ = function (id) { return document.getElementById(id); };
+var S = window.S = { items: [], checks: {}, acts: {},
+  card: function (id, m, html) {
+    S.items.push({ id: id, m: m });
+    document.write('<section class="card" id="' + id + '"><h3><span>' + id + ' · ' + m.t + '</span><span class="badge" id="' + id + '-b">확인 중</span></h3>' +
+      '<ul class="meta"><li><b>증상</b>' + m.sym + '</li><li><b>코드</b><code>' + m.code + '</code></li><li><b>연계</b>' + m.dep + '</li><li><b>로드</b>' + m.load + '</li><li><b>전송</b>' + m.send + '</li></ul>' +
+      '<div class="live" id="' + id + '-out">' + (html || '') + '</div><div class="why" id="' + id + '-w"></div><div class="req" id="' + id + '-r"></div></section>');
+  },
+  fill: function (id, html) { var o = $(id + '-out'); o.innerHTML = html; o.setAttribute('data-ok', '1'); },
+  mark: function (id) { $(id + '-out').setAttribute('data-ok', '1'); },
+  blank: function (id) { var o = $(id + '-out'); o.innerHTML = ''; o.removeAttribute('data-ok'); o.setAttribute('data-blank', '1'); },
+  wall: function (id, text) { if ($(id + '-wall')) return; var w = document.createElement('div'); w.className = 'adblock-wall'; w.id = id + '-wall'; w.textContent = text; $(id).appendChild(w); },
+  check: function (id, f) { S.checks[id] = f; },   // f() -> true | string (what is wrong)
+  act: function (id, f) { S.acts[id] = f; },       // a user action the runner performs once (click, submit)
+  report: function () {
+    return S.items.map(function (it) {
+      var r; try { r = S.checks[it.id] ? S.checks[it.id]() : ($(it.id + '-out').getAttribute('data-ok') === '1' ? true : '내용이 그려지지 않음'); } catch (e) { r = '확인 중 예외: ' + e.message; }
+      if (r === true && $(it.id + '-wall')) r = '경고창이 화면을 덮음';
+      return { id: it.id, t: it.m.t, group: it.m.g, state: r === true ? 'ok' : 'broken', why: r === true ? '' : String(r), sym: it.m.sym, code: it.m.code, dep: it.m.dep, load: it.m.load, send: it.m.send };
+    });
+  },
+  paint: function () {
+    var rs = S.report(), bad = 0;
+    rs.forEach(function (r) { var b = $(r.id + '-b'); b.className = 'badge ' + r.state; b.textContent = r.state === 'ok' ? '정상' : '깨짐'; $(r.id + '-w').textContent = r.why; if (r.state !== 'ok') bad++; });
+    $('board').textContent = '칸 ' + rs.length + '개 중 정상 ' + (rs.length - bad) + '개, 깨짐 ' + bad + '개' + (S.cond ? ' · 조건: ' + S.cond : '');
+    return rs;
+  },
+  // the runner calls this with what happened to each card's requests: { a01: { out: 2, fake: 0, block: 0, ids: 1 } }
+  annotate: function (map, cond) {
+    S.cond = cond; document.body.classList.add('overview');
+    S.items.forEach(function (it) { var x = map[it.id]; $(it.id + '-r').textContent = x ? 'ATS 요청: 나감 ' + x.out + ' · 가짜 응답 ' + x.fake + ' · 막힘 ' + x.block + ' · 방문자 ID가 실려 나간 요청 ' + x.ids : 'ATS 요청 없음'; });
+    return S.paint();
+  },
+  runActs: function () { Object.keys(S.acts).forEach(function (k) { try { S.acts[k](); } catch (e) { setTimeout(function () { throw e; }); } }); }
+};
+window.__sampleReport = S.report;
+window.addEventListener('load', function () { setTimeout(S.paint, 1500); setTimeout(S.paint, 4000); });
+</script>
+</head>
+<body>
+<header>
+  <h1>ATR 샘플 사이트</h1>
+  <p>칸 하나가 깨짐·ATS 유형 하나다. 칸마다 증상, 코드 패턴, 페이지 기능과의 연계, 로드 방식, 전송되는 것을 적었고, 아래 점선 밑이 실제로 동작하는 부분이다.</p>
+</header>
+<div id="board">확인 중</div>
+
+<h2 class="grp">A. 추적 서비스의 이름·모양을 직접 쓰는 코드</h2>
+<div class="grid">
+<script>S.card('a01', { g: 'A', t: '없는 이름', sym: '기사 목록이 안 나옴', code: "ga('send','pageview'); renderList()", dep: '같은 스크립트 블록에서 추적 호출 다음 줄이 본문', load: '동기 &lt;script src&gt;', send: '페이지뷰 + 방문자 ID' });</script>
+<script src="https://www.google-analytics.com/analytics.js?sc=a01"></script>
+<script>ga('create', 'UA-1', 'auto'); ga('send', 'pageview'); S.fill('a01', '<ul><li>기사 1</li><li>기사 2</li><li>기사 3</li></ul>');</script>
+
+<script>S.card('a02', { g: 'A', t: '가짜 API 목록에 없는 이름', sym: '날씨 위젯이 안 나옴', code: "SampleMetrika.hit('/'); renderWeather()", dep: '추적 호출 다음 줄이 본문', load: '동기 &lt;script src&gt;', send: '조회 기록 + 방문자 ID' });</script>
+<script src="https://mc.yandex.ru/metrika/tag.js?sc=a02"></script>
+<script>SampleMetrika.hit('/'); S.fill('a02', '서울 맑음 3°C');</script>
+
+<script>S.card('a03', { g: 'A', t: '돌려준 값을 씀', sym: '회원 링크가 안 만들어짐', code: "ga.getAll()[0].get('clientId').slice(0,6)", dep: '추적 서비스가 준 값을 링크 주소에 넣음', load: 'async &lt;script&gt; 뒤 load 이벤트', send: '방문자 ID' });</script>
+<script async src="https://www.google-analytics.com/analytics.js?sc=a03"></script>
+<script>window.addEventListener('load', function () { var id = ga.getAll()[0].get('clientId'); S.fill('a03', '<a href="/member?cid=' + id.slice(0, 6) + '">내 페이지로</a>'); });</script>
+
+<script>S.card('a04', { g: 'A', t: '약속 객체를 기대', sym: '맞춤 인사말이 안 나옴', code: "pianoAnalytics.getVisitorId().then(show)", dep: '추적 서비스의 약속 객체가 풀려야 본문', load: 'async &lt;script&gt; 뒤 load 이벤트', send: '방문자 ID' });</script>
+<script async src="https://tag.aticdn.net/piano-analytics.js?sc=a04"></script>
+<script>window.addEventListener('load', function () { pianoAnalytics.getVisitorId().then(function (v) { S.fill('a04', '다시 오셨네요 (' + String(v).slice(0, 7) + ')'); }); }); S.check('a04', function () { var t = $('a04-out').textContent; return !t ? '내용이 그려지지 않음' : /pa-/.test(t) ? true : '그려졌지만 값이 틀림 (' + t + ')'; });</script>
+
+<script>S.card('a05', { g: 'A', t: '페이지가 이름을 자기 객체로 바꿈', sym: '썸네일이 안 나옴', code: "window.ado={placements:[..]}; … ado.refresh(); showThumbs()", dep: '페이지가 만든 객체에 추적 스크립트가 멤버를 붙여 줘야 함', load: '인라인 선언 + async &lt;script&gt;', send: '광고 자리 + 방문자 ID' });</script>
+<script>window.ado = { placements: ['top', 'side'] };</script>
+<script async src="https://iqs.adocean.pl/files/js/ado.js?sc=a05"></script>
+<script>window.addEventListener('load', function () { ado.refresh('top'); S.fill('a05', '<img src="/img/p1.svg" width="80" height="40"> <img src="/img/p2.svg" width="80" height="40">'); });</script>
+
+<script>S.card('a06', { g: 'A', t: '생성자로 씀', sym: '플레이어가 안 만들어짐', code: "new google.ima.AdsLoader(new google.ima.AdDisplayContainer(el))", dep: '광고 SDK의 클래스를 new로 만든 뒤 플레이어 초기화', load: "document.write로 넣은 동기 스크립트", send: '광고 요청 + 방문자 ID' });</script>
+<script>document.write('<script src="https://imasdk.googleapis.com/js/sdkloader/ima3.js?sc=a06"><\/script>');</script>
+<script>var a06l = new google.ima.AdsLoader(new google.ima.AdDisplayContainer($('a06-out'))); a06l.addEventListener(google.ima.AdsManagerLoadedEvent.Type.ADS_MANAGER_LOADED, function () {}); S.fill('a06', '▶ 플레이어 준비됨');</script>
+
+<script>S.card('g01', { g: 'A', t: '모듈 import', sym: '모듈 전체가 실행 안 됨 (가격표 없음)', code: "import {track} from 'https://cdn.amplitude.com/…esm.js'", dep: '정적 import가 실패하면 그 모듈의 모든 코드가 안 돎', load: '&lt;script type=module&gt;의 import', send: '이벤트 이름' });</script>
+<script type="module">import { track } from 'https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01'; track('view'); S.fill('g01', '기본 9,900원 · 프로 19,900원');</script>
+</div>
+
+<h2 class="grp">B. 추적 서비스가 불러 줘야 다음이 진행되는 코드</h2>
+<div class="grid">
+<script>S.card('b01', { g: 'B', t: '명령 큐 안의 본문', sym: '본문이 안 나옴', code: "googletag.cmd.push(function(){ defineSlot(…); renderArticle() })", dep: '광고 명령 큐에 본문 그리는 코드를 같이 넣음', load: '인라인 큐 + async &lt;script&gt;', send: '광고 요청 + 방문자 ID' }, '<div id="b01-ad"></div>');</script>
+<script>window.googletag = window.googletag || { cmd: [] }; googletag.cmd.push(function () { googletag.defineSlot('/1/a', [300, 250], 'b01-ad').addService(googletag.pubads()); googletag.enableServices(); var d = document.createElement('p'); d.textContent = '본문: 오늘의 주요 소식입니다.'; $('b01-out').appendChild(d); S.mark('b01'); });</script>
+<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js?sc=b01"></script>
+
+<script>S.card('b02', { g: 'B', t: '링크 클릭 콜백', sym: '링크를 눌러도 이동 안 함', code: "e.preventDefault(); ga('send','event',{hitCallback: go})", dep: '클릭 기록이 끝났다는 콜백에서 이동', load: 'async &lt;script&gt;', send: '클릭한 링크' }, '<a href="#" id="b02-a">제휴 사이트로 이동</a> <span id="b02-s"></span>');</script>
+<script async src="https://www.google-analytics.com/analytics.js?sc=b02"></script>
+<script>$('b02-a').addEventListener('click', function (e) { e.preventDefault(); ga('send', 'event', 'outbound', 'click', { hitCallback: function () { $('b02-s').textContent = '→ 이동함'; S.mark('b02'); } }); }); S.act('b02', function () { $('b02-a').click(); });</script>
+
+<script>S.card('b03', { g: 'B', t: '폼 제출 콜백', sym: '제출해도 완료 화면이 안 나옴', code: "gtag('event','sign_up',{event_callback: done})", dep: '전환 기록 콜백에서 제출 완료 처리', load: 'async &lt;script&gt;', send: '전환 이벤트' }, '<form id="b03-f"><input value="a@b.c" size="10"> <button>가입</button></form>');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1&sc=b03"></script>
+<script>$('b03-f').addEventListener('submit', function (e) { e.preventDefault(); gtag('event', 'sign_up', { event_callback: function () { S.fill('b03', '가입이 완료되었습니다'); } }); }); S.act('b03', function () { $('b03-f').querySelector('button').click(); });</script>
+
+<script>S.card('b04', { g: 'B', t: '동의 관리 콜백', sym: '본문이 계속 가려짐', code: "__tcfapi('addEventListener',2,function(d,ok){ if(ok) reveal() })", dep: '동의 상태를 받은 뒤에 본문을 보여 줌', load: 'async &lt;script&gt; + 0.1초 간격 확인', send: '동의 문자열 + 방문자 ID' }, '<div id="b04-c" style="visibility:hidden">동의 뒤에 보이는 본문</div>');</script>
+<script async src="https://secure.quantserve.com/choice/sample/choice.js?sc=b04"></script>
+<script>(function () { var n = 0, t = setInterval(function () { if (++n > 50) return clearInterval(t); if (typeof window.__tcfapi !== 'function') return; clearInterval(t); window.__tcfapi('addEventListener', 2, function (d, ok) { if (ok && d && (d.eventStatus === 'tcloaded' || d.eventStatus === 'useractioncomplete')) { $('b04-c').style.visibility = 'visible'; S.mark('b04'); } }); }, 100); })();</script>
+
+<script>S.card('b05', { g: 'B', t: '스크립트 onload', sym: '갤러리가 안 나옴', code: "s.onload = initGallery; head.appendChild(s)", dep: '광고 스크립트가 다 실린 이벤트에서 기능 시작', load: '코드로 만들어 넣은 &lt;script&gt;', send: '방문자 ID' });</script>
+<script>(function () { var s = document.createElement('script'); s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=b05'; s.onload = function () { S.fill('b05', '<img src="/img/p2.svg" width="80" height="40"> <img src="/img/p3.svg" width="80" height="40">'); }; document.head.appendChild(s); })();</script>
+
+<script>S.card('b06', { g: 'B', t: '광고가 끝나야 영상 재생', sym: '재생 버튼이 계속 꺼져 있음', code: "adsManager.addEventListener('allAdsCompleted', enablePlay)", dep: '광고 SDK가 내는 이벤트에서 재생 버튼을 켬', load: 'async &lt;script&gt; + 이벤트', send: '광고 요청 + 방문자 ID' }, '<button id="b06-p" disabled>▶ 재생</button> <span id="b06-s"></span>');</script>
+<script async src="https://imasdk.googleapis.com/js/sdkloader/ima3.js?sc=b06"></script>
+<script>window.addEventListener('load', function () { var l = new google.ima.AdsLoader(new google.ima.AdDisplayContainer($('b06-out'))); l.addEventListener('adsManagerLoaded', function (e) { var m = e.getAdsManager({}); m.addEventListener('allAdsCompleted', function () { $('b06-p').disabled = false; }); m.init(300, 150, 'normal'); m.start(); }); l.requestAds(new google.ima.AdsRequest()); });
+$('b06-p').addEventListener('click', function () { $('b06-s').textContent = '재생 중'; S.mark('b06'); }); S.act('b06', function () { $('b06-p').click(); });</script>
+
+<script>S.card('b07', { g: 'B', t: '준비 표시를 기다림', sym: '표가 안 나옴', code: "setInterval(()=>{ if(googletag.apiReady) render() },100)", dep: '광고 SDK의 준비 표시가 참이 될 때까지 대기', load: 'async &lt;script&gt; + 타이머', send: '방문자 ID' });</script>
+<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js?sc=b07"></script>
+<script>(function () { var n = 0, t = setInterval(function () { if (++n > 50) return clearInterval(t); if (window.googletag && window.googletag.apiReady === true) { clearInterval(t); S.fill('b07', '<table border="1" cellpadding="3"><tr><td>1위</td><td>A팀</td></tr><tr><td>2위</td><td>B팀</td></tr></table>'); } }, 100); })();</script>
+
+<script>S.card('f03', { g: 'B', t: '연쇄 로드', sym: '후기 목록이 안 나옴', code: "window.onHjReady = renderReviews", dep: '추적 스크립트 A가 다른 호스트의 B를 싣고, B가 페이지 함수를 부름', load: '스크립트가 스크립트를 넣음 (2단)', send: '방문자 ID' });</script>
+<script>window.onHjReady = function () { S.fill('f03', '후기 2건: "좋아요", "빠릅니다"'); };</script>
+<script async src="https://static.hotjar.com/c/hotjar-1.js?sc=f03"></script>
+
+<script>S.card('f04', { g: 'B', t: '프레임이 보내는 메시지', sym: '프레임 아래 내용이 안 나옴', code: "addEventListener('message', e => e.data.sample && show())", dep: '광고 프레임의 postMessage를 받아야 다음 내용', load: '&lt;iframe&gt;', send: '프레임 안에서 수집' }, '<iframe src="https://googleads.g.doubleclick.net/pagead/ads?sc=f04" width="120" height="30" style="border:0"></iframe><div id="f04-c"></div>');</script>
+<script>window.addEventListener('message', function (e) { if (e.data && e.data.sample === 'f04') { $('f04-c').textContent = '프레임 높이 ' + e.data.h + 'px에 맞춰 배치함'; S.mark('f04'); } });</script>
+</div>
+
+<h2 class="grp">C. 차단을 알아채는 코드 (탐지)</h2>
+<div class="grid">
+<script>S.card('c01', { g: 'C', t: '미끼 요소', sym: '경고창이 화면을 덮음', code: "bait.className='adsbox ad-banner'; if(!bait.offsetHeight) wall()", dep: '요소 숨김 규칙이 미끼를 숨겼는지 봄', load: '요청 없음 (인라인)', send: '없음' }, '미끼 요소 검사 대상 본문');</script>
+<script>(function () { var b = document.createElement('div'); b.className = 'adsbox ad-banner textads pub_300x250'; b.style.cssText = 'height:10px;position:absolute;left:-999px'; document.body ? document.body.appendChild(b) : document.documentElement.appendChild(b); S.mark('c01'); setTimeout(function () { if (!b.offsetHeight) S.wall('c01', '광고 차단 프로그램을 꺼 주세요 (미끼 요소)'); }, 800); })();</script>
+
+<script>S.card('c02', { g: 'C', t: '요청 실패', sym: '경고창이 화면을 덮음', code: '&lt;script src=adsbygoogle.js onerror="wall()"&gt;', dep: '광고 스크립트 요청이 실패했는지 봄', load: 'async &lt;script&gt;의 onerror', send: '방문자 ID' }, '요청 실패 검사 대상 본문');</script>
+<script>S.mark('c02');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c02" onerror="S.wall('c02','광고 차단 프로그램을 꺼 주세요 (요청 실패)')"></script>
+
+<script>S.card('c03', { g: 'C', t: '실린 표시 검사', sym: '경고창이 화면을 덮음', code: "if(!window.adsbygoogle || !adsbygoogle.loaded) wall()", dep: '광고 스크립트가 남기는 표시 값이 있는지 봄', load: 'async &lt;script&gt; 뒤 1초', send: '방문자 ID' }, '표시 검사 대상 본문');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c03"></script>
+<script>S.mark('c03'); window.addEventListener('load', function () { setTimeout(function () { if (!window.adsbygoogle || window.adsbygoogle.loaded !== true) S.wall('c03', '광고 차단 프로그램을 꺼 주세요 (표시 검사)'); }, 1000); });</script>
+
+<script>S.card('c04', { g: 'C', t: '직접 받아 본 뒤 화면 비움', sym: '본문이 지워짐 (경고창 없음)', code: "fetch(adUrl).then(r=>r.text()).then(t=>{ if(!/adsbygoogle/.test(t)) wipe() })", dep: '광고 스크립트의 본문 내용을 읽어 봄', load: 'fetch', send: '방문자 ID (요청 자체)' }, '<p>직접 받아 보는 검사 대상 본문</p>');</script>
+<script>S.mark('c04'); fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c04').then(function (r) { return r.text(); }).then(function (t) { if (!/adsbygoogle/.test(t)) S.blank('c04'); }).catch(function () { S.blank('c04'); });</script>
+
+<script>S.card('c05', { g: 'C', t: '광고 자리 크기 검사', sym: '본문이 지워짐 (경고창 없음)', code: "if(document.querySelector('ins.adsbygoogle').clientHeight===0) wipe()", dep: '광고가 실제로 자리를 차지했는지 봄', load: 'async &lt;script&gt; 뒤 2.5초', send: '방문자 ID' }, '<p>광고 자리 검사 대상 본문</p><ins class="adsbygoogle" id="c05-ad"></ins>');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c05"></script>
+<script>S.mark('c05'); (window.adsbygoogle = window.adsbygoogle || []).push({}); setTimeout(function () { var i = $('c05-ad'); if (!i || i.clientHeight === 0) S.blank('c05'); }, 2500);</script>
+</div>
+
+<h2 class="grp">D. 추적 서비스의 응답 내용을 읽는 코드</h2>
+<div class="grid">
+<script>S.card('d01', { g: 'D', t: 'JSON 응답', sym: '추천 상품이 안 나옴', code: "fetch(u).then(r=>r.json()).then(d=>d.items.map(…))", dep: '응답 본문의 목록으로 화면을 그림', load: 'fetch', send: '방문자 ID (요청 자체)' });</script>
+<script>fetch('https://api.cxense.com/public/widget/data?sc=d01').then(function (r) { return r.json(); }).then(function (d) { S.fill('d01', d.items.slice(0, 3).map(function (i) { return '<a href="' + i.url + '">' + i.title + '</a>'; }).join(' · ')); });</script>
+
+<script>S.card('d02', { g: 'D', t: '응답을 문자열로 처리', sym: '알림 줄이 안 나옴', code: "JSON.parse(x.responseText).html.replace('{n}', 3)", dep: '응답의 한 필드를 문자열로 가공', load: 'XMLHttpRequest', send: '방문자 ID (요청 자체)' });</script>
+<script>(function () { var x = new XMLHttpRequest(); x.open('GET', 'https://trc.taboola.com/sample/notify?sc=d02'); x.onload = function () { var data = JSON.parse(x.responseText || '{}').html; S.fill('d02', data.replace('{n}', '3')); }; x.send(); })();</script>
+
+<script>S.card('d03', { g: 'D', t: '픽셀 이미지 onload', sym: '쿠폰 코드가 안 나옴', code: "px.onload = showCoupon; px.src = 'https://www.facebook.com/tr?…'", dep: '추적 픽셀이 실린 이벤트에서 다음 진행', load: 'new Image()', send: '페이지 주소' });</script>
+<script>(function () { var i = new Image(); i.onload = function () { S.fill('d03', '쿠폰 코드: WELCOME10'); }; i.src = 'https://www.facebook.com/tr?id=1&ev=PageView&sc=d03'; })();</script>
+</div>
+
+<h2 class="grp">E. 규칙에 걸리는 필수 파일</h2>
+<div class="grid">
+<script>S.card('e01', { g: 'E', t: '자기 도메인 파일', sym: '배치가 풀리고 메뉴가 안 나옴', code: '&lt;link href="/assets/ads/banner-layout.css"&gt; &lt;script src="/banner_ads/menu.js"&gt;', dep: '사이트 자신의 스타일·스크립트인데 경로가 규칙에 걸림', load: '&lt;link&gt; + 동기 &lt;script&gt;', send: '없음 (자기 서버)' }, '<div id="e01-box"><div>1</div><div>2</div><div>3</div></div><div id="e01-m"></div>');</script>
+<script src="/banner_ads/menu.js"></script>
+<script>if (window.siteMenu) $('e01-m').textContent = '메뉴: ' + window.siteMenu.join(' | '); S.check('e01', function () { if (getComputedStyle($('e01-box')).display !== 'grid') return '스타일이 적용되지 않음'; if (!window.siteMenu) return '메뉴 스크립트가 없음'; return true; });</script>
+
+<script>S.card('e02', { g: 'E', t: '다른 도메인의 스타일시트', sym: '배치가 풀림', code: '&lt;link href="https://cdn.taboola.com/…/base.css"&gt; ×2', dep: '리스트가 통째로 막는 호스트에 사이트의 스타일이 있음', load: '&lt;link&gt;', send: '방문 사실 (요청 자체)' }, '<div id="e02-box"><div>가</div><div>나</div><div>다</div></div>');</script>
+<script>S.check('e02', function () { return getComputedStyle($('e02-box')).display === 'flex' ? true : '스타일이 적용되지 않음'; });</script>
+
+<script>S.card('e03', { g: 'E', t: '스타일과 스크립트가 짝', sym: '스타일이 빠지거나 글자가 안 보임', code: ".reveal{opacity:0} + reveal.js가 .on을 붙임", dep: '스타일이 숨겨 둔 것을 같은 폴더의 스크립트가 나타나게 함', load: '&lt;link&gt; + async &lt;script&gt;', send: '방문자 ID' }, '<div id="e03-box"><span class="reveal">나타나는 제목</span></div>');</script>
+<script async src="https://cdn.taboola.com/libtrc/static/reveal.js?sc=e03"></script>
+<script>S.check('e03', function () { var b = $('e03-box'); if (getComputedStyle(b).getPropertyValue('--e03').trim() !== '1') return '스타일이 적용되지 않음'; if (getComputedStyle(b.querySelector('.reveal')).opacity !== '1') return '글자가 투명한 채로 남음'; return true; });</script>
+
+<script>S.card('e04', { g: 'E', t: '다른 도메인의 이미지', sym: '대표 이미지가 안 나옴', code: '&lt;img src="https://tpc.googlesyndication.com/simgad/…"&gt;', dep: '광고 호스트에 올린 이미지를 본문에 씀', load: '&lt;img&gt;', send: '방문 사실 (요청 자체)' }, '<img id="e04-i" src="https://tpc.googlesyndication.com/simgad/sample.svg?sc=e04" width="120" height="60">');</script>
+<script>S.check('e04', function () { return $('e04-i').naturalWidth > 1 ? true : '이미지가 실리지 않음'; });</script>
+</div>
+
+<h2 class="grp">F. 추적 서비스가 페이지 기능을 대신 실어 줌</h2>
+<div class="grid">
+<script>S.card('f01', { g: 'F', t: '태그 매니저가 싣는 기능', sym: '이미지가 자리 그림으로 남음', code: '&lt;img data-src="/img/p1.svg"&gt; + 태그 매니저가 lazyload.js를 넣음', dep: '이미지 로더를 태그 매니저의 태그로 배포', load: '태그 매니저 → 자기 도메인 스크립트', send: '방문자 ID' }, '<img class="ph" data-src="/img/p1.svg" width="80" height="40"> <img class="ph" data-src="/img/p2.svg" width="80" height="40"> <img class="ph" data-src="/img/p3.svg" width="80" height="40">');</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-X&sc=f01"></script>
+<script>S.check('f01', function () { var im = [].slice.call($('f01-out').querySelectorAll('img')); var n = im.filter(function (i) { return i.naturalWidth > 1; }).length; return n === im.length ? true : '이미지 ' + im.length + '개 중 ' + (im.length - n) + '개가 실리지 않음'; });</script>
+
+<script>S.card('f02', { g: 'F', t: '추천 목록을 추적 서비스가 그림', sym: '추천 기사 목록이 비어 있음', code: "cX.CCE.callQueue.push(['run',{widgetId, targetElementId}])", dep: '목록 내용을 추천(추적) 서비스가 받아 와 그림', load: '인라인 큐 + async &lt;script&gt; + fetch', send: '읽은 페이지 + 방문자 ID' }, '<ul id="f02-list"></ul>');</script>
+<script>var cX = window.cX = window.cX || { callQueue: [] }; cX.CCE = cX.CCE || { callQueue: [] }; cX.CCE.callQueue.push(['run', { widgetId: 'w1', targetElementId: 'f02-list' }]);</script>
+<script async src="https://cdn.cxense.com/cx.js?sc=f02"></script>
+<script>S.check('f02', function () { return $('f02-list').querySelectorAll('a').length >= 3 ? true : '목록이 비어 있음'; });</script>
+</div>
+
+<h2 class="grp">Z. 비교용</h2>
+<div class="grid">
+<script>S.card('z00', { g: 'Z', t: '추적과 무관한 기능', sym: '없음 (항상 정상이어야 함)', code: "renderClock()", dep: '없음', load: '인라인', send: '없음' });</script>
+<script>S.fill('z00', '현재 시각 표시 기능');</script>
+
+<script>S.card('z01', { g: 'Z', t: '깨짐 없는 추적', sym: '없음 (막아도 기능은 그대로)', code: "navigator.sendBeacon(collectUrl, data); new Image().src = pixel", dep: '없음. 보내기만 함', load: 'sendBeacon + 이미지 + 광고 프레임', send: '방문자 ID, 화면 크기, 페이지 주소' }, '기사 본문 <iframe src="https://googleads.g.doubleclick.net/pagead/ads?sc=z01" width="120" height="30" style="border:0"></iframe>');</script>
+<script>S.mark('z01'); try { navigator.sendBeacon('https://www.google-analytics.com/collect?sc=z01&uid=' + (document.cookie.match(/uid=([^;]+)/) || [])[1], 'sr=' + screen.width + 'x' + screen.height); } catch (e) {} new Image().src = 'https://www.facebook.com/tr?id=1&ev=PageView&sc=z01&uid=' + (document.cookie.match(/uid=([^;]+)/) || [])[1];</script>
+</div>
+<p style="padding:16px 20px;font-size:12px;color:#868e96">이 페이지의 모든 추적 스크립트는 흉내 낸 것이고 실제 서비스로 나가는 요청은 없다.</p>
+</body>
+</html>

@@ -324,6 +324,11 @@ const LAZY_CHECK = () => { let n = 0, n2 = 0, n3 = 0, tot = 0; const shared = {}
       if (r.top < innerHeight && ph && !/(^|[\s-])(lazyloaded|loaded|entered)(\s|$)/.test(String(im.className)) && +c.opacity > 0 && c.visibility !== 'hidden') n3++; } if (ex.length < 3) ex.push((park[0] || set[0]).slice(0, 120));
     if (det.length < 12) { const c = getComputedStyle(im); det.push({ cs: cs.slice(0, 160), park: (park[0] || set[0]).slice(0, 160), nw: im.naturalWidth, done: im.complete, cls: String(im.className).slice(0, 60), op: c.opacity, vis: c.visibility, top: Math.round(r.top), w: Math.round(r.width), load: im.getAttribute('loading') }); } }
   return { n, n2, n3, tot, ex, det }; };
+// SAMPLE_SITE=1: the synthetic page in ../sample_site (site name atr-sample.test). Every request that the crawler lets through
+// is answered from the sample's own table instead of the network, so mock trackers run under real tracker host names.
+const SAMPLE = process.env.SAMPLE_SITE ? await import('../sample_site/manifest.mjs') : null;
+const SAMPLE_TALLY = SAMPLE ? (await import('../sample_site/run.mjs')).tally : null;
+const sampleRead = (f) => fs.readFileSync(path.join(HERE, '../sample_site', f));
 const STYLE_ALLOW = {}; const STYLE_JS = {};
 const FIX_ALLOW = process.env.FIX_ALLOW ? JSON.parse(fs.readFileSync(process.env.FIX_ALLOW, 'utf8')) : {};
 // FIX_DENY (reverse tracing): with FIX_ALLOW '*' everything a list matches is let through except these hosts / URL parts
@@ -429,11 +434,21 @@ if(!put()){const o=new MutationObserver(()=>{if(put())o.disconnect();});o.observ
     await cdp.send('Profiler.enable');
     await cdp.send('Profiler.startPreciseCoverage', { callCount: true, detailed: false, allowTriggeredUpdates: false });
   }
+  if (SAMPLE && mode === 'cdp') await ctx.route('**/*', (route) => { const u = route.request().url(); (rec.sample_reqs ||= []).push({ url: u.slice(0, 300), type: route.request().resourceType(), ats: SAMPLE.isAts(u), sc: SAMPLE.scOf(u), outcome: 'out', load: 1 }); const a = SAMPLE.answer(u, sampleRead); return a ? route.fulfill(a) : route.abort(); });
   const late = { on: false, scripts: [] };
   const atsFrames = new Set(); // URLs of iframe documents classified as ATS
   if (mode === 'block' || mode === 'kids' || mode === 'rtf' || mode === 'fixed' || mode === 'shadow' || mode === 'pre' || mode === 'pre0' || mode === 'stub' || mode === 'late' || mode === 'swap' || (mode === 'patch' && !process.env.PATCH_VANILLA)) {
     await ctx.route('**/*', async (route) => {
       const r = route.request();
+      if (SAMPLE) { // record what happens to each request and answer passed ones locally
+        const u = r.url(); const sr = { url: u.slice(0, 300), type: r.resourceType(), ats: SAMPLE.isAts(u), sc: SAMPLE.scOf(u), outcome: 'out', load: (rec.sample_load ||= 0) };
+        if (r.isNavigationRequest() && r.resourceType() === 'document' && u === `https://${site}/`) sr.load = rec.sample_load += 1;
+        (rec.sample_reqs ||= []).push(sr);
+        const ful = route.fulfill.bind(route); const ab = route.abort.bind(route);
+        route.continue = () => { const a = SAMPLE.answer(u, sampleRead); if (!a) { sr.outcome = 'block'; return ab(); } return ful(a); };
+        route.fulfill = (o) => { sr.outcome = 'fake'; return ful(o); };
+        route.abort = (c) => { sr.outcome = 'block'; return ab(c); };
+      }
       let fr = null; try { fr = r.frame(); } catch (e) { fr = null; }
       if (r.isNavigationRequest() && (fr === page.mainFrame() || (!fr && r.resourceType() === 'document' && r.url() === page.url()))) return route.continue();
       if (r.isNavigationRequest() && fr === null && !page.url().startsWith('http')) return route.continue();
@@ -897,6 +912,17 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
       }
     }
     if (opt.targetMap && opt.targetMap[s.site]) out.domlog = await Promise.race([v.page.evaluate(() => window.__atrDom && window.__atrDom()), new Promise((r) => setTimeout(() => r({ timeout: true }), 5000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
+    if (SAMPLE) { // the sample page judges itself: run its user actions, then read every card's verdict and request tally
+      try {
+        await v.page.evaluate(() => window.S && window.S.runActs()); await v.page.waitForTimeout(1500);
+        const last = Math.max(...(v.rec.sample_reqs || []).map((x) => x.load), 0); const reqs = (v.rec.sample_reqs || []).filter((x) => x.load === last);
+        if (opt.shots) { fs.mkdirSync(opt.shots, { recursive: true }); await v.page.screenshot({ path: path.join(opt.shots, `sample_${mode}_screen.png`) }); }
+        const cards = await v.page.evaluate(([m, c]) => window.S.annotate(m, c), [SAMPLE_TALLY(reqs), process.env.SAMPLE_LABEL || mode]);
+        if (opt.shots) await v.page.screenshot({ path: path.join(opt.shots, `sample_${mode}_cards.png`), fullPage: true });
+        const res = { cond: mode, label: process.env.SAMPLE_LABEL || mode, cards, reqs, reloads: last - 1, earlier_out: (v.rec.sample_reqs || []).filter((x) => x.load < last && x.ats && x.outcome === 'out').length, exceptions: v.rec.exceptions.map((e) => (e.text || '').split('\n')[0].slice(0, 200)), remedy_steps: out.remedy ? out.remedy.steps.map((x) => x.what) : [] };
+        fs.mkdirSync(opt.out, { recursive: true }); fs.writeFileSync(path.join(opt.out, `sample_${process.env.SAMPLE_NAME || mode}.json`), JSON.stringify(res, null, 1));
+      } catch (e) { out.sample_err = String(e.message).slice(0, 200); }
+    }
     out.hooks = await collectHooks(v.page);
     // SAVE_SRC=dir (cdp mode): keep the pre-execution inputs for the breakage predictor: the main
     // document's HTML as served and the source of every non-ATS script (deduplicated by hash)

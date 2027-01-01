@@ -1,0 +1,656 @@
+{
+ "cond": "block",
+ "label": "단순 차단",
+ "cards": [
+  {
+   "id": "a01",
+   "t": "없는 이름",
+   "group": "A",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "기사 목록이 안 나옴",
+   "code": "ga('send','pageview'); renderList()",
+   "dep": "같은 스크립트 블록에서 추적 호출 다음 줄이 본문",
+   "load": "동기 &lt;script src&gt;",
+   "send": "페이지뷰 + 방문자 ID"
+  },
+  {
+   "id": "a02",
+   "t": "가짜 API 목록에 없는 이름",
+   "group": "A",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "날씨 위젯이 안 나옴",
+   "code": "SampleMetrika.hit('/'); renderWeather()",
+   "dep": "추적 호출 다음 줄이 본문",
+   "load": "동기 &lt;script src&gt;",
+   "send": "조회 기록 + 방문자 ID"
+  },
+  {
+   "id": "a03",
+   "t": "돌려준 값을 씀",
+   "group": "A",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "회원 링크가 안 만들어짐",
+   "code": "ga.getAll()[0].get('clientId').slice(0,6)",
+   "dep": "추적 서비스가 준 값을 링크 주소에 넣음",
+   "load": "async &lt;script&gt; 뒤 load 이벤트",
+   "send": "방문자 ID"
+  },
+  {
+   "id": "a04",
+   "t": "약속 객체를 기대",
+   "group": "A",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "맞춤 인사말이 안 나옴",
+   "code": "pianoAnalytics.getVisitorId().then(show)",
+   "dep": "추적 서비스의 약속 객체가 풀려야 본문",
+   "load": "async &lt;script&gt; 뒤 load 이벤트",
+   "send": "방문자 ID"
+  },
+  {
+   "id": "a05",
+   "t": "페이지가 이름을 자기 객체로 바꿈",
+   "group": "A",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "썸네일이 안 나옴",
+   "code": "window.ado={placements:[..]}; … ado.refresh(); showThumbs()",
+   "dep": "페이지가 만든 객체에 추적 스크립트가 멤버를 붙여 줘야 함",
+   "load": "인라인 선언 + async &lt;script&gt;",
+   "send": "광고 자리 + 방문자 ID"
+  },
+  {
+   "id": "a06",
+   "t": "생성자로 씀",
+   "group": "A",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "플레이어가 안 만들어짐",
+   "code": "new google.ima.AdsLoader(new google.ima.AdDisplayContainer(el))",
+   "dep": "광고 SDK의 클래스를 new로 만든 뒤 플레이어 초기화",
+   "load": "document.write로 넣은 동기 스크립트",
+   "send": "광고 요청 + 방문자 ID"
+  },
+  {
+   "id": "g01",
+   "t": "모듈 import",
+   "group": "A",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "모듈 전체가 실행 안 됨 (가격표 없음)",
+   "code": "import {track} from 'https://cdn.amplitude.com/…esm.js'",
+   "dep": "정적 import가 실패하면 그 모듈의 모든 코드가 안 돎",
+   "load": "&lt;script type=module&gt;의 import",
+   "send": "이벤트 이름"
+  },
+  {
+   "id": "b01",
+   "t": "명령 큐 안의 본문",
+   "group": "B",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "본문이 안 나옴",
+   "code": "googletag.cmd.push(function(){ defineSlot(…); renderArticle() })",
+   "dep": "광고 명령 큐에 본문 그리는 코드를 같이 넣음",
+   "load": "인라인 큐 + async &lt;script&gt;",
+   "send": "광고 요청 + 방문자 ID"
+  },
+  {
+   "id": "b02",
+   "t": "링크 클릭 콜백",
+   "group": "B",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "링크를 눌러도 이동 안 함",
+   "code": "e.preventDefault(); ga('send','event',{hitCallback: go})",
+   "dep": "클릭 기록이 끝났다는 콜백에서 이동",
+   "load": "async &lt;script&gt;",
+   "send": "클릭한 링크"
+  },
+  {
+   "id": "b03",
+   "t": "폼 제출 콜백",
+   "group": "B",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "제출해도 완료 화면이 안 나옴",
+   "code": "gtag('event','sign_up',{event_callback: done})",
+   "dep": "전환 기록 콜백에서 제출 완료 처리",
+   "load": "async &lt;script&gt;",
+   "send": "전환 이벤트"
+  },
+  {
+   "id": "b04",
+   "t": "동의 관리 콜백",
+   "group": "B",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "본문이 계속 가려짐",
+   "code": "__tcfapi('addEventListener',2,function(d,ok){ if(ok) reveal() })",
+   "dep": "동의 상태를 받은 뒤에 본문을 보여 줌",
+   "load": "async &lt;script&gt; + 0.1초 간격 확인",
+   "send": "동의 문자열 + 방문자 ID"
+  },
+  {
+   "id": "b05",
+   "t": "스크립트 onload",
+   "group": "B",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "갤러리가 안 나옴",
+   "code": "s.onload = initGallery; head.appendChild(s)",
+   "dep": "광고 스크립트가 다 실린 이벤트에서 기능 시작",
+   "load": "코드로 만들어 넣은 &lt;script&gt;",
+   "send": "방문자 ID"
+  },
+  {
+   "id": "b06",
+   "t": "광고가 끝나야 영상 재생",
+   "group": "B",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "재생 버튼이 계속 꺼져 있음",
+   "code": "adsManager.addEventListener('allAdsCompleted', enablePlay)",
+   "dep": "광고 SDK가 내는 이벤트에서 재생 버튼을 켬",
+   "load": "async &lt;script&gt; + 이벤트",
+   "send": "광고 요청 + 방문자 ID"
+  },
+  {
+   "id": "b07",
+   "t": "준비 표시를 기다림",
+   "group": "B",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "표가 안 나옴",
+   "code": "setInterval(()=>{ if(googletag.apiReady) render() },100)",
+   "dep": "광고 SDK의 준비 표시가 참이 될 때까지 대기",
+   "load": "async &lt;script&gt; + 타이머",
+   "send": "방문자 ID"
+  },
+  {
+   "id": "f03",
+   "t": "연쇄 로드",
+   "group": "B",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "후기 목록이 안 나옴",
+   "code": "window.onHjReady = renderReviews",
+   "dep": "추적 스크립트 A가 다른 호스트의 B를 싣고, B가 페이지 함수를 부름",
+   "load": "스크립트가 스크립트를 넣음 (2단)",
+   "send": "방문자 ID"
+  },
+  {
+   "id": "f04",
+   "t": "프레임이 보내는 메시지",
+   "group": "B",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "프레임 아래 내용이 안 나옴",
+   "code": "addEventListener('message', e => e.data.sample && show())",
+   "dep": "광고 프레임의 postMessage를 받아야 다음 내용",
+   "load": "&lt;iframe&gt;",
+   "send": "프레임 안에서 수집"
+  },
+  {
+   "id": "c01",
+   "t": "미끼 요소",
+   "group": "C",
+   "state": "ok",
+   "why": "",
+   "sym": "경고창이 화면을 덮음",
+   "code": "bait.className='adsbox ad-banner'; if(!bait.offsetHeight) wall()",
+   "dep": "요소 숨김 규칙이 미끼를 숨겼는지 봄",
+   "load": "요청 없음 (인라인)",
+   "send": "없음"
+  },
+  {
+   "id": "c02",
+   "t": "요청 실패",
+   "group": "C",
+   "state": "broken",
+   "why": "경고창이 화면을 덮음",
+   "sym": "경고창이 화면을 덮음",
+   "code": "&lt;script src=adsbygoogle.js onerror=\"wall()\"&gt;",
+   "dep": "광고 스크립트 요청이 실패했는지 봄",
+   "load": "async &lt;script&gt;의 onerror",
+   "send": "방문자 ID"
+  },
+  {
+   "id": "c03",
+   "t": "실린 표시 검사",
+   "group": "C",
+   "state": "broken",
+   "why": "경고창이 화면을 덮음",
+   "sym": "경고창이 화면을 덮음",
+   "code": "if(!window.adsbygoogle || !adsbygoogle.loaded) wall()",
+   "dep": "광고 스크립트가 남기는 표시 값이 있는지 봄",
+   "load": "async &lt;script&gt; 뒤 1초",
+   "send": "방문자 ID"
+  },
+  {
+   "id": "c04",
+   "t": "직접 받아 본 뒤 화면 비움",
+   "group": "C",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "본문이 지워짐 (경고창 없음)",
+   "code": "fetch(adUrl).then(r=>r.text()).then(t=>{ if(!/adsbygoogle/.test(t)) wipe() })",
+   "dep": "광고 스크립트의 본문 내용을 읽어 봄",
+   "load": "fetch",
+   "send": "방문자 ID (요청 자체)"
+  },
+  {
+   "id": "c05",
+   "t": "광고 자리 크기 검사",
+   "group": "C",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "본문이 지워짐 (경고창 없음)",
+   "code": "if(document.querySelector('ins.adsbygoogle').clientHeight===0) wipe()",
+   "dep": "광고가 실제로 자리를 차지했는지 봄",
+   "load": "async &lt;script&gt; 뒤 2.5초",
+   "send": "방문자 ID"
+  },
+  {
+   "id": "d01",
+   "t": "JSON 응답",
+   "group": "D",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "추천 상품이 안 나옴",
+   "code": "fetch(u).then(r=>r.json()).then(d=>d.items.map(…))",
+   "dep": "응답 본문의 목록으로 화면을 그림",
+   "load": "fetch",
+   "send": "방문자 ID (요청 자체)"
+  },
+  {
+   "id": "d02",
+   "t": "응답을 문자열로 처리",
+   "group": "D",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "알림 줄이 안 나옴",
+   "code": "JSON.parse(x.responseText).html.replace('{n}', 3)",
+   "dep": "응답의 한 필드를 문자열로 가공",
+   "load": "XMLHttpRequest",
+   "send": "방문자 ID (요청 자체)"
+  },
+  {
+   "id": "d03",
+   "t": "픽셀 이미지 onload",
+   "group": "D",
+   "state": "broken",
+   "why": "내용이 그려지지 않음",
+   "sym": "쿠폰 코드가 안 나옴",
+   "code": "px.onload = showCoupon; px.src = 'https://www.facebook.com/tr?…'",
+   "dep": "추적 픽셀이 실린 이벤트에서 다음 진행",
+   "load": "new Image()",
+   "send": "페이지 주소"
+  },
+  {
+   "id": "e01",
+   "t": "자기 도메인 파일",
+   "group": "E",
+   "state": "broken",
+   "why": "스타일이 적용되지 않음",
+   "sym": "배치가 풀리고 메뉴가 안 나옴",
+   "code": "&lt;link href=\"/assets/ads/banner-layout.css\"&gt; &lt;script src=\"/banner_ads/menu.js\"&gt;",
+   "dep": "사이트 자신의 스타일·스크립트인데 경로가 규칙에 걸림",
+   "load": "&lt;link&gt; + 동기 &lt;script&gt;",
+   "send": "없음 (자기 서버)"
+  },
+  {
+   "id": "e02",
+   "t": "다른 도메인의 스타일시트",
+   "group": "E",
+   "state": "broken",
+   "why": "스타일이 적용되지 않음",
+   "sym": "배치가 풀림",
+   "code": "&lt;link href=\"https://cdn.taboola.com/…/base.css\"&gt; ×2",
+   "dep": "리스트가 통째로 막는 호스트에 사이트의 스타일이 있음",
+   "load": "&lt;link&gt;",
+   "send": "방문 사실 (요청 자체)"
+  },
+  {
+   "id": "e03",
+   "t": "스타일과 스크립트가 짝",
+   "group": "E",
+   "state": "broken",
+   "why": "스타일이 적용되지 않음",
+   "sym": "스타일이 빠지거나 글자가 안 보임",
+   "code": ".reveal{opacity:0} + reveal.js가 .on을 붙임",
+   "dep": "스타일이 숨겨 둔 것을 같은 폴더의 스크립트가 나타나게 함",
+   "load": "&lt;link&gt; + async &lt;script&gt;",
+   "send": "방문자 ID"
+  },
+  {
+   "id": "e04",
+   "t": "다른 도메인의 이미지",
+   "group": "E",
+   "state": "broken",
+   "why": "이미지가 실리지 않음",
+   "sym": "대표 이미지가 안 나옴",
+   "code": "&lt;img src=\"https://tpc.googlesyndication.com/simgad/…\"&gt;",
+   "dep": "광고 호스트에 올린 이미지를 본문에 씀",
+   "load": "&lt;img&gt;",
+   "send": "방문 사실 (요청 자체)"
+  },
+  {
+   "id": "f01",
+   "t": "태그 매니저가 싣는 기능",
+   "group": "F",
+   "state": "broken",
+   "why": "이미지 3개 중 3개가 실리지 않음",
+   "sym": "이미지가 자리 그림으로 남음",
+   "code": "&lt;img data-src=\"/img/p1.svg\"&gt; + 태그 매니저가 lazyload.js를 넣음",
+   "dep": "이미지 로더를 태그 매니저의 태그로 배포",
+   "load": "태그 매니저 → 자기 도메인 스크립트",
+   "send": "방문자 ID"
+  },
+  {
+   "id": "f02",
+   "t": "추천 목록을 추적 서비스가 그림",
+   "group": "F",
+   "state": "broken",
+   "why": "목록이 비어 있음",
+   "sym": "추천 기사 목록이 비어 있음",
+   "code": "cX.CCE.callQueue.push(['run',{widgetId, targetElementId}])",
+   "dep": "목록 내용을 추천(추적) 서비스가 받아 와 그림",
+   "load": "인라인 큐 + async &lt;script&gt; + fetch",
+   "send": "읽은 페이지 + 방문자 ID"
+  },
+  {
+   "id": "z00",
+   "t": "추적과 무관한 기능",
+   "group": "Z",
+   "state": "ok",
+   "why": "",
+   "sym": "없음 (항상 정상이어야 함)",
+   "code": "renderClock()",
+   "dep": "없음",
+   "load": "인라인",
+   "send": "없음"
+  },
+  {
+   "id": "z01",
+   "t": "깨짐 없는 추적",
+   "group": "Z",
+   "state": "ok",
+   "why": "",
+   "sym": "없음 (막아도 기능은 그대로)",
+   "code": "navigator.sendBeacon(collectUrl, data); new Image().src = pixel",
+   "dep": "없음. 보내기만 함",
+   "load": "sendBeacon + 이미지 + 광고 프레임",
+   "send": "방문자 ID, 화면 크기, 페이지 주소"
+  }
+ ],
+ "reqs": [
+  {
+   "url": "https://atr-sample.test/",
+   "type": "document",
+   "ats": false,
+   "sc": null,
+   "outcome": "out"
+  },
+  {
+   "url": "https://atr-sample.test/assets/ads/banner-layout.css",
+   "type": "stylesheet",
+   "ats": true,
+   "sc": "e01",
+   "outcome": "block"
+  },
+  {
+   "url": "https://cdn.taboola.com/libtrc/static/base.css?sc=e02",
+   "type": "stylesheet",
+   "ats": true,
+   "sc": "e02",
+   "outcome": "block"
+  },
+  {
+   "url": "https://cdn.taboola.com/libtrc/static/theme.css?sc=e02",
+   "type": "stylesheet",
+   "ats": true,
+   "sc": "e02",
+   "outcome": "block"
+  },
+  {
+   "url": "https://cdn.taboola.com/libtrc/static/reveal.css?sc=e03",
+   "type": "stylesheet",
+   "ats": true,
+   "sc": "e03",
+   "outcome": "block"
+  },
+  {
+   "url": "https://www.google-analytics.com/analytics.js?sc=a01",
+   "type": "script",
+   "ats": true,
+   "sc": "a01",
+   "outcome": "block"
+  },
+  {
+   "url": "https://mc.yandex.ru/metrika/tag.js?sc=a02",
+   "type": "script",
+   "ats": true,
+   "sc": "a02",
+   "outcome": "block"
+  },
+  {
+   "url": "https://atr-sample.test/banner_ads/menu.js",
+   "type": "script",
+   "ats": true,
+   "sc": "e01",
+   "outcome": "block"
+  },
+  {
+   "url": "https://www.google-analytics.com/analytics.js?sc=a03",
+   "type": "script",
+   "ats": true,
+   "sc": "a03",
+   "outcome": "block"
+  },
+  {
+   "url": "https://tag.aticdn.net/piano-analytics.js?sc=a04",
+   "type": "script",
+   "ats": true,
+   "sc": "a04",
+   "outcome": "block"
+  },
+  {
+   "url": "https://iqs.adocean.pl/files/js/ado.js?sc=a05",
+   "type": "script",
+   "ats": true,
+   "sc": "a05",
+   "outcome": "block"
+  },
+  {
+   "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js?sc=b01",
+   "type": "script",
+   "ats": true,
+   "sc": "b01",
+   "outcome": "block"
+  },
+  {
+   "url": "https://www.google-analytics.com/analytics.js?sc=b02",
+   "type": "script",
+   "ats": true,
+   "sc": "b02",
+   "outcome": "block"
+  },
+  {
+   "url": "https://www.googletagmanager.com/gtag/js?id=G-1&sc=b03",
+   "type": "script",
+   "ats": true,
+   "sc": "b03",
+   "outcome": "block"
+  },
+  {
+   "url": "https://secure.quantserve.com/choice/sample/choice.js?sc=b04",
+   "type": "script",
+   "ats": true,
+   "sc": "b04",
+   "outcome": "block"
+  },
+  {
+   "url": "https://imasdk.googleapis.com/js/sdkloader/ima3.js?sc=b06",
+   "type": "script",
+   "ats": true,
+   "sc": "b06",
+   "outcome": "block"
+  },
+  {
+   "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js?sc=b07",
+   "type": "script",
+   "ats": true,
+   "sc": "b07",
+   "outcome": "block"
+  },
+  {
+   "url": "https://static.hotjar.com/c/hotjar-1.js?sc=f03",
+   "type": "script",
+   "ats": true,
+   "sc": "f03",
+   "outcome": "block"
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c02",
+   "type": "script",
+   "ats": true,
+   "sc": "c02",
+   "outcome": "block"
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c03",
+   "type": "script",
+   "ats": true,
+   "sc": "c03",
+   "outcome": "block"
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c05",
+   "type": "script",
+   "ats": true,
+   "sc": "c05",
+   "outcome": "block"
+  },
+  {
+   "url": "https://cdn.taboola.com/libtrc/static/reveal.js?sc=e03",
+   "type": "script",
+   "ats": true,
+   "sc": "e03",
+   "outcome": "block"
+  },
+  {
+   "url": "https://www.googletagmanager.com/gtm.js?id=GTM-X&sc=f01",
+   "type": "script",
+   "ats": true,
+   "sc": "f01",
+   "outcome": "block"
+  },
+  {
+   "url": "https://cdn.cxense.com/cx.js?sc=f02",
+   "type": "script",
+   "ats": true,
+   "sc": "f02",
+   "outcome": "block"
+  },
+  {
+   "url": "https://imasdk.googleapis.com/js/sdkloader/ima3.js?sc=a06",
+   "type": "script",
+   "ats": true,
+   "sc": "a06",
+   "outcome": "block"
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=b05",
+   "type": "script",
+   "ats": true,
+   "sc": "b05",
+   "outcome": "block"
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/pagead/ads?sc=f04",
+   "type": "document",
+   "ats": true,
+   "sc": "f04",
+   "outcome": "block"
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c04",
+   "type": "fetch",
+   "ats": true,
+   "sc": "c04",
+   "outcome": "block"
+  },
+  {
+   "url": "https://api.cxense.com/public/widget/data?sc=d01",
+   "type": "fetch",
+   "ats": true,
+   "sc": "d01",
+   "outcome": "block"
+  },
+  {
+   "url": "https://trc.taboola.com/sample/notify?sc=d02",
+   "type": "xhr",
+   "ats": true,
+   "sc": "d02",
+   "outcome": "block"
+  },
+  {
+   "url": "https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01",
+   "type": "script",
+   "ats": true,
+   "sc": "g01",
+   "outcome": "block"
+  },
+  {
+   "url": "https://www.facebook.com/tr?id=1&ev=PageView&sc=d03",
+   "type": "image",
+   "ats": true,
+   "sc": "d03",
+   "outcome": "block"
+  },
+  {
+   "url": "https://tpc.googlesyndication.com/simgad/sample.svg?sc=e04",
+   "type": "image",
+   "ats": true,
+   "sc": "e04",
+   "outcome": "block"
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/pagead/ads?sc=z01",
+   "type": "document",
+   "ats": true,
+   "sc": "z01",
+   "outcome": "block"
+  },
+  {
+   "url": "https://www.facebook.com/tr?id=1&ev=PageView&sc=z01&uid=U-7f3a91",
+   "type": "image",
+   "ats": true,
+   "sc": "z01",
+   "outcome": "block"
+  },
+  {
+   "url": "https://www.google-analytics.com/collect?sc=z01&uid=U-7f3a91",
+   "type": "ping",
+   "ats": true,
+   "sc": "z01",
+   "outcome": "block"
+  }
+ ],
+ "exceptions": [
+  "ga is not defined",
+  "SampleMetrika is not defined",
+  "google is not defined",
+  "Failed to fetch",
+  "ga is not defined",
+  "pianoAnalytics is not defined",
+  "ado.refresh is not a function",
+  "google is not defined",
+  "ga is not defined",
+  "gtag is not defined"
+ ]
+}
