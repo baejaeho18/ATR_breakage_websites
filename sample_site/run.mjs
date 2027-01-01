@@ -19,7 +19,7 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const OUT = arg('--out', path.join(HERE, 'out'));
 const CONDS = arg('--conds', 'open,block,fake').split(',').filter(Boolean);
 const EXTRA = process.argv.map((a, i) => (a === '--extra' ? process.argv[i + 1] : null)).filter(Boolean);
-const LABEL = { open: '차단 없음', block: '단순 차단', fake: '가짜 응답만', stage12: '1·2단계', remedy: '1·2단계 + 처치' };
+const LABEL = { open: '차단 없음', block: '단순 차단', fake: '가짜 응답만', stage2: '2단계만 (가짜 응답)', stage12: '1·2단계', remedy: '1·2단계 + 처치' };
 
 const EMPTY = (type) => (type === 'script' ? { status: 200, contentType: 'application/javascript', body: '' }
   : type === 'stylesheet' ? { status: 200, contentType: 'text/css', body: '' }
