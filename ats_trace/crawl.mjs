@@ -771,8 +771,8 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
         const fill = new Set(); for (const e of fl.errs) { const m = /([A-Za-z_$][\w$]*)\.([A-Za-z_$][\w$]*) is not a function/.exec(e.msg || ''); if (m && rp.has(m[1])) fill.add(m[1]); }
         R.signs.fake_fill = [...fill];
       }
-      let cur = R.before;
-      if (process.env.REMEDY_FAKEFIX && process.env.REMEDY_FAKEFIX !== '0' && (R.signs.fake_then || R.signs.fake_fill.length)) {
+      let cur = R.before; const SEQ = !!process.env.REMEDY_SEQ; // REMEDY_SEQ=1: the older behaviour, one reload per remedy
+      if (SEQ && process.env.REMEDY_FAKEFIX && process.env.REMEDY_FAKEFIX !== '0' && (R.signs.fake_then || R.signs.fake_fill.length)) {
         // repair the fake and reload once, still inside this visit (no user input has happened yet)
         const t1 = Date.now(); const nb = v.rec.blocked.length; const fix = { then: R.signs.fake_then, fill: R.signs.fake_fill };
         await ev((f) => { sessionStorage.setItem('__atr_fakefix', JSON.stringify(f)); return true; }, fix);
@@ -783,7 +783,7 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
         R.steps.push({ what: 'fakefix+reload', fix, err, ms: Date.now() - t1, after: cur, faked_after: v.rec.blocked.length - nb, fake_log: fl2 });
         await shot('stub_fix');
       }
-      if (process.env.REMEDY_STYLE !== '0' && R.signs.css) {
+      if (SEQ && process.env.REMEDY_STYLE !== '0' && R.signs.css) {
         // most of the page's stylesheets got a fake response: let the stylesheets, images and fonts of the hosts that serve
         // two or more of them through (scripts stay faked) and reload once inside this visit. If text in the first screen is
         // then invisible (styles that wait for a script), also let that host's scripts in the stylesheets' directory through
@@ -809,7 +809,7 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
           if (process.env.REMEDY_STYLE === '1step' || !Object.keys(dirs).length || !(m.hidden_txt >= 20)) break;
         }
       }
-      if (process.env.REMEDY_GTM && R.signs_gtm && R.before.lazy && R.before.lazy[process.env.REMEDY_GTM_V3 ? 'n3' : 'n'] >= +process.env.REMEDY_GTM) {
+      if (SEQ && process.env.REMEDY_GTM && R.signs_gtm && R.before.lazy && R.before.lazy[process.env.REMEDY_GTM_V3 ? 'n3' : 'n'] >= +process.env.REMEDY_GTM) {
         // the tag manager got a fake response and images are still waiting for a loader: let the tag manager itself through
         // (what it then requests is still matched against the lists), drop its fake names, reload once inside this visit
         const t1 = Date.now(); const nb = v.rec.blocked.length; const na = (v.rec.fix_allowed || []).length;
@@ -828,7 +828,7 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
         // tag manager through (some sites start the list from it) and reload once more. On by default; REMEDY_CX=0 turns it off.
         const cx = R.before.cx || {}; const sl = (cx.slots || []).filter((x) => x.how === 'targetElementId');
         R.signs_list = !!R.signs_cx && (cx.cmds || []).some((c) => c.startsWith('CCE.')) && !sl.some((x) => x.found && !x.empty);
-        if (process.env.REMEDY_CX !== '0' && R.signs_list) {
+        if (SEQ && process.env.REMEDY_CX !== '0' && R.signs_list) {
           const ids = sl.filter((x) => x.empty).map((x) => x.id);
           const MEAS = (ids) => ({ txt: (document.body ? document.body.innerText : '').length, img: [...document.images].filter((i) => i.naturalWidth > 1).length, empty: ids.filter((id) => { const el = document.getElementById(id); return el && (el.innerText || '').trim().length < 20 && ![...el.querySelectorAll('img')].some((i) => i.naturalWidth > 1); }).length });
           let prev = await ev(MEAS, ids); R.cx_before = prev;
@@ -853,7 +853,65 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
           }
         }
       }
-      if (process.env.REMEDY_NAMES && cur.names && cur.names.length) { // off by default: 0 gain / 2 harm on 774 non-broken sites
+      if (!SEQ) {
+        // All remedies whose signal fired are applied together and the page is reloaded once. A second reload happens only
+        // when a remedy has a second step left (style: scripts in the stylesheets' directory; list: the tag manager; names:
+        // new missing names). A list service that filled nothing is blocked again after the last reload, so no later reload
+        // can wipe what an earlier remedy restored.
+        const on = (k) => process.env[k] && process.env[k] !== '0';
+        const P = { fake: on('REMEDY_FAKEFIX') && (R.signs.fake_then || R.signs.fake_fill.length > 0), style: process.env.REMEDY_STYLE !== '0' && !!R.signs.css, list: process.env.REMEDY_CX !== '0' && !!R.signs_list,
+          names: on('REMEDY_NAMES') && !!(R.before.names && R.before.names.length), gtm: on('REMEDY_GTM') && !!R.signs_gtm && !!R.before.lazy && R.before.lazy[process.env.REMEDY_GTM_V3 ? 'n3' : 'n'] >= +process.env.REMEDY_GTM };
+        if (Object.values(P).some(Boolean)) {
+          const hc = {}; const hp = {};
+          for (const b of v.rec.blocked) if (b.type === 'stylesheet') { try { const u = new URL(b.url); hc[u.hostname] = (hc[u.hostname] || 0) + 1; (hp[u.hostname] ||= []).push(u.pathname.split('/').slice(0, -1)); } catch (e) { /* ignore */ } }
+          const hosts = Object.keys(hc).filter((h) => hc[h] >= 2);
+          const dirs = {}; for (const h of hosts) { const a = hp[h]; let k = 0; while (a.every((x) => x.length > k && x[k] === a[0][k])) k++; const px = a[0].slice(0, k).join('/') + '/'; if (px.replace(/\//g, '').length >= 3) dirs[h] = px; }
+          const sl = ((R.before.cx || {}).slots || []).filter((x) => x.how === 'targetElementId'); const ids = sl.filter((x) => x.empty).map((x) => x.id);
+          const M = (ids) => { let hid = 0; const vh = innerHeight; for (const el of document.querySelectorAll('h1,h2,h3,h4,p,a,button,li,span,div')) { let own = 0; for (const n of el.childNodes) if (n.nodeType === 3) own += n.nodeValue.trim().length; if (own < 3) continue; const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > vh) continue; try { if (el.checkVisibility() && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) hid += own; } catch (e) { /* ignore */ } }
+            return { txt: (document.body ? document.body.innerText : '').length, img: [...document.images].filter((i) => i.naturalWidth > 1).length, hidden_txt: hid, empty: ids.filter((id) => { const el = document.getElementById(id); return el && (el.innerText || '').trim().length < 20 && ![...el.querySelectorAll('img')].some((i) => i.naturalWidth > 1); }).length }; };
+          let prev = await ev(M, ids); R.one_before = prev; R.one_plan = P; R.style_hosts = hosts; R.style_dirs = dirs;
+          const CX_H = ['cdn.cxense.com', 'scdn.cxense.com', 'api.cxense.com']; const GTM_H = 'www.googletagmanager.com'; const DROP = ['google_tag_manager', 'google_tag_data', 'dataLayer', 'gtag'];
+          let names = P.names ? [...R.before.names] : []; let listGtm = false;
+          for (let round = 1; round <= 2; round++) {
+            const t1 = Date.now(); const nb = v.rec.blocked.length; const na = (v.rec.fix_allowed || []).length; const parts = [];
+            if (round === 1) {
+              if (P.fake) { await ev((f) => { sessionStorage.setItem('__atr_fakefix', JSON.stringify(f)); return true; }, { then: R.signs.fake_then, fill: R.signs.fake_fill }); parts.push('fake'); }
+              if (P.style) { STYLE_ALLOW[s.site] = hosts; parts.push('style'); }
+              if (P.list) { (FIX_ALLOW[s.site] ||= []).push(...CX_H); parts.push('list'); }
+              if (P.gtm) { (FIX_ALLOW[s.site] ||= []).push(GTM_H); parts.push('gtm'); }
+              if (P.list || P.gtm) await ev((d) => { sessionStorage.setItem('__atr_drop', JSON.stringify(d)); return true; }, DROP);
+            } else {
+              if (P.style && !R.style_fixed) { STYLE_JS[s.site] = dirs; parts.push('style-script'); }
+              if (P.list && !R.cx_fixed) { (FIX_ALLOW[s.site] ||= []).push(GTM_H); listGtm = true; parts.push('list-gtm'); }
+            }
+            if (names.length) { await ev((n) => { sessionStorage.setItem('__atr_names', JSON.stringify(n)); return true; }, names); parts.push('names'); }
+            let err = null; try { await v.page.reload({ waitUntil: 'load', timeout: 30000 }); } catch (e) { err = String(e.message).split('\n')[0].slice(0, 150); }
+            await v.page.waitForTimeout(opt.settle);
+            cur = await ev(REM_CHECK, WALL_TXT); cur.names = missingNames(v.rec.exceptions, t1); cur.exc = v.rec.exceptions.filter((e) => e.t >= t1).length; cur.lazy = await ev(LAZY_CHECK);
+            const m = await ev(M, ids); const after = v.rec.blocked.slice(nb); const pas = (v.rec.fix_allowed || []).slice(na).filter((x) => x.why !== 'fp');
+            const verdict = {};
+            if (P.style) { const fcss = after.filter((b) => b.type === 'stylesheet').length; const ns = pas.filter((x) => x.why === 'style' && x.type === 'stylesheet').length; verdict.style = fcss < 2 && ns >= 2 && m.hidden_txt < 20; if (verdict.style && !R.style_fixed) R.style_fixed = round === 1 ? 'style-pass+reload' : 'style+script-pass+reload'; }
+            if (P.list) { verdict.list = (m.txt - prev.txt >= 300) || (m.img - prev.img >= 4) || (prev.empty > 0 && m.empty < prev.empty); if (verdict.list && !R.cx_fixed) R.cx_fixed = listGtm ? 'list+gtm-pass+reload' : 'list-pass+reload'; }
+            if (P.fake) { const fl2 = await ev(() => (window.__atrFakeLog ? window.__atrFakeLog() : null)); verdict.fake = !(fl2 && fl2.errs || []).some((e) => / is not a function/.test(e.msg || '') && R.signs.fake_fill.some((g) => (e.msg || '').includes(g + '.'))); }
+            if (P.gtm) verdict.gtm = !!cur.lazy && cur.lazy[process.env.REMEDY_GTM_V3 ? 'n3' : 'n'] < R.before.lazy[process.env.REMEDY_GTM_V3 ? 'n3' : 'n'];
+            R.steps.push({ what: 'one-reload r' + round, parts, err, ms: Date.now() - t1, after: cur, m, verdict, faked_after: after.length, passed_n: pas.reduce((o, x) => { o[x.type] = (o[x.type] || 0) + 1; return o; }, {}), passed: pas.map((x) => x.type + ' ' + x.url.slice(0, 120)).slice(0, 60) });
+            await shot('stub_one' + round);
+            prev = { ...m, txt: Math.max(prev.txt, m.txt), img: Math.max(prev.img, m.img) };
+            const newNames = on('REMEDY_NAMES') ? (cur.names || []).filter((n) => !names.includes(n)) : [];
+            const need2 = round === 1 && ((P.style && !R.style_fixed && Object.keys(dirs).length && m.hidden_txt >= 20) || (P.list && !R.cx_fixed) || newNames.length > 0);
+            names = [...names, ...newNames];
+            if (!need2) break;
+          }
+          if (P.list && !R.cx_fixed) { // the list service filled nothing: block it again (no reload)
+            const t1 = Date.now(); const nb = v.rec.blocked.length; const na = (v.rec.fix_allowed || []).length;
+            FIX_ALLOW[s.site] = (FIX_ALLOW[s.site] || []).filter((h) => !CX_H.includes(h) && !(h === GTM_H && !P.gtm));
+            if (!P.gtm) await ev(() => { sessionStorage.removeItem('__atr_drop'); return true; });
+            await v.page.waitForTimeout(5000);
+            R.steps.push({ what: 'reblock', ms: Date.now() - t1, faked_after: v.rec.blocked.length - nb, passed: (v.rec.fix_allowed || []).slice(na).filter((x) => x.why !== 'fp').map((x) => x.url.slice(0, 120)) });
+          }
+        }
+      }
+      if (SEQ && process.env.REMEDY_NAMES && cur.names && cur.names.length) { // off by default: 0 gain / 2 harm on 774 non-broken sites
         // define the missing names and reload once (no user input has happened yet)
         const t1 = Date.now(); const nb = v.rec.blocked.length;
         await ev((n) => { sessionStorage.setItem('__atr_names', JSON.stringify(n)); return true; }, cur.names);
