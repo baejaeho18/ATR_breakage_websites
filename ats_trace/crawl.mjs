@@ -324,6 +324,7 @@ const LAZY_CHECK = () => { let n = 0, n2 = 0, n3 = 0, tot = 0; const shared = {}
       if (r.top < innerHeight && ph && !/(^|[\s-])(lazyloaded|loaded|entered)(\s|$)/.test(String(im.className)) && +c.opacity > 0 && c.visibility !== 'hidden') n3++; } if (ex.length < 3) ex.push((park[0] || set[0]).slice(0, 120));
     if (det.length < 12) { const c = getComputedStyle(im); det.push({ cs: cs.slice(0, 160), park: (park[0] || set[0]).slice(0, 160), nw: im.naturalWidth, done: im.complete, cls: String(im.className).slice(0, 60), op: c.opacity, vis: c.visibility, top: Math.round(r.top), w: Math.round(r.width), load: im.getAttribute('loading') }); } }
   return { n, n2, n3, tot, ex, det }; };
+const STYLE_ALLOW = {};
 const FIX_ALLOW = process.env.FIX_ALLOW ? JSON.parse(fs.readFileSync(process.env.FIX_ALLOW, 'utf8')) : {};
 // FIX_DENY (reverse tracing): with FIX_ALLOW '*' everything a list matches is let through except these hosts / URL parts
 const FIX_DENY = process.env.FIX_DENY ? JSON.parse(fs.readFileSync(process.env.FIX_DENY, 'utf8')) : {};
@@ -466,6 +467,9 @@ if(!put()){const o=new MutationObserver(()=>{if(put())o.disconnect();});o.observ
         if (c && r.resourceType() === 'document') atsFrames.add(r.url());
         if (!c) return route.continue();
         // FIX_ALLOW (2026-12-28): rule-table correction; a site's own essential files that a list rule matches are let through
+        // STYLE_ALLOW (in-visit remedy): stylesheets, images and fonts of a host the page takes most of its stylesheets from are
+        // let through without the Referer header; that host's scripts, frames and data requests keep getting fake responses
+        if (STYLE_ALLOW[site] && /^(stylesheet|image|font)$/.test(r.resourceType())) { let hh = ''; try { hh = new URL(r.url()).hostname; } catch (e) { /* ignore */ } if (STYLE_ALLOW[site].includes(hh)) { (rec.fix_allowed ||= []).length < 500 && rec.fix_allowed.push({ url: r.url().slice(0, 300), type: r.resourceType(), why: 'style' }); const hd = { ...r.headers() }; delete hd.referer; return route.continue({ headers: hd }); } }
         if (FIX_ALLOW[site]) { let hh = ''; try { hh = new URL(r.url()).hostname; } catch (e) { /* ignore */ } const dn = FIX_DENY[site] || []; if (FIX_ALLOW[site].some((a) => a === '*' || hh === a || hh.endsWith('.' + a)) && !dn.some((a) => (a.includes('/') ? r.url().includes(a) : hh === a || hh.endsWith('.' + a)))) { (rec.fix_allowed ||= []).length < 500 && rec.fix_allowed.push({ url: r.url().slice(0, 300), type: r.resourceType() }); return route.continue(); } }
         // FP_STATIC (2026-12-28): files served from the site's own registrable domain are let through (the request
         // reaches only the site the user is visiting); its fetch/XHR/beacons are still faked
@@ -761,6 +765,24 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
         const fl2 = await ev(() => (window.__atrFakeLog ? window.__atrFakeLog() : null));
         R.steps.push({ what: 'fakefix+reload', fix, err, ms: Date.now() - t1, after: cur, faked_after: v.rec.blocked.length - nb, fake_log: fl2 });
         await shot('stub_fix');
+      }
+      if (process.env.REMEDY_STYLE !== '0' && R.signs.css) {
+        // most of the page's stylesheets got a fake response: let the stylesheets, images and fonts of the hosts that serve
+        // two or more of them through (scripts stay faked) and reload once inside this visit. REMEDY_STYLE_CTL: reload only.
+        const t1 = Date.now(); const nb = v.rec.blocked.length; const na = (v.rec.fix_allowed || []).length;
+        const hc = {}; for (const b of v.rec.blocked) if (b.type === 'stylesheet') { try { const h = new URL(b.url).hostname; hc[h] = (hc[h] || 0) + 1; } catch (e) { /* ignore */ } }
+        const hosts = Object.keys(hc).filter((h) => hc[h] >= 2);
+        const SM = () => ({ txt: (document.body ? document.body.innerText : '').length, img: [...document.images].filter((i) => i.naturalWidth > 1).length, sheets: [...document.styleSheets].filter((x) => { try { return x.cssRules.length > 0; } catch (e) { return true; } }).length, h: document.documentElement.scrollHeight });
+        R.style_before = await ev(SM); R.style_hosts = hosts;
+        if (!process.env.REMEDY_STYLE_CTL) STYLE_ALLOW[s.site] = hosts;
+        let err = null; try { await v.page.reload({ waitUntil: 'load', timeout: 30000 }); } catch (e) { err = String(e.message).split('\n')[0].slice(0, 150); }
+        await v.page.waitForTimeout(opt.settle);
+        cur = await ev(REM_CHECK, WALL_TXT); cur.names = missingNames(v.rec.exceptions, t1); cur.exc = v.rec.exceptions.filter((e) => e.t >= t1).length;
+        const m = await ev(SM); const after = v.rec.blocked.slice(nb); const pas = (v.rec.fix_allowed || []).slice(na).filter((x) => x.why === 'style');
+        const fcss = after.filter((b) => b.type === 'stylesheet').length;
+        R.style_fixed = !process.env.REMEDY_STYLE_CTL && fcss < 2 && m.sheets > R.style_before.sheets;
+        R.steps.push({ what: process.env.REMEDY_STYLE_CTL ? 'reload-only' : 'style-pass+reload', err, ms: Date.now() - t1, after: cur, m, faked_after: after.length, faked_css_after: fcss, faked_hosts_after: after.filter((b) => hosts.some((h) => b.url.includes('//' + h + '/'))).reduce((o, b) => { o[b.type] = (o[b.type] || 0) + 1; return o; }, {}), passed_n: pas.reduce((o, x) => { o[x.type] = (o[x.type] || 0) + 1; return o; }, {}), passed: pas.map((x) => x.url.slice(0, 120)).slice(0, 40) });
+        await shot('stub_css');
       }
       if (process.env.REMEDY_GTM && R.signs_gtm && R.before.lazy && R.before.lazy[process.env.REMEDY_GTM_V3 ? 'n3' : 'n'] >= +process.env.REMEDY_GTM) {
         // the tag manager got a fake response and images are still waiting for a loader: let the tag manager itself through
