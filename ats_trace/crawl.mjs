@@ -34,6 +34,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { PAGE_STATE } from './lib/pagestate.mjs';
 import { WALL_TXT, REM_CHECK, REM_WALL, missingNames } from './lib/remedy.mjs';
+import { buildPatchInput } from './lib/patch_input.mjs';
 import { ATS_GLOBALS } from './lib/ats_globals.mjs';
 import { loadBlockingEngine, classifyUrl, loadFixedEngine, fixedDecision, loadFixTargetEngine, fixTarget, loadCosmeticEngine, etld1 } from './lib/classify.mjs';
 import { extractFeaturesFromDOM, DOMMonitor } from '@ghostery/adblocker-content';
@@ -475,7 +476,7 @@ if(!put()){const o=new MutationObserver(()=>{if(put())o.disconnect();});o.observ
   cdp.on('Network.responseReceived', (e) => rec.net.push({ ev: 'resp', id: e.requestId, ts: T(e.timestamp), status: e.response.status, mime: e.response.mimeType, cached: e.response.fromDiskCache || undefined }));
   cdp.on('Network.loadingFinished', (e) => rec.net.push({ ev: 'done', id: e.requestId, ts: T(e.timestamp), bytes: e.encodedDataLength }));
   cdp.on('Network.loadingFailed', (e) => rec.net.push({ ev: 'fail', id: e.requestId, ts: T(e.timestamp), error: e.errorText, blocked: e.blockedReason }));
-  cdp.on('Debugger.scriptParsed', (e) => rec.scripts.push({ id: e.scriptId, url: e.url.slice(0, 500), hash: e.hash, len: e.length, ctx: e.executionContextId, module: e.isModule || undefined, src_url: e.hasSourceURL || undefined, lines: e.endLine, made_by: e.stackTrace ? stackUrls(e.stackTrace) : undefined, embedder: e.embedderName ? e.embedderName.slice(0, 300) : undefined, t: Date.now() }));
+  cdp.on('Debugger.scriptParsed', (e) => rec.scripts.push({ id: e.scriptId, url: e.url.slice(0, 500), hash: e.hash, len: e.length, ctx: e.executionContextId, module: e.isModule || undefined, sl: e.startLine || undefined, src_url: e.hasSourceURL || undefined, lines: e.endLine, made_by: e.stackTrace ? stackUrls(e.stackTrace) : undefined, embedder: e.embedderName ? e.embedderName.slice(0, 300) : undefined, t: Date.now() }));
   cdp.on('Runtime.exceptionThrown', (e) => rec.exceptions.push({ t: Date.now(), frame: ctxFrame.get(e.exceptionDetails.executionContextId), text: (e.exceptionDetails.exception && e.exceptionDetails.exception.description || e.exceptionDetails.text || '').slice(0, 400), url: e.exceptionDetails.url, line: e.exceptionDetails.lineNumber, stack: e.exceptionDetails.stackTrace ? stackUrls(e.exceptionDetails.stackTrace) : undefined }));
   cdp.on('Page.frameAttached', (e) => rec.frames.push({ frame: e.frameId, parent: e.parentFrameId, made_by: e.stack ? stackUrls(e.stack) : undefined, t: Date.now() }));
   cdp.on('Page.lifecycleEvent', (e) => { if (['DOMContentLoaded', 'load', 'firstContentfulPaint', 'firstMeaningfulPaint', 'networkIdle'].includes(e.name)) rec.lifecycle.push({ name: e.name, frame: e.frameId, ts: e.timestamp }); });
@@ -993,6 +994,8 @@ async function runSite(env, s, opt, engines, modeName, probeKeys) {
       }
       if (process.env.REM_DEBUG) R.debug = await ev(() => { const o = []; for (let e = document.elementFromPoint(innerWidth / 2, innerHeight / 2); e; e = e.parentElement || (e.getRootNode() && e.getRootNode().host)) { const c = getComputedStyle(e); o.push([e.tagName, String(e.className).slice(0, 30), c.position, c.zIndex, !!e.shadowRoot, (e.innerText || '').length, (e.innerText || '').slice(0, 40)]); } return o; });
       R.after = cur; R.done_ms = Date.now() - t0;
+      // PATCH_INPUT=1: what would be handed to the patch writer for whatever is still wrong (built in the visit; nothing is sent)
+      if (process.env.PATCH_INPUT) { const tp = Date.now(); try { out.patch_input = await buildPatchInput({ rec: v.rec, cur, cdp: v.cdp, ev, pageUrl: v.page.url() }); } catch (e) { out.patch_input_err = String(e.message).slice(0, 200); } R.patch_input_ms = Date.now() - tp; }
       await snap('remedy');
     }
     if (process.env.SLOTS) out.slots = await Promise.race([v.page.evaluate(SLOT_MEASURE), new Promise((r) => setTimeout(() => r({ timeout: true }), 5000))]).catch((e) => ({ err: String(e.message).slice(0, 150) }));
