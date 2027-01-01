@@ -1,6 +1,6 @@
 {
  "cond": "stub",
- "label": "1·2단계 + 기본 처치 (새로고침 합침)",
+ "label": "x",
  "cards": [
   {
    "id": "a01",
@@ -222,8 +222,8 @@
    "id": "c03",
    "t": "실린 표시 검사",
    "group": "C",
-   "state": "broken",
-   "why": "경고창이 화면을 덮음",
+   "state": "ok",
+   "why": "",
    "sym": "경고창이 화면을 덮음",
    "code": "if(!window.adsbygoogle || !adsbygoogle.loaded) wall()",
    "dep": "광고 스크립트가 남기는 표시 값이 있는지 봄",
@@ -234,8 +234,8 @@
    "id": "c04",
    "t": "직접 받아 본 뒤 화면 비움",
    "group": "C",
-   "state": "broken",
-   "why": "내용이 그려지지 않음",
+   "state": "ok",
+   "why": "",
    "sym": "본문이 지워짐 (경고창 없음)",
    "code": "fetch(adUrl).then(r=>r.text()).then(t=>{ if(!/adsbygoogle/.test(t)) wipe() })",
    "dep": "광고 스크립트의 본문 내용을 읽어 봄",
@@ -597,18 +597,18 @@
    "load": 2
   },
   {
-   "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c04",
-   "type": "fetch",
-   "ats": true,
-   "sc": "c04",
-   "outcome": "fake",
-   "load": 2
-  },
-  {
    "url": "https://googleads.g.doubleclick.net/pagead/ads?sc=f04",
    "type": "document",
    "ats": true,
    "sc": "f04",
+   "outcome": "fake",
+   "load": 2
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?sc=c04",
+   "type": "fetch",
+   "ats": true,
+   "sc": "c04",
    "outcome": "fake",
    "load": 2
   },
@@ -714,22 +714,21 @@
  "exceptions": [
   "ReferenceError: SampleMetrika is not defined",
   "ReferenceError: google is not defined",
-  "TypeError: Cannot read properties of undefined (reading 'replace')",
   "SyntaxError: The requested module 'https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01' does not provide an export named 'track'",
+  "TypeError: Cannot read properties of undefined (reading 'replace')",
   "TypeError: Cannot read properties of undefined (reading 'slice')",
   "TypeError: pianoAnalytics.getVisitorId(...).then is not a function",
   "TypeError: ado.refresh is not a function",
   "ReferenceError: google is not defined",
   "ReferenceError: SampleMetrika is not defined",
   "ReferenceError: google is not defined",
-  "SyntaxError: The requested module 'https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01' does not provide an export named 'track'",
   "TypeError: Cannot read properties of undefined (reading 'replace')",
+  "SyntaxError: The requested module 'https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01' does not provide an export named 'track'",
   "TypeError: pianoAnalytics.getVisitorId(...).then is not a function",
   "TypeError: ado.refresh is not a function",
   "ReferenceError: google is not defined"
  ],
  "remedy_steps": [
-  "one-reload r1",
-  "wall"
+  "one-reload r1"
  ]
 }
