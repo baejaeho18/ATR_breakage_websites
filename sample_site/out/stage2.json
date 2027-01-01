@@ -613,14 +613,6 @@
    "load": 1
   },
   {
-   "url": "https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01",
-   "type": "script",
-   "ats": true,
-   "sc": "g01",
-   "outcome": "fake",
-   "load": 1
-  },
-  {
    "url": "https://api.cxense.com/public/widget/data?sc=d01",
    "type": "fetch",
    "ats": true,
@@ -633,6 +625,14 @@
    "type": "xhr",
    "ats": true,
    "sc": "d02",
+   "outcome": "fake",
+   "load": 1
+  },
+  {
+   "url": "https://cdn.amplitude.com/libs/amplitude-8.esm.js?sc=g01",
+   "type": "script",
+   "ats": true,
+   "sc": "g01",
    "outcome": "fake",
    "load": 1
   },

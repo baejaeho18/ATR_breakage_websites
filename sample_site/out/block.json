@@ -599,13 +599,6 @@
    "outcome": "block"
   },
   {
-   "url": "https://googleads.g.doubleclick.net/pagead/ads?sc=z01",
-   "type": "document",
-   "ats": true,
-   "sc": "z01",
-   "outcome": "block"
-  },
-  {
    "url": "https://www.facebook.com/tr?id=1&ev=PageView&sc=d03",
    "type": "image",
    "ats": true,
@@ -620,8 +613,8 @@
    "outcome": "block"
   },
   {
-   "url": "https://www.facebook.com/tr?id=1&ev=PageView&sc=z01&uid=U-7f3a91",
-   "type": "image",
+   "url": "https://googleads.g.doubleclick.net/pagead/ads?sc=z01",
+   "type": "document",
    "ats": true,
    "sc": "z01",
    "outcome": "block"
@@ -629,6 +622,13 @@
   {
    "url": "https://www.google-analytics.com/collect?sc=z01&uid=U-7f3a91",
    "type": "ping",
+   "ats": true,
+   "sc": "z01",
+   "outcome": "block"
+  },
+  {
+   "url": "https://www.facebook.com/tr?id=1&ev=PageView&sc=z01&uid=U-7f3a91",
+   "type": "image",
    "ats": true,
    "sc": "z01",
    "outcome": "block"
