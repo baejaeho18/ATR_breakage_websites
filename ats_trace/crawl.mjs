@@ -359,7 +359,7 @@ Mgr.prototype.getCuePoints=function(){return []};Mgr.prototype.getRemainingTime=
 function Loader(){ET.call(this);this._s=soft({})}Loader.prototype=Object.create(ET.prototype);
 Loader.prototype.getSettings=function(){return this._s};
 Loader.prototype.requestAds=function(rq,ctx){var s=this;setTimeout(function(){var m=soft(new Mgr());var e=new Ev('adsManagerLoaded',{_ctx:ctx});e.getAdsManager=function(){return m};s._fire(soft(e))},0)};
-var C=function(F){return function(){return soft(F?new F():{})}};
+var C=function(F){return new Proxy(function(){return soft(F?new F():{})},{get:function(t,k){if(k in t||typeof k==='symbol')return t[k];return types()}})};
 var ima={__atrFake:true,VERSION:'3.0.0',AdsLoader:C(Loader),AdsManager:C(Mgr),AdDisplayContainer:C(),AdsRequest:C(),AdsRenderingSettings:C(),ImaSdkSettings:C(),CompanionAdSelectionSettings:C(),UiElements:types(),ViewMode:{NORMAL:'normal',FULLSCREEN:'fullscreen'},
 AdEvent:{Type:types()},AdErrorEvent:{Type:{AD_ERROR:'adError'}},AdsManagerLoadedEvent:{Type:{ADS_MANAGER_LOADED:'adsManagerLoaded'}},AdError:{Type:types(),ErrorCode:types()},OmidAccessMode:types(),OmidVerificationVendor:types(),settings:soft({})};
 ima.AdEvent.Type=new Proxy({STARTED:'start',SKIPPED:'skip',IMPRESSION:'impression'},{get:function(t,k){return k in t?t[k]:types()[k]}});
